@@ -62,6 +62,8 @@ explicitly in your authorized lab; leave the relevant acceptance lines Not run
 or Blocked until verified. Do not enable TLS/claim certificate results if your
 exercise is HTTP-only; mark approved scope or unresolved gap in the contract.
 
+For the M1 decision-rule exercise, see [monitoring boundaries](../monitoring-boundaries/README.md). Its synthetic results do not fill in the live M1 record.
+
 ## Offline check (Python 3 and GNU tar, no privileges)
 
 Run `python3 check_layout.py`. It builds tiny fictional trees in a temporary

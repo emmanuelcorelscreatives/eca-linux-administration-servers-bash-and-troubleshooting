@@ -1,0 +1,114 @@
+[
+  {
+    "name": "healthy",
+    "observation": {
+      "web": {
+        "exit_status": 0,
+        "status": 200
+      },
+      "capacity": {
+        "block_percent": 79,
+        "inode_percent": 20
+      },
+      "certificate": {
+        "now": 2000000,
+        "expires_at": 3209601
+      },
+      "backup": {
+        "now": 2000000,
+        "completed_at": 1906401,
+        "size_bytes": 100
+      }
+    },
+    "expected": {
+      "web": "OK",
+      "capacity": "OK",
+      "certificate": "OK",
+      "backup": "OK"
+    }
+  },
+  {
+    "name": "at-failure-boundaries",
+    "observation": {
+      "web": {
+        "exit_status": 0,
+        "status": 301
+      },
+      "capacity": {
+        "block_percent": 80,
+        "inode_percent": 90
+      },
+      "certificate": {
+        "now": 2000000,
+        "expires_at": 3209600
+      },
+      "backup": {
+        "now": 2000000,
+        "completed_at": 1906400,
+        "size_bytes": 100
+      }
+    },
+    "expected": {
+      "web": "FAIL",
+      "capacity": "FAIL",
+      "certificate": "FAIL",
+      "backup": "FAIL"
+    }
+  },
+  {
+    "name": "unknown-is-not-healthy",
+    "observation": {
+      "web": {
+        "exit_status": null,
+        "status": null
+      },
+      "capacity": {
+        "block_percent": 79,
+        "inode_percent": null
+      },
+      "certificate": {
+        "now": 2000000,
+        "expires_at": null
+      },
+      "backup": {
+        "now": 2000000,
+        "completed_at": 2000001,
+        "size_bytes": 100
+      }
+    },
+    "expected": {
+      "web": "UNKNOWN",
+      "capacity": "UNKNOWN",
+      "certificate": "UNKNOWN",
+      "backup": "UNKNOWN"
+    }
+  },
+  {
+    "name": "warning-and-request-error",
+    "observation": {
+      "web": {
+        "exit_status": 28,
+        "status": 0
+      },
+      "capacity": {
+        "block_percent": 80,
+        "inode_percent": 20
+      },
+      "certificate": {
+        "now": 2000000,
+        "expires_at": 1999999
+      },
+      "backup": {
+        "now": 2000000,
+        "completed_at": 2000000,
+        "size_bytes": 0
+      }
+    },
+    "expected": {
+      "web": "FAIL",
+      "capacity": "WARN",
+      "certificate": "FAIL",
+      "backup": "FAIL"
+    }
+  }
+]
