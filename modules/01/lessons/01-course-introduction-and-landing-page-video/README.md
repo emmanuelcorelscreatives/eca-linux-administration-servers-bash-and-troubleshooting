@@ -8,7 +8,9 @@ Describe the course journey, lab workflow and required outcomes of the final web
 
 ## Materials
 
-No separate downloadable resource is attached to this lesson in the saved curriculum. Follow the lesson and the surrounding module materials.
+No separate downloadable resource is attached to this lesson in the saved curriculum. Use the repository setup guide below before starting the practical lessons.
+
+- [Bring your own disposable Ubuntu lab](../../../../practice/lab-baseline/README.md) — Required inputs and recovery baseline; no supplied VM image is assumed.
 
 ## Check your understanding
 

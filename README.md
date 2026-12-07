@@ -8,6 +8,8 @@ Move beyond memorizing commands and learn how Linux administrators make safe, ev
 
 Work through the modules in order. Each lesson page identifies its objective and supplied resources. Read setup instructions in each resource before running commands; examples can be lesson-specific rather than parts of one runnable application. Use an isolated practice environment and synthetic data, not production credentials or systems. Cloud and hosted-service exercises may incur charges; review prerequisites and cleanup instructions first.
 
+Start with the [bring-your-own Ubuntu lab baseline](practice/lab-baseline/README.md). No VM image or hosted lab is included.
+
 Expected results in exercises are expectations, not a claim that a test was executed on your machine. Retain your observations and compare them with the stated checks.
 
 ## Curriculum
