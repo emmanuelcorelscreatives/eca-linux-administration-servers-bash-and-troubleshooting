@@ -1,0 +1,31 @@
+Linux Administration: Servers, Bash and Troubleshooting — Lesson 1: What a Backup Must Prove
+Resource: Backup contract worksheet
+Purpose: Record the recovery requirements before creating backup copies.
+
+Service and required recovery result:
+
+Protected sources (confirmed paths and application state):
+
+Exclusions (exact source and reason each can be recreated or omitted):
+
+Consistency method (including how related sources represent a compatible state):
+
+Retention (how long each successful point remains available):
+
+Recovery point objective (maximum age of latest usable point at failure):
+
+Recovery time objective (maximum time from interruption to working service):
+
+Recovery test evidence (point timestamp, restored content and configuration checks, interruption time, successful-service time):
+
+Worked static-site example — replace its paths with confirmed inventory paths:
+Required result: Expected page responds with intended web configuration.
+Protected sources: /var/www/html and /etc/nginx; include other required state if present.
+Exclusions: Reproducible caches and temporary files, after recording their actual paths. Do not exclude user uploads.
+Consistency: Pause publishing changes while capturing site files and configuration.
+Retention: Keep each successful recovery point for 14 days.
+RPO: Latest usable point no older than 24 hours when failure occurs.
+RTO: Expected page and intended configuration working within 2 hours of interruption.
+Evidence: Record the usable point’s timestamp; check restored content and configuration; record interruption and successful-service times.
+
+Verified course plan date: 2026-10-25

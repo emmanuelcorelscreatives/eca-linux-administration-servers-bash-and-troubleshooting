@@ -1,0 +1,46 @@
+Linux Administration: Servers, Bash and Troubleshooting — Lesson 1: Install and Serve a Minimal Site
+Resource: Minimal nginx site lab commands
+Purpose: Provide the exact commands and page content used in the Ubuntu demonstration.
+
+Run on the Ubuntu server. Inspect before editing; use the supplied server’s actual enabled configuration and content root if they differ.
+
+command -v nginx
+sudo systemctl status nginx --no-pager
+# Only if nginx is absent:
+sudo apt update && sudo apt install nginx
+
+ls -l /etc/nginx/sites-enabled/default
+sudo sed -n '1,130p' /etc/nginx/sites-available/default
+sudo cp -a --backup=numbered /etc/nginx/sites-available/default /root/nginx-default.lesson49.bak
+sudo nano /etc/nginx/sites-available/default
+
+In the existing server block for this IPv4-only example, use:
+listen 0.0.0.0:80 default_server;
+root /var/www/html;
+Remove its existing IPv6 listen line. Preserve all unrelated configuration.
+
+If /var/www/html/lesson49.html already exists, preserve it before the following command:
+sudo tee /var/www/html/lesson49.html >/dev/null <<'HTML'
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Training site</title></head>
+<body><h1>Training site: ready</h1></body>
+</html>
+HTML
+
+sudo cat /var/www/html/lesson49.html
+sudo nginx -t
+# Only after the test passes; reload a running service, or start an inactive one:
+sudo systemctl reload nginx
+# OR: sudo systemctl start nginx
+sudo systemctl status nginx --no-pager
+ss -ltn '( sport = :80 )'
+curl --noproxy '*' -fsS -i http://127.0.0.1/lesson49.html
+
+Run on the separate administration machine, supplying the real server address from your asset inventory:
+read -r -p 'Server IPv4 from inventory: ' SERVER_IP
+curl --noproxy '*' -fsS -i "http://$SERVER_IP/lesson49.html"
+
+Record the configured listen address and port, the page path, and the actual status and body observed in each curl test.
+
+Verified course plan date: 2026-10-25

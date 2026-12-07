@@ -1,0 +1,41 @@
+Linux Administration: Servers, Bash and Troubleshooting — Lesson 6: Milestone 5: Restrict Remote Administration
+Resource: Command and recovery card
+Purpose: Keep the demonstration commands and their safety order available at the console.
+
+Replace the example addresses only after mapping your own lab. Preserve the console and an existing session.
+
+Observe:
+ip -brief address
+ip route
+sudo ss -lnt
+sudo ufw status verbose
+
+Save:
+sudo cp -a /etc/ssh/sshd_config /etc/ssh/sshd_config.pre-m5
+sudo cp -a /etc/ssh/sshd_config.d /etc/ssh/sshd_config.d.pre-m5
+
+Set in /etc/ssh/sshd_config.d/00-remote-admin.conf:
+PermitRootLogin no
+PubkeyAuthentication yes
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+AllowUsers emmanuel_corels
+
+Test and apply before restricting the firewall:
+sudo sshd -t
+sudo sshd -T -C user=emmanuel_corels,addr=10.23.5.10,host=10.23.5.10
+sudo sshd -T -C user=root,addr=10.23.5.10,host=10.23.5.10
+sudo systemctl restart ssh.service
+sudo systemctl status ssh.service --no-pager
+
+Test a NEW approved connection, then change only the identified firewall rules:
+sudo ufw insert 1 allow proto tcp from 10.23.5.10 to 10.23.5.40 port 22
+sudo ufw status numbered
+sudo ufw delete allow 22/tcp
+sudo ufw status verbose
+
+If approved login fails, use the console. For an SSH-configuration problem, move the new snippet out of the .conf set, restore any other changed files from the saved copies, run sudo sshd -t, and restart ssh.service. For a firewall problem, inspect the numbered rules and correct the source-specific allowance. Retest from both source stations after each correction.
+
+Official grounding for SSH snippets, configuration validation, and key access: ([ubuntu.com](https://ubuntu.com/server/docs/how-to/security/openssh-server/?utm_source=openai)) Effective-settings checks and connection-specific Match evaluation: ([man.openbsd.org](https://man.openbsd.org/OpenBSD-7.1/sshd.8?utm_source=openai)) SSH authentication and root-login directives: ([man.openbsd.org](https://man.openbsd.org/sshd_config?utm_source=openai)) Ubuntu firewall source rules: ([documentation.ubuntu.com](https://documentation.ubuntu.com/server/how-to/security/firewalls/index.html?utm_source=openai)) Rule order, deletion, and IPv6 considerations: ([manpages.ubuntu.com](https://manpages.ubuntu.com/manpages/noble/man8/ufw.8.html?utm_source=openai))
+
+Verified course plan date: 2026-10-25

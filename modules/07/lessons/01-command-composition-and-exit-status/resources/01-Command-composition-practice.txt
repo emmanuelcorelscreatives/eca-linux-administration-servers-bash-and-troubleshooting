@@ -1,0 +1,44 @@
+Linux Administration: Servers, Bash and Troubleshooting — Lesson 1: Command Composition and Exit Status
+Resource: Command composition practice
+Purpose: Repeat the lesson’s non-destructive Bash examples and compare argument boundaries, captured output, and exit statuses.
+
+Run in a separate Bash session. These commands do not write files.
+
+bash --noprofile --norc
+set +o pipefail
+
+name='nightly backup'
+printf '<%s>\n' "$name"
+printf '<%s>\n' $name
+printf '<%s>\n' '$name' "$name" "job: $name"
+tag='web'
+printf '%s\n' "${tag}_ok"
+pattern='*.log'
+printf '<%s>\n' "$pattern"
+
+report='web ok'
+printf '%s\n' "$report" | grep -F -- 'ok'
+printf '%s\n' "$report" | grep -F -- 'failed'
+printf 'status=%s\n' "$?"
+
+printf '%s\n' "$report" | grep -F -- 'failed' | wc -l
+printf 'status=%s\n' "$?"
+printf '%s\n' "$report" | grep -F -- 'failed' | wc -l
+printf 'stages: %s\n' "${PIPESTATUS[*]}"
+
+( set -o pipefail; printf '%s\n' "$report" | grep -F -- 'failed' | wc -l; printf 'status=%s\n' "$?" )
+
+label=$(printf '%s\n' "$name")
+printf '<%s>\n' "$label"
+match=$(printf '%s\n' "$report" | grep -F -- 'ok')
+match_status=$?
+printf 'match=<%s> status=%s\n' "$match" "$match_status"
+match=$(printf '%s\n' "$report" | grep -F -- 'failed')
+match_status=$?
+printf 'match=<%s> status=%s\n' "$match" "$match_status"
+
+exit
+
+Compare the quoted and unquoted uses of name. For each pipeline, check whether its overall status describes the search or only the final command. Read $? or PIPESTATUS immediately: running another command replaces the status information you meant to inspect.
+
+Verified course plan date: 2026-10-25

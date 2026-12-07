@@ -1,0 +1,57 @@
+Linux Administration: Servers, Bash and Troubleshooting — Lesson 6: Milestone 9: Test a Full Recovery
+Resource: Scheduled site-content backup example
+Purpose: Provide a reproducible backup-job contract for the lab demonstration when the course lab does not already have the named job. Install only on the disposable training server; do not replace an existing project backup without reviewing its scope.
+
+Run in a root shell. Requires the nginx training site to be served from /var/www/html. Create /var/www/html/recovery-check.txt before the first backup if it is absent:
+
+test ! -e /var/www/html/recovery-check.txt && printf 'recovery drill\n' > /var/www/html/recovery-check.txt && chmod 644 /var/www/html/recovery-check.txt
+
+Install the backup program:
+
+cat > /usr/local/sbin/site-backup <<'EOF'
+#!/usr/bin/env bash
+set -euo pipefail
+umask 077
+root=/var/backups/site
+stamp=$(date -u +%Y%m%dT%H%M%SZ)
+install -d -m 0700 "$root"
+dest="$root/site-$stamp"
+mkdir -- "$dest"
+tar -C /var/www -czf "$dest/site.tar.gz" html
+tar -tzf "$dest/site.tar.gz" > "$dest/manifest.txt"
+printf '%s\n' \
+  'Included: /var/www/html and its contents.' \
+  'Excluded: nginx configuration, certificates, databases, and all paths outside /var/www/html.' \
+  'Consistency: content must be stable while this archive is created; use the application-aware backup for changing application data.' \
+  > "$dest/scope.txt"
+(cd "$dest" && sha256sum site.tar.gz > SHA256SUMS && sha256sum -c SHA256SUMS)
+ln -sfn -- "site-$stamp" "$root/latest"
+EOF
+chmod 700 /usr/local/sbin/site-backup
+
+Install the service and timer:
+
+cat > /etc/systemd/system/site-backup.service <<'EOF'
+[Unit]
+Description=Back up training site content
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/site-backup
+EOF
+cat > /etc/systemd/system/site-backup.timer <<'EOF'
+[Unit]
+Description=Run training site content backup daily
+[Timer]
+OnCalendar=daily
+Persistent=true
+Unit=site-backup.service
+[Install]
+WantedBy=timers.target
+EOF
+systemctl daemon-reload
+systemctl enable --now site-backup.timer
+systemctl list-timers site-backup.timer
+
+The lesson manually starts site-backup.service so the same program used by the scheduled timer captures the controlled file before deletion. A successful manual start does not, by itself, demonstrate that a calendar-triggered run has occurred. The script leaves each completed dated backup intact. Check for a successful service run and verify the archive before using it; do not use a partially written dated directory as a backup.
+
+Verified course plan date: 2026-10-25

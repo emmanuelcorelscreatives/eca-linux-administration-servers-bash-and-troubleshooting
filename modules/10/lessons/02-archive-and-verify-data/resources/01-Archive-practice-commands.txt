@@ -1,0 +1,23 @@
+Linux Administration: Servers, Bash and Troubleshooting — Lesson 2: Archive and Verify Data
+Resource: Archive practice commands
+Purpose: Reproduce the practice archive, documented manifest, and checksum verification.
+
+mkdir -p "$HOME/archive-lab/source/site/site assets" "$HOME/archive-lab/source/site/cache" "$HOME/archive-lab/backups"
+printf '<h1>Archive practice</h1>\n' > "$HOME/archive-lab/source/site/index.html"
+printf 'Static banner placeholder\n' > "$HOME/archive-lab/source/site/site assets/banner.txt"
+printf 'Regenerable preview\n' > "$HOME/archive-lab/source/site/cache/rendered.txt"
+
+tar -C "$HOME/archive-lab/source" --exclude='site/cache' -czf "$HOME/archive-lab/backups/site-data.tar.gz" site
+tar -tzf "$HOME/archive-lab/backups/site-data.tar.gz"
+
+{ printf 'Archive: site-data.tar.gz\nSource: site\nIncluded: site content and static assets\nExcluded: site/cache (regenerable preview)\nMembers:\n'; tar -tzf "$HOME/archive-lab/backups/site-data.tar.gz"; } > "$HOME/archive-lab/backups/manifest.txt"
+cat "$HOME/archive-lab/backups/manifest.txt"
+
+cd "$HOME/archive-lab/backups"
+sha256sum site-data.tar.gz manifest.txt > SHA256SUMS
+cat SHA256SUMS
+sha256sum -c SHA256SUMS
+
+Check the listing for the page and banner and for the absence of site/cache. Check that verification reports OK for both files. These practice commands replace files of the same names if run again.
+
+Verified course plan date: 2026-10-25

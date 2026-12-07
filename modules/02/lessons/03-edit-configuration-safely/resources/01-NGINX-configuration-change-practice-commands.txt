@@ -1,0 +1,42 @@
+Linux Administration: Servers, Bash and Troubleshooting — Lesson 3: Edit Configuration Safely
+Resource: NGINX configuration-change practice commands
+Purpose: A compact command sequence for repeating the demonstrated edit and rollback on the practice server.
+
+Use on an NGINX practice server whose active configuration is /etc/nginx/nginx.conf. Stop if the baseline test fails or either lesson copy already exists; preserve any existing rollback copy.
+
+Baseline:
+sudo nginx -t
+curl -I http://127.0.0.1/
+sudo ls -l /etc/nginx/nginx.conf.lesson9.bak /etc/nginx/nginx.conf.lesson9.candidate
+
+Create separate backup and candidate files:
+sudo cp -a /etc/nginx/nginx.conf /etc/nginx/nginx.conf.lesson9.bak
+sudo cp -a /etc/nginx/nginx.conf /etc/nginx/nginx.conf.lesson9.candidate
+
+Edit only the candidate:
+sudo nano /etc/nginx/nginx.conf.lesson9.candidate
+Inside the http block, set client_max_body_size 2m; at that level. Change an existing directive there rather than adding a duplicate. Save and exit.
+
+Review and validate before activation:
+sudo diff -u /etc/nginx/nginx.conf /etc/nginx/nginx.conf.lesson9.candidate
+sudo nginx -t -c /etc/nginx/nginx.conf.lesson9.candidate
+Proceed only after reviewing the difference and passing the test.
+
+Activate and check:
+sudo cp -a /etc/nginx/nginx.conf.lesson9.candidate /etc/nginx/nginx.conf
+sudo nginx -t
+Only if the active-path test passes:
+sudo nginx -s reload
+curl -I http://127.0.0.1/
+
+Restore the original and check:
+sudo cp -a /etc/nginx/nginx.conf.lesson9.bak /etc/nginx/nginx.conf
+sudo nginx -t
+Only if the restored-file test passes:
+sudo nginx -s reload
+curl -I http://127.0.0.1/
+sudo diff -u /etc/nginx/nginx.conf.lesson9.bak /etc/nginx/nginx.conf
+
+A successful configuration test checks acceptance of the file; the local curl request checks that the endpoint answers. Neither request demonstrates the behavior of an upload-size limit.
+
+Verified course plan date: 2026-10-25

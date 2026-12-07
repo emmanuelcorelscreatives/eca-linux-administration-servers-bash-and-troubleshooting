@@ -1,0 +1,7 @@
+[Unit]
+Description=Course disk-space report
+
+[Service]
+Type=oneshot
+TimeoutStartSec=70s
+ExecStart=/usr/local/libexec/course-scheduled-run report /usr/bin/df -h /

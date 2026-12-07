@@ -1,0 +1,33 @@
+Linux Administration: Servers, Bash and Troubleshooting — Lesson 3: Database or Application-Aware Backup
+Resource: Consistent application-backup lab
+Purpose: Repeat the disposable SQLite demonstration without touching a running application.
+
+Use a fresh directory under your own home directory. Keep the first interactive sqlite3 session open until instructed to commit.
+
+Setup:
+command -v sqlite3
+umask 077
+mkdir "$HOME/app-backup-lab" && mkdir "$HOME/app-backup-lab/data" "$HOME/app-backup-lab/backups"
+sqlite3 "$HOME/app-backup-lab/data/app.db" "CREATE TABLE tickets(id INTEGER PRIMARY KEY, subject TEXT NOT NULL); INSERT INTO tickets(subject) VALUES ('first request'), ('second request');"
+sqlite3 "$HOME/app-backup-lab/data/app.db" "SELECT COUNT(*) FROM tickets;"
+
+First terminal:
+sqlite3 "$HOME/app-backup-lab/data/app.db"
+BEGIN;
+INSERT INTO tickets(subject) VALUES ('uncommitted request');
+SELECT COUNT(*) FROM tickets;
+Leave this prompt open.
+
+Second terminal, while the first transaction is open:
+sqlite3 "$HOME/app-backup-lab/data/app.db" ".backup '$HOME/app-backup-lab/backups/app-01.db'"
+sqlite3 "$HOME/app-backup-lab/backups/app-01.db" "PRAGMA integrity_check; SELECT COUNT(*) FROM tickets;"
+
+First terminal:
+COMMIT;
+.quit
+sqlite3 "$HOME/app-backup-lab/data/app.db" "SELECT COUNT(*) FROM tickets;"
+sqlite3 "$HOME/app-backup-lab/backups/app-01.db" "SELECT COUNT(*) FROM tickets;"
+
+Use a new destination filename for another run. Record the output you actually observe; an error is not a completed backup. SQLite documents the shell’s .backup command, its online backup mechanism, write-ahead logging, and the scope of PRAGMA integrity_check. ([sqlite.org](https://sqlite.org/cli.html?utm_source=openai))
+
+Verified course plan date: 2026-10-25

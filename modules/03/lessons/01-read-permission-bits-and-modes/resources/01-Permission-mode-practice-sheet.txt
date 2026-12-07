@@ -1,0 +1,16 @@
+Linux Administration: Servers, Bash and Troubleshooting — Lesson 1: Read Permission Bits and Modes
+Resource: Permission-mode practice sheet
+Purpose: Practice reading ordinary modes and translating between symbolic and numeric chmod forms.
+
+Read a long listing: the first character identifies the file type; the next nine positions are owner, group, other, with read, write, execute positions in each set. For a regular file, r reads data, w changes data, and x permits execution. For a directory, r lists names, w changes entries, and x permits traversal. Numeric values within each category: r=4, w=2, x=1. Add the values separately for owner, group, and other.
+
+1. Translate file mode -rw-r----- into three digits. Answer: 640.
+2. Translate directory mode drwxr-x--- into three digits. Answer: 750.
+3. Write an explicit symbolic mode equivalent to 600 for a regular file. Answer: u=rw,g=,o=.
+4. Write an explicit symbolic mode equivalent to 750 for a directory. Answer: u=rwx,g=rx,o=.
+5. A file is 640 and its containing directory is 700. Does the file’s group-read bit alone let another group member reach it? Answer: No. That account also needs traversal permission on the directories in the path.
+6. Starting at 640, what does chmod o+r do to the file’s ordinary mode? Answer: It makes the mode 644. chmod o-r returns it to 640.
+
+Practice only on a new directory and file you own. After each chmod, inspect the affected path with: stat -c '%a %A %n' PATH
+
+Verified course plan date: 2026-10-25

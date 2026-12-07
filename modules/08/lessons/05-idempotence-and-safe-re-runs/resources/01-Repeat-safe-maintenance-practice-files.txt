@@ -1,0 +1,55 @@
+Linux Administration: Servers, Bash and Troubleshooting — Lesson 5: Idempotence and Safe Re-runs
+Resource: Repeat-safe maintenance practice files
+Purpose: Create the duplicate practice file, inspect the unsafe append, run the replacement task twice, and compare the published file.
+
+Create the practice directory and starting file:
+mkdir -p -- "$HOME/maintenance-lab"
+printf '%s\n' 'web01.example.test' 'web01.example.test' > "$HOME/maintenance-lab/targets.conf"
+cat -- "$HOME/maintenance-lab/targets.conf"
+
+Save as $HOME/maintenance-lab/unsafe-task.sh for inspection only:
+#!/usr/bin/env bash
+file="$HOME/maintenance-lab/targets.conf"
+printf '%s\n' 'web01.example.test' >> "$file"
+
+Save as $HOME/maintenance-lab/safe-task.sh:
+#!/usr/bin/env bash
+set -e
+dir="$HOME/maintenance-lab"
+file="$dir/targets.conf"
+mkdir -p -- "$dir"
+if [[ -L "$file" || ( -e "$file" && ! -f "$file" ) ]]; then
+  printf 'Refusing non-regular target: %s\n' "$file" >&2
+  exit 1
+fi
+tmp=$(mktemp "$dir/.targets.conf.XXXXXX")
+trap 'rm -f -- "$tmp"' EXIT
+printf '%s\n' 'db01.example.test' 'web01.example.test' > "$tmp"
+if [[ -f "$file" ]]; then
+  if cmp -s -- "$tmp" "$file"; then
+    printf 'Already correct: %s\n' "$file"
+    exit 0
+  else
+    result=$?
+    if [[ "$result" -ne 1 ]]; then
+      printf 'Comparison failed; leaving %s untouched\n' "$file" >&2
+      exit 1
+    fi
+  fi
+fi
+mv -fT -- "$tmp" "$file"
+printf 'Updated: %s\n' "$file"
+
+Run and inspect; record the first checksum and stat line before the second run:
+bash "$HOME/maintenance-lab/safe-task.sh"
+cat -- "$HOME/maintenance-lab/targets.conf"
+sha256sum -- "$HOME/maintenance-lab/targets.conf"
+stat -c '%i %y %a %n' -- "$HOME/maintenance-lab/targets.conf"
+bash "$HOME/maintenance-lab/safe-task.sh"
+cat -- "$HOME/maintenance-lab/targets.conf"
+sha256sum -- "$HOME/maintenance-lab/targets.conf"
+stat -c '%i %y %a %n' -- "$HOME/maintenance-lab/targets.conf"
+
+Command references: temporary-file creation ([gnu.org](https://www.gnu.org/software/coreutils/manual/html_node/mktemp-invocation.html?utm_source=openai)); comparison exit statuses ([gnu.org](https://www.gnu.org/s/diffutils/manual/html_node/Invoking-cmp.html?utm_source=openai)); same-filesystem moves and -T ([gnu.org](https://www.gnu.org/s/coreutils/manual/html_node/mv-invocation.html?utm_source=openai)); atomic replacement by rename ([man7.org](https://man7.org/linux/man-pages/man2/rename.2.html?utm_source=openai)); EXIT traps ([gnu.org](https://www.gnu.org/s/bash/manual/html_node/Bourne-Shell-Builtins.html?utm_source=openai)).
+
+Verified course plan date: 2026-10-25

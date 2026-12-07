@@ -1,0 +1,38 @@
+Linux Administration: Servers, Bash and Troubleshooting — Lesson 2: Create Users and Groups
+Resource: Role-account practice commands
+Purpose: A repeatable command sequence and verification checklist for a fresh practice server.
+
+Run on a fresh Ubuntu practice server using an existing authorized administrative account. Check for name collisions first; do not recreate or overwrite an existing account or group.
+
+sudo -i
+getent passwd aishapatel morganlee webcheck
+getent group webeditors webreviewers webchecks
+
+groupadd webeditors
+groupadd webreviewers
+useradd -m -U -s /bin/bash -G webeditors aishapatel
+useradd -m -U -s /bin/bash -G webreviewers morganlee
+getent passwd aishapatel morganlee
+ls -ld /home/aishapatel /home/morganlee
+id aishapatel
+id morganlee
+getent group webeditors webreviewers
+
+passwd aishapatel
+passwd morganlee
+passwd -S aishapatel
+passwd -S morganlee
+
+usermod -aG webreviewers aishapatel
+id aishapatel
+
+groupadd --system webchecks
+useradd --system --no-create-home --home-dir /nonexistent --shell /usr/sbin/nologin --gid webchecks webcheck
+getent passwd webcheck
+id webcheck
+
+Check: Aisha and Morgan have distinct accounts, home directories, personal passwords, and the intended role memberships. Aisha retains webeditors after gaining webreviewers. The webcheck entry records /nonexistent and /usr/sbin/nologin, and its group is webchecks. Never record the passwords themselves.
+
+Command references: group creation ([manpages.ubuntu.com](https://manpages.ubuntu.com/manpages/noble/man8/groupadd.8.html?utm_source=openai)); account and home options ([manpages.ubuntu.com](https://manpages.ubuntu.com/manpages/noble/man8/useradd.8.html?utm_source=openai)); password status ([manpages.ubuntu.com](https://manpages.ubuntu.com/manpages/resolute/man1/passwd.1.html?utm_source=openai)); appending a supplementary group ([manpages.ubuntu.com](https://manpages.ubuntu.com/manpages/noble/man8/usermod.8.html?utm_source=openai)); non-login shell behavior ([manpages.ubuntu.com](https://manpages.ubuntu.com/manpages/questing/man8/nologin.8.html?utm_source=openai)).
+
+Verified course plan date: 2026-10-25

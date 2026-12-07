@@ -1,0 +1,25 @@
+Linux Administration: Servers, Bash and Troubleshooting — Lesson 6: Milestone 3: Recover a Failed Service
+Resource: Service recovery evidence record
+Purpose: Capture the causal diagnosis and the separate evidence needed to accept a post-reboot recovery.
+
+Server and change-log reference: ____________________
+Installed Nginx version and status, copied from nginx-package.txt: ____________________
+Configured package sources shown for that version: ____________________
+Unit start command and pre-start check, copied from nginx-unit.txt: ____________________
+Initial configuration-test result: ____________________
+Initial local HTTP response code: ____________________
+Failure time shown in transcript: ____________________
+Failed unit state and start step: ____________________
+Journal error and named configuration file: ____________________
+Independent nginx -t error: ____________________
+Cause, in one sentence linking the invalid file to failed startup: ____________________
+Exact file removed and passing retest: ____________________
+Service state, enablement, and HTTP response after repair: ____________________
+Boot identifier before reboot: ____________________
+Boot identifier after reboot: ____________________
+Current-boot service evidence, before any manual start: ____________________
+Post-reboot service state, enablement, and HTTP response: ____________________
+Artifacts retained: nginx-package.txt; nginx-unit.txt; nginx-recovery-before.typescript; nginx-recovery-after.typescript; nginx-boot-before.txt; nginx-boot-after.txt.
+Acceptance check: Different boot identifiers; Nginx enabled and active on the new boot without a manual start; current-boot startup evidence; successful local HTTP response. Mark complete only when all four are supported by the recorded output.
+
+Verified course plan date: 2026-10-25

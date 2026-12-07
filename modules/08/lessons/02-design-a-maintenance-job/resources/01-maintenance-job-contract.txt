@@ -1,0 +1,127 @@
+Linux Administration: Servers, Bash and Troubleshooting — Lesson 2: Design a Maintenance Job
+Resource: maintenance-job-contract.txt
+Purpose: A reusable maintenance-job contract template plus the completed web-health-check example from the lesson.
+
+MAINTENANCE JOB CONTRACT — REUSABLE TEMPLATE
+
+Job name:
+Purpose:
+Schedule context:
+Accountable owner:
+Run identity:
+Command:
+Working directory:
+Environment:
+
+INPUTS AND DEPENDENCIES
+Executable:
+Configuration files:
+Data sources or target paths:
+Required services or network endpoints:
+Required mounts:
+Required read permissions:
+Required write permissions:
+Credential source, if required:
+
+OUTPUTS
+Standard output:
+Standard error:
+Created or changed artifacts:
+Artifact owner and group:
+Artifact permissions:
+Success exit status:
+Documented failure exit statuses:
+Sensitive information that must not appear in output:
+
+RUNTIME LIMIT
+Expected normal duration:
+Maximum runtime:
+Graceful stop signal and deadline:
+Forced-stop grace period:
+Required cleanup behavior:
+
+LOCKING
+Lock path:
+Lock type:
+Wait, skip, or fail when locked:
+Conflict exit status:
+Operator meaning of a lock conflict:
+
+NOTIFICATION PATH
+Failure trigger:
+Failure handler or monitoring integration:
+Primary destination:
+Required message fields:
+Escalation rule:
+Fallback if the primary notification path fails:
+
+APPROVAL CHECKS
+[ ] Every executable and file path is absolute.
+[ ] The operating-system identity is named.
+[ ] Required read and write access is documented.
+[ ] Outputs, ownership, permissions, and exit meanings are documented.
+[ ] A maximum runtime and stop sequence are defined.
+[ ] Concurrent-run behavior is explicit.
+[ ] The notification trigger, route, recipient, and payload are explicit.
+[ ] Normal, overlapping, overlong, and failed outcomes are specified.
+
+
+COMPLETED EXAMPLE
+
+MAINTENANCE JOB CONTRACT
+
+Job name: web-health-check
+Purpose: Produce a recurring local web health report
+Accountable owner: Linux Operations
+Run identity: webops:webops
+Scheduler: systemd timer
+Command: /usr/local/sbin/web-health-check --config /etc/web-health-check.conf
+Working directory: /
+Environment: PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin
+
+INPUTS AND DEPENDENCIES
+Executable: /usr/local/sbin/web-health-check; must exist and be executable
+Configuration: /etc/web-health-check.conf; must be readable by webops
+Health address: http://127.0.0.1/health
+State directory: /var/lib/web-health-check; must be writable by webops
+Network dependency: local loopback only
+Secrets: none on the command line or in environment variables
+
+OUTPUTS
+Standard output: one concise health summary
+Standard error: diagnostic details
+Report artifact: /var/lib/web-health-check/latest.txt
+Report owner and group: webops:webops
+Report mode: 0640
+Exit 0: completed successfully
+Script nonzero exit: health check or input failure
+Exit 75: overlapping run prevented
+Timeout termination: runtime limit exceeded
+
+RUNTIME LIMIT
+Maximum runtime: 5m
+Graceful stop: send TERM at 5m
+Forced stop: send KILL after an additional 30s
+
+LOCKING
+Lock path: /var/lib/web-health-check/web-health-check.lock
+Lock type: exclusive and nonblocking
+Conflict result: exit 75 without starting the health check
+Execution wrapper: flock --nonblock --conflict-exit-code 75 /var/lib/web-health-check/web-health-check.lock timeout --signal=TERM --kill-after=30s 5m /usr/local/sbin/web-health-check --config /etc/web-health-check.conf
+
+NOTIFICATION PATH
+Trigger: any nonzero exit status
+Systemd failure handler: OnFailure=maintenance-alert@web-health-check.service
+Destination: ops-alerts@example.com
+Payload: job name, host, start time, finish time, exit status, diagnostic excerpt, report path
+Escalation: create an operations ticket after two consecutive failed runs
+
+APPROVAL CHECKS
+Normal run: exit 0 and create the report artifact
+Overlapping run: exit 75 without starting another copy
+Overlong run: stop at 5m with a 30s termination grace period
+Command failure: invoke the notification path
+
+Before approval, replace ops-alerts@example.com with the real monitored operations destination and confirm that the named account, directories, failure handler, and health-check command exist on the target server.
+
+Verified course plan date: 2026-10-25

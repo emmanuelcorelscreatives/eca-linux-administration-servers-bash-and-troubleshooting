@@ -1,0 +1,36 @@
+Linux Administration: Servers, Bash and Troubleshooting — Lesson 1: IP Addresses, Routes and DNS
+Resource: Network-role map worksheet
+Purpose: Provide a fill-in record for the server’s observed network roles.
+
+Server hostname: ____________________
+Observed at (`date -Is`): ____________________
+
+Interfaces and addresses (`ip -br link`; `ip -br address`)
+Interface | Observed state | Address(es) with prefixes | Observed or provisional role
+__________|________________|___________________________|____________________________
+__________|________________|___________________________|____________________________
+
+IPv4 routes (`ip -4 route show`)
+Default route(s), including gateway, device, and metric when shown: ____________________
+Other routes needed to explain an interface’s role: ____________________
+
+IPv6 routes (`ip -6 route show`)
+Default route(s), including gateway and device when shown: ____________________
+Other relevant routes: ____________________
+If no default route appears, record: no IPv6 default route observed.
+
+Resolver (`ls -l /etc/resolv.conf`; `cat /etc/resolv.conf`; `resolvectl status`)
+`/etc/resolv.conf` file or symbolic-link target: ____________________
+Listed nameserver address(es): ____________________
+Listed search domain(s), if any: ____________________
+Per-link DNS servers and domains, with interface names: ____________________
+Local stub, if observed: ____________________
+
+Listening sockets (`sudo ss -lntup`)
+Protocol | Local address | Port | Process | Binding role
+_________|_______________|______|_________|_____________
+_________|_______________|______|_________|_____________
+
+Cross-check: Match each route device to an interface above. Keep IPv4 and IPv6 findings separate. Distinguish a local DNS stub from the upstream servers shown by resolver status. For every entry, use an observed value or write ‘not observed’.
+
+Verified course plan date: 2026-10-25

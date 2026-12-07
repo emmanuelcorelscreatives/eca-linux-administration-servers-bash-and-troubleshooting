@@ -1,0 +1,118 @@
+Linux Administration: Servers, Bash and Troubleshooting — Lesson 1: Project Brief and Acceptance Contract
+Resource: Final-project acceptance contract
+Purpose: Copy into the administration notebook, replace pending values from the project brief, and record each check as it is actually run.
+
+# Final-project acceptance contract
+
+Project values
+- Server and site addresses: pending
+- Approved operator account and SSH client profile: pending
+- Approved management and web source networks: pending
+- Expected page marker, response behavior, certificate and headers: pending
+- Monitoring limits and notification destination: pending
+- Backup scope, exclusions, protected destination, schedule and retention: pending
+- Recovery-time limit and approved failure scenario: pending
+- Evidence directory and second operator: pending
+
+Status choices: not run; pass; fail; blocked. Do not mark pass from a planned outcome. For each run, record the date, client or server used, exact test action, observation, and evidence location.
+
+## Acceptance checks
+
+A1 — Approved access
+Prerequisite: console route available; approved account, key and client profile identified.
+Action: connect from an approved client using the documented non-root, key-based SSH route.
+Pass: intended account reaches the intended server through that route.
+Evidence: client action, time-stamped connection observation, server-side record if available.
+Status: not run. Evidence location: pending.
+
+A2 — Disallowed access
+Prerequisite: A1 passes and console route remains available.
+Action: make one specified, safe connection attempt using a disallowed account or route.
+Pass: attempt is refused and A1 still passes.
+Evidence: source, attempted account or route, time, refusal, repeat of A1.
+Status: not run. Evidence location: pending.
+
+W1 — Web behavior
+Prerequisite: documented site address and expected page marker.
+Action: request the site from a permitted client and inspect response, page, and brief-required certificate and headers.
+Pass: response and content match the stated requirements; required certificate and headers are observed.
+Evidence: request, time, response status, page marker and required observations.
+Status: not run. Evidence location: pending.
+
+F1 — Network exposure
+Prerequisite: A1 and W1 can be tested; permitted and denied sources specified.
+Action: attempt required management and web connections from permitted sources, then one specified denied connection from a different source.
+Pass: required connections work and specified unwanted connection is denied without breaking A1 or W1.
+Evidence: source, destination, port, time and outcome of every attempt; relevant rule record.
+Status: not run. Evidence location: pending.
+
+M1 — Monitoring
+Prerequisite: limits and output destination copied from the brief.
+Action: inspect web-availability, storage-capacity, certificate-expiry and backup-freshness checks; use safe healthy and failing inputs where supplied.
+Pass: each check evaluates its stated limit, records an observable result, and signals a failing condition as required.
+Evidence: check artifact, chosen input, resulting status or notification, time and output location.
+Status: not run. Evidence location: pending.
+
+L1 — Logs and request evidence
+Prerequisite: web request and log locations documented.
+Action: send a distinctively marked request; locate its matching access entry and relevant error or journal entries for an actual failure.
+Pass: another operator can identify the event by marker and time and find the associated diagnostic entries.
+Evidence: request marker, timestamp, log location and matching entries.
+Status: not run. Evidence location: pending.
+
+B1 — Protected, verifiable backup
+Prerequisite: scope, exclusions, consistency method, destination, schedule and retention documented.
+Action: inspect a completed backup, its manifest and its checksum verification; check protected placement and required freshness.
+Pass: selected backup covers the agreed scope, excludes the agreed paths, has a matching recorded checksum and meets the brief's protection and freshness requirements.
+Evidence: backup identifier, manifest, verification record, destination, time and schedule record.
+Status: not run. Evidence location: pending.
+
+B2 — Clean-location restore
+Prerequisite: B1 passes; safe restore location chosen.
+Action: restore the selected backup to a clean location and compare content and required ownership and permissions.
+Pass: recovered material matches the expected state without replacing the live service during this test.
+Evidence: restored location, comparison and metadata observations, time.
+Status: not run. Evidence location: pending.
+
+R1 — Controlled-failure evidence
+Prerequisite: healthy baseline recorded; A1, W1, B1 and B2 pass; approved scenario and recovery route documented.
+Action: carry out the approved controlled-failure test and capture the first symptom and evidence before repair.
+Pass: original symptom, time, affected checks and pre-repair evidence are recorded.
+Evidence: incident report and evidence-bundle location.
+Status: not run. Evidence location: pending.
+
+R2 — Recovery and regression
+Prerequisite: R1 complete and recovery guide available.
+Action: follow the guide, measure restoration time and rerun every affected acceptance check.
+Pass: service is healthy, affected checks pass, and restoration time meets the brief's limit; exceptions are resolved or explicitly recorded.
+Evidence: recovery steps, timestamps, elapsed time and repeated check records.
+Status: not run. Evidence location: pending.
+
+H1 — Second-operator validation
+Prerequisite: final server record, evidence index and recovery guide available.
+Action: have a second operator locate health evidence and follow documented validation steps without undocumented commands.
+Pass: operator can identify server health and the recovery route; any documentation gap is corrected and retested.
+Evidence: operator's steps, observations, questions and revised-guide record.
+Status: not run. Evidence location: pending.
+
+## Delivery map
+- Asset record and build notes → A1, A2, W1, F1. Planned location: pending.
+- Configuration record and hardening evidence → W1, F1. Planned location: pending.
+- Bash health check, result description and scheduler artifact → M1. Planned location: pending.
+- Request and diagnostic log records → L1, R1, R2. Planned location: pending.
+- Backup scope, manifest, checksum, schedule and restore comparison → B1, B2, R2. Planned location: pending.
+- Incident report and pre-repair evidence bundle → R1, R2. Planned location: pending.
+- Recovery guide and second-operator handover record → R2, H1. Planned location: pending.
+
+## Work order and gates
+1. Resolve pending project values; preserve baseline and console access.
+2. Build and document approved access and web behavior; check A1 and W1.
+3. Apply and test restrictions; check A2 and F1 without losing A1.
+4. Add monitoring and logging evidence; check M1 and L1.
+5. Schedule, protect and verify backup; check B1, then B2.
+6. After healthy baseline and restore gates pass, run R1 and R2.
+7. Rerun affected checks, index evidence, then complete H1.
+
+For any failed or blocked gate: record the observation and time, resolve the issue, and retest before relying on that gate.
+
+Verified course plan date: 2026-10-25

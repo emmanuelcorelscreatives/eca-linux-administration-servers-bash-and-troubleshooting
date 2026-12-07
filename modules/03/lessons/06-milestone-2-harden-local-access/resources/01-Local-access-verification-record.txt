@@ -1,0 +1,24 @@
+Linux Administration: Servers, Bash and Troubleshooting — Lesson 6: Milestone 2: Harden Local Access
+Resource: Local-access verification record
+Purpose: Record the intended permissions, actual test results, and evidence for the handover.
+
+Lab baseline or snapshot: __________
+Server and date: __________
+Old account and directory inspected before removal: __________
+
+Access matrix — enter the observed result and transcript location for each row.
+Identity | Action | Intended result | Observed result | Evidence
+opsalice | Read and write /srv/ops-maint/notes.txt | Allow | __________ | __________
+opsbob | Read and write /srv/ops-maint/notes.txt | Allow | __________ | __________
+opsalice | Enter and create in /srv/ops-maint | Allow | __________ | __________
+opsbob | Read and append /srv/ops-maint/check.txt | Allow | __________ | __________
+nobody | Read, write, or enter /srv/ops-maint | Deny | __________ | __________
+nobody | Read /srv/ops-maint/notes.txt | Deny | __________ | __________
+opsalice | sudo /usr/bin/systemctl restart nginx | Allow | __________ | __________
+opsbob | sudo /usr/bin/systemctl restart nginx | Allow | __________ | __________
+opsalice | sudo /usr/bin/id | Deny | __________ | __________
+opsbob | sudo /usr/bin/id | Deny | __________ | __________
+
+Record: id output for both accounts; stat output for the directory and files; both sudo privilege listings; sudoers syntax-check results; nginx configuration and service checks before and after restart; each denied-access result; confirmation that the shared account and old directory are gone. If a check differs from the intended result, record it as unresolved.
+
+Verified course plan date: 2026-10-25

@@ -1,0 +1,39 @@
+Linux Administration: Servers, Bash and Troubleshooting — Lesson 5: Define Operational Success
+Resource: Operational success criteria worksheet
+Purpose: Adapt the six example pass-or-fail checks to the training server before recording results.
+
+For each entry, replace general descriptions with the server's recorded address, approved client, account, page, filesystems, required backup files, and evidence location. Agree on thresholds before testing. Record observed results separately from these targets.
+
+ACCESS
+Test: From the approved client, attempt remote sign-in to the recorded server address as the named non-root administrator; attempt remote root sign-in.
+Pass: The administrator signs in within 30 seconds; remote root sign-in is refused.
+Evidence to retain: Test time, both attempt outcomes, and matching authentication records.
+
+WEB SERVICE
+Test: Request the recorded test page from an approved client.
+Pass: The response has status 200 and contains the agreed page phrase within 5 seconds.
+Evidence to retain: Dated response, including status and page content.
+
+STORAGE
+Test: At the daily check, examine each filesystem holding site content or logs.
+Pass: Each has at least 20% of total space available and, where inode totals are reported, at least 10% of inodes available.
+Evidence to retain: Dated figures identified by filesystem.
+
+BACKUPS
+Test: Inspect the latest completed copy of the agreed site content and configuration.
+Pass: The copy is no more than 24 hours old, is outside the live service path, has a manifest listing the required files, and matches its saved checksum.
+Evidence to retain: Backup time and location, manifest, and verification result.
+
+LOGS
+Test: Request the recorded page with a unique query token; inspect the access log and the service journal.
+Pass: Within 2 minutes, an access entry matching the token shows request time, path, and status; the journal shows a timestamped outcome for the most recent web-service start attempt.
+Evidence to retain: Test time and matching log and journal entries.
+
+RECOVERY
+Test: In a controlled exercise, restore the latest verified copy to a clean location and check the known page.
+Pass: Required files match the manifest; the page passes the web-response check within 30 minutes of exercise start; restored data is no more than 24 hours older than the point of loss.
+Evidence to retain: Exercise start and successful-response times, file comparison, restored copy's time, and page response.
+
+Result record for each check: Date and time: ______  Observed result: ______  Pass or fail against the agreed target: ______  Evidence location: ______  Operator: ______
+
+Verified course plan date: 2026-10-25

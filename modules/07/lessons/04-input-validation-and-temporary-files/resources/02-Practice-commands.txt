@@ -1,0 +1,43 @@
+Linux Administration: Servers, Bash and Troubleshooting — Lesson 4: Input Validation and Temporary Files
+Resource: Practice commands
+Purpose: Recreate the sample, test accepted and rejected paths, and check cleanup.
+
+lab_root=$(mktemp -d) || exit 1
+mkdir -- "$lab_root/site assets"
+printf 'ready\n' > "$lab_root/site assets/home page.txt"
+cat > "$lab_root/inspect.sh" <<'BASH'
+#!/usr/bin/env bash
+if (( $# != 1 )); then
+  printf 'Usage: %s FILE\n' "$0" >&2
+  exit 2
+fi
+input=$1
+if [[ ! -f $input || ! -r $input || ! -s $input ]]; then
+  printf 'Input must be a nonempty readable regular file: %s\n' "$input" >&2
+  exit 2
+fi
+scratch=$(mktemp) || {
+  printf 'Could not create a temporary file\n' >&2
+  exit 1
+}
+trap 'rm -f -- "$scratch"' EXIT
+if ! cp -- "$input" "$scratch"; then
+  printf 'Could not copy the input\n' >&2
+  exit 1
+fi
+printf 'Temporary copy: %s\n' "$scratch"
+printf 'Line count: '
+wc -l < "$scratch"
+BASH
+bash "$lab_root/inspect.sh"
+bash "$lab_root/inspect.sh" "$lab_root/site assets"
+: > "$lab_root/empty.txt"
+bash "$lab_root/inspect.sh" "$lab_root/empty.txt"
+bash "$lab_root/inspect.sh" "$lab_root/site assets/home page.txt" > "$lab_root/run output.txt"
+cat -- "$lab_root/run output.txt"
+temp_path=$(sed -n 's/^Temporary copy: //p' "$lab_root/run output.txt")
+if [[ -n $temp_path && ! -e $temp_path ]]; then printf 'Temporary file removed\n'; else printf 'Check temporary file path\n'; fi
+rm -r -- "$lab_root"
+
+
+Verified course plan date: 2026-10-25

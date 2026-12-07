@@ -1,0 +1,87 @@
+Linux Administration: Servers, Bash and Troubleshooting — Lesson 2: Virtual Hosts and Configuration Layout
+Resource: Apache virtual host layout lab commands
+Purpose: Provides the complete command sequence, configuration, verification steps and final path inventory for the demonstrated site layout.
+
+SITE LAYOUT
+
+Hostname: training.example.test
+Configuration: /etc/apache2/sites-available/training.example.test.conf
+Enabled link: /etc/apache2/sites-enabled/training.example.test.conf
+Document root: /var/www/training.example.test/public
+Page: /var/www/training.example.test/public/index.html
+Access log: /var/log/apache2/training.example.test-access.log
+Error log: /var/log/apache2/training.example.test-error.log
+
+1. INSPECT THE EXISTING APACHE LAYOUT
+
+sudo apache2ctl -S
+sudo ls -l /etc/apache2/sites-available /etc/apache2/sites-enabled
+
+2. CREATE THE DOCUMENT ROOT
+
+sudo install -d -m 0755 /var/www/training.example.test/public
+sudo nano /var/www/training.example.test/public/index.html
+
+Enter:
+
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Training Site</title></head>
+<body><h1>Training site</h1><p>Virtual host layout verified.</p></body>
+</html>
+
+3. CREATE THE VIRTUAL-HOST CONFIGURATION
+
+sudo nano /etc/apache2/sites-available/training.example.test.conf
+
+Enter:
+
+<VirtualHost *:80>
+    ServerName training.example.test
+    DocumentRoot /var/www/training.example.test/public
+
+    ErrorLog /var/log/apache2/training.example.test-error.log
+    CustomLog /var/log/apache2/training.example.test-access.log combined
+</VirtualHost>
+
+4. VALIDATE AND ENABLE
+
+sudo apache2ctl configtest
+sudo a2ensite training.example.test.conf
+sudo systemctl reload apache2
+
+5. INSPECT THE ACTIVATION LINK
+
+ls -l /etc/apache2/sites-enabled/training.example.test.conf
+readlink -f /etc/apache2/sites-enabled/training.example.test.conf
+
+6. VERIFY APACHE'S PARSED VIRTUAL-HOST MAP
+
+sudo apache2ctl -S
+
+7. TEST HOSTNAME SELECTION LOCALLY
+
+curl -i -H "Host: training.example.test" http://127.0.0.1/
+
+8. INSPECT THE SITE LOGS
+
+sudo ls -l /var/log/apache2/training.example.test-*.log
+sudo tail -n 5 /var/log/apache2/training.example.test-access.log
+
+9. DEMONSTRATE SEPARATE ENABLED STATE
+
+sudo a2dissite training.example.test.conf
+ls -l /etc/apache2/sites-available/training.example.test.conf
+ls -l /etc/apache2/sites-enabled/training.example.test.conf
+sudo a2ensite training.example.test.conf
+sudo apache2ctl configtest
+sudo systemctl reload apache2
+
+10. FINAL INVENTORY
+
+ls -l /etc/apache2/sites-available/training.example.test.conf
+readlink -f /etc/apache2/sites-enabled/training.example.test.conf
+ls -l /var/www/training.example.test/public/index.html
+sudo ls -l /var/log/apache2/training.example.test-*.log
+
+Verified course plan date: 2026-10-25

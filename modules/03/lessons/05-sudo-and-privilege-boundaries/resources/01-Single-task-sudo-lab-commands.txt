@@ -1,0 +1,40 @@
+Linux Administration: Servers, Bash and Troubleshooting — Lesson 5: Sudo and Privilege Boundaries
+Resource: Single-task sudo lab commands
+Purpose: Repeat the demonstrated authorization and permission tests on a disposable server.
+
+Prerequisites: An existing unprivileged account named emmanuelcorels, an administrative console you can keep open, nginx.service on a systemd server, and a suitable time for a practice restart.
+
+Privileged console—inspect before editing:
+id emmanuelcorels
+sudo -l -U emmanuelcorels
+command -v systemctl
+systemctl status nginx.service
+
+Proceed with the example rule only if the account has no competing broad grant and command -v systemctl reports /usr/bin/systemctl. The sudo listing describes effective permissions, including grants from other rules. ([man7.org](https://man7.org/linux/man-pages/man8/sudo.8.html?utm_source=openai))
+
+Privileged console—edit and check:
+visudo -f /etc/sudoers.d/nginx-restart
+
+File contents:
+emmanuelcorels ALL=(root) /usr/bin/systemctl restart nginx.service
+
+Visudo checks syntax before installing an edit; do not force an invalid edit into place. ([man7.org](https://www.man7.org/linux/man-pages/man8/visudo.8.html))
+
+chown root:root /etc/sudoers.d/nginx-restart
+chmod 0440 /etc/sudoers.d/nginx-restart
+stat -c '%U:%G %a %n' /etc/sudoers.d/nginx-restart
+visudo -c
+
+Delegated account—inspect and test:
+su - emmanuelcorels
+sudo -l
+sudo -k
+sudo /usr/bin/systemctl restart nginx.service
+systemctl is-active nginx.service
+sudo -l /usr/bin/systemctl stop nginx.service
+sudo -l /usr/bin/id
+systemctl is-active nginx.service
+
+Record the actual responses. With arguments specified in the rule, the command’s arguments must match; leaving arguments unspecified would permit arbitrary arguments for that executable. ([man7.org](https://www.man7.org/linux/man-pages/man5/sudoers.5.html)) The two sudo -l checks with commands test authorization without executing those commands. ([man7.org](https://man7.org/linux/man-pages/man8/sudo.8.html?utm_source=openai)) A restart attempts to stop and then start the specified unit, while is-active reports its active state. ([freedesktop.org](https://www.freedesktop.org/software/systemd/man/261/systemctl.html?utm_source=openai))
+
+Verified course plan date: 2026-10-25

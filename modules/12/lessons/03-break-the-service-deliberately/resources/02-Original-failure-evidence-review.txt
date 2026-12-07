@@ -1,0 +1,23 @@
+Linux Administration: Servers, Bash and Troubleshooting — Lesson 3: Break the Service Deliberately
+Resource: Original-failure evidence review
+Purpose: Document the observed failure without substituting expected results for evidence.
+
+Lab server identifier: __________
+Snapshot reference and console access checked: __________
+Approved outage boundary: __________
+Service and exact tested address: __________
+Evidence directory: __________
+Start time, stop time, capture time (include time zone): __________
+Baseline unit state and startup-enabled state: __________
+Baseline request: actual response code, curl exit status, and acceptance result: __________
+Configuration capture exit status: __________
+Stop command exit status: __________
+After-stop unit state and startup-enabled state: __________
+After-stop request: actual response code or connection error, curl exit status: __________
+Journal events and their times: __________
+Does the observed client symptom match the intended single failure? __________
+Unexpected behavior or other affected services: __________
+Evidence files present and reviewed for sensitive content: __________
+State left in place for the recovery exercise: __________
+
+Verified course plan date: 2026-10-25

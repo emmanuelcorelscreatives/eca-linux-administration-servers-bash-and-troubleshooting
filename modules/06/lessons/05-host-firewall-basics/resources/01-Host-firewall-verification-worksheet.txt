@@ -1,0 +1,24 @@
+Linux Administration: Servers, Bash and Troubleshooting — Lesson 5: Host Firewall Basics
+Resource: Host firewall verification worksheet
+Purpose: Record the configured rules and observed client tests without assuming a command succeeded.
+
+Server address: ______
+Approved administration-client source address: ______
+Second test-client source address: ______
+Approved web-client network: ______
+Console recovery access confirmed: yes / no
+SSH listening address and port: ______
+Web listening address and port: ______
+Pre-existing ufw rules reviewed: ______
+Incoming default: ______  Outgoing default: ______
+SSH allowance, including source: ______
+Web allowance, including source: ______
+Active status and unexpected overlapping rules: ______
+Administration client → SSH: observed outcome ______
+Administration client → web: observed outcome ______
+Second client → web: observed outcome ______
+Second client → SSH: observed outcome ______
+Does the second client’s SSH result indicate a blocked connection or an authentication failure? ______
+Differences between intended and observed access, and the rule or source address to inspect: ______
+
+Verified course plan date: 2026-10-25

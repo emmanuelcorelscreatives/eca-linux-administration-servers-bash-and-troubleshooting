@@ -1,0 +1,40 @@
+Linux Administration: Servers, Bash and Troubleshooting — Lesson 5: Understand Links and File Metadata
+Resource: Link and metadata practice commands
+Purpose: Repeat the demonstration in a new, disposable home-directory folder.
+
+Run these commands individually in a Linux terminal. Start only if $HOME/link-lab does not already exist; otherwise choose an unused directory name and use it consistently.
+
+mkdir "$HOME/link-lab"
+cd "$HOME/link-lab"
+printf 'release one\n' > report.txt
+stat report.txt
+ln report.txt report.hard
+ln -s report.txt report.sym
+ls -li report.txt report.hard report.sym
+stat report.sym
+stat -L report.sym
+readlink report.sym
+cat report.txt report.hard report.sym
+printf 'added line\n' >> report.txt
+cat report.txt report.hard report.sym
+stat report.txt
+printf 'release two\n' > replacement.txt
+mv replacement.txt report.txt
+ls -li report.txt report.hard report.sym
+cat report.txt
+cat report.hard
+cat report.sym
+rm report.txt
+ls -li report.hard report.sym
+cat report.hard
+cat report.sym
+readlink report.sym
+printf 'release three\n' > report.txt
+cat report.txt
+cat report.sym
+cat report.hard
+ls -li report.txt report.hard report.sym
+
+Compare inode numbers and link counts before and after the move. The failed read of report.sym after rm is an expected part of this exercise.
+
+Verified course plan date: 2026-10-25

@@ -1,0 +1,26 @@
+Linux Administration: Servers, Bash and Troubleshooting — Lesson 6: Milestone 4: Diagnose a Storage Alert
+Resource: Storage incident report
+Purpose: Document the measured cause, resulting symptom, preserved evidence, cleanup decision, and recovery check.
+
+Incident start time: ______
+Evidence capture time: ______
+Affected mount and filesystem: ______
+Before cleanup — size, used, available, use percentage: ______
+Before cleanup — inode use: ______
+Largest directory and measured size: ______
+Large file and measured size: ______
+Observed write error: ______
+Cause of capacity pressure: ______
+Resulting write symptom: ______
+Preserved journal: ~/storage-incident/journal.txt
+Preserved write error: ~/storage-incident/write-error.txt
+Preserved measurements: ~/storage-incident/before-df.txt; ~/storage-incident/before-inodes.txt; ~/storage-incident/before-du.txt; ~/storage-incident/before-files.txt
+Preserved log: ~/storage-incident/access.log.preserved
+Original-to-copy comparison result: ______
+Cleanup performed and reason: ______
+Four-megabyte retest result: ______
+After cleanup — size, used, available, use percentage: ______
+At least 20 percent free? ______
+Operator follow-up for the real service’s log rotation or reopen procedure: ______
+
+Verified course plan date: 2026-10-25

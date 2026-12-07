@@ -1,0 +1,50 @@
+Linux Administration: Servers, Bash and Troubleshooting — Lesson 6: Milestone 10: Resolve a Seeded Incident
+Resource: Incident evidence and verification commands
+Purpose: Capture the initial state, preserve both request outcomes, make one reversible change, and record recovery.
+
+Run on the disposable fixture server. Retain the same shell so INCIDENT and SITE_URL remain set.
+
+INCIDENT="$HOME/incidents/$(date +%Y%m%dT%H%M%S%z)-web"
+mkdir -m 700 "$INCIDENT"
+{
+  date --iso-8601=seconds
+  sudo systemctl status nginx --no-pager
+  sudo journalctl -u nginx -b -n 30 --no-pager
+  sudo ss -ltnp
+  df -h /var/www/html
+  df -i /var/www/html
+  stat -c '%n %U:%G %a %y' /var/www/html/incident-check.html
+  sudo tail -n 30 /var/log/nginx/error.log
+} > "$INCIDENT/before.txt" 2>&1
+
+SITE_URL='http://127.0.0.1/incident-check.html'
+curl -si --max-time 5 "$SITE_URL" | tee "$INCIDENT/http-before.txt"
+curl -fsS --max-time 5 -o /dev/null "$SITE_URL"
+printf 'health_exit=%s\n' "$?"
+sudo tail -n 30 /var/log/nginx/access.log | tee "$INCIDENT/access-before.txt"
+sudo tail -n 30 /var/log/nginx/error.log | tee "$INCIDENT/error-before.txt"
+ps -eo user,pid,comm,args | grep '[n]ginx: worker process'
+sudo nginx -t
+sudo grep -nE 'listen|root|index|error_log' /etc/nginx/sites-enabled/default
+namei -l /var/www/html/incident-check.html
+stat -c '%n %U:%G %a %y' /var/www/html/incident-check.html
+# This fixture uses www-data; check the displayed worker account first.
+sudo -u www-data test -r /var/www/html/incident-check.html
+printf 'worker_read_exit=%s\n' "$?"
+
+# Only after the evidence matches the fixture and the documented baseline is 644:
+printf '%s\n' 'Target: /var/www/html/incident-check.html' 'Before: root:root mode 600' 'Change: restore documented public-page mode 644' 'Rollback: restore recorded mode 600' > "$INCIDENT/change.txt"
+sudo chmod 644 /var/www/html/incident-check.html
+stat -c '%n %U:%G %a' /var/www/html/incident-check.html
+sudo -u www-data test -r /var/www/html/incident-check.html
+printf 'worker_read_exit=%s\n' "$?"
+curl -fsS --max-time 5 "$SITE_URL" | tee "$INCIDENT/body-after.txt"
+curl -fsS --max-time 5 -o /dev/null "$SITE_URL"
+printf 'health_exit=%s\n' "$?" | tee "$INCIDENT/health-after.txt"
+curl -si --max-time 5 "$SITE_URL" | tee "$INCIDENT/http-after.txt"
+systemctl is-active nginx
+sudo tail -n 15 /var/log/nginx/access.log
+
+Interpretation references: Ubuntu documents the default single-site document root and enabled-site path. ([ubuntu.com](https://ubuntu.com/server/docs/how-to/web-services/configure-nginx/?utm_source=openai)) curl documents how --fail changes its exit status for HTTP errors. ([curl.se](https://curl.se/docs/manpage.html?code=xxx&utm_source=openai)) systemctl distinguishes a unit's active state from whether a particular request succeeds. ([freedesktop.org](https://freedesktop.org/software/systemd/man/latest/systemctl.html?utm_source=openai)) namei -l displays path components, modes, and owners. ([man7.org](https://man7.org/linux/man-pages/man1/namei.1.html?utm_source=openai)) GNU chmod changes the specified file's mode; it need not be applied recursively. ([gnu.org](https://www.gnu.org/software/coreutils/manual/html_node/chmod-invocation.html?utm_source=openai)) nginx documents separate request logging and configurable error logging. ([nginx.org](https://nginx.org/en/docs/http/ngx_http_log_module.html?utm_source=openai))
+
+Verified course plan date: 2026-10-25

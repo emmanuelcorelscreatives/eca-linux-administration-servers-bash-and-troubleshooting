@@ -1,0 +1,29 @@
+Linux Administration: Servers, Bash and Troubleshooting — Lesson 1: Disks, Partitions and Mounts
+Resource: Mounted-path mapping worksheet
+Purpose: Record an evidence-based path-to-device map and the configuration responsible for persistence.
+
+Chosen path: ______
+Active mount point (TARGET): ______
+Active source (SOURCE): ______
+Filesystem type (FSTYPE): ______
+Filesystem UUID, if present: ______
+Matching lsblk device path: ______
+Parent block device or device chain: ______
+Persistent configuration found in /etc/fstab or a mount unit: ______
+Configured source and mount point: ______
+Do active and configured details agree? ______
+Difference or unresolved detail: ______
+
+Read-only inspection commands:
+lsblk -o NAME,PATH,TYPE,SIZE,FSTYPE,UUID,MOUNTPOINTS
+findmnt --kernel --target / -o TARGET,SOURCE,FSTYPE,OPTIONS
+findmnt --kernel --target /etc -o TARGET,SOURCE,FSTYPE
+mount | grep ' on / '
+findmnt --fstab --mountpoint / -o SOURCE,TARGET,FSTYPE,OPTIONS
+cat /etc/fstab
+systemctl show --property=SourcePath,FragmentPath,What,Where -- -.mount
+findmnt --verify --verbose
+
+Use your server’s actual output. An empty fstab lookup is not an entry; record what the unit inspection shows rather than filling in an assumed value.
+
+Verified course plan date: 2026-10-25

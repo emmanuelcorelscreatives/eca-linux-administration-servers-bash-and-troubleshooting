@@ -1,0 +1,126 @@
+Linux Administration: Servers, Bash and Troubleshooting — Lesson 1: Navigate the Filesystem
+Resource: filesystem-navigation-practice.txt
+Purpose: A reusable command reference and practice sequence for navigating safely with absolute paths, relative paths, listings and controlled glob previews.
+
+FILESYSTEM NAVIGATION PRACTICE
+
+LOCATION CHECKS
+
+Print the current working directory:
+pwd
+
+Use this check when you connect, after every important directory change and before any location-sensitive operation.
+
+LISTINGS
+
+List visible entries in the current directory:
+ls
+
+Show a long listing, including dot-prefixed names:
+ls -la
+
+Inspect a directory entry without listing its contents:
+ls -ld /var/log
+
+List the immediate contents of a directory without moving into it:
+ls -l /var/log
+
+ABSOLUTE AND RELATIVE PATHS
+
+An absolute path starts at the root directory and begins with a forward slash:
+/var/log
+/etc/systemd
+/home/emmanuelcorels
+
+A relative path starts from the current working directory:
+log
+..
+.
+*.conf
+
+NAVIGATION
+
+Move using an absolute path:
+cd /var/log
+
+Move to the parent directory:
+cd ..
+
+Move into a child directory named log:
+cd log
+
+Return to the previous working directory:
+cd -
+
+Return to the home directory:
+cd
+
+The home-directory shortcut is:
+~
+
+Verify every important directory change:
+pwd
+
+SPECIAL DIRECTORY NAMES
+
+. means the current directory.
+.. means the parent directory.
+
+Inspect both without moving:
+ls -ld . ..
+
+GLOB PATTERNS
+
+* matches zero or more characters within one path component.
+? matches exactly one character within one path component.
+[0-9] matches one character in the stated range.
+
+Preview asterisk matches one per line:
+printf '%s\n' /etc/systemd/*.conf
+
+Preview question-mark matches:
+printf '%s\n' /proc/?
+
+Preview bracket-range matches:
+printf '%s\n' /proc/[0-9]
+
+Preview matches with ls while showing directory entries rather than their contents:
+ls -d /etc/systemd/*.conf
+
+A wildcard does not normally match a leading dot unless the pattern explicitly includes that dot. In a default Bash session, an unmatched pattern may remain unchanged, so a printed pattern is not proof that a matching pathname exists.
+
+SAFE NAVIGATION ROUTINE
+
+1. Confirm the starting location:
+pwd
+
+2. Inspect the destination without moving:
+ls -ld /etc/systemd
+
+3. Enter it with an absolute path:
+cd /etc/systemd
+
+4. Verify the resulting location:
+pwd
+
+5. Preview the required entries:
+ls -d *.conf
+
+6. Return to the previous location:
+cd -
+
+7. Verify the final location:
+pwd
+
+PRACTICE CHECKS
+
+- Navigate to /var/log using an absolute path and verify the result.
+- Move to /var using .. and verify the result.
+- Return to /var/log using the relative name log.
+- Return to the previous directory with cd -.
+- Inspect /etc/systemd without leaving the home directory.
+- Preview every .conf pathname directly inside /etc/systemd.
+- Confirm that a failed cd leaves the working directory unchanged.
+- Before using any glob with a command that changes data, print or list the complete expansion and inspect every matched path.
+
+Verified course plan date: 2026-10-25

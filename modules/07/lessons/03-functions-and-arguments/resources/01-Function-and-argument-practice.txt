@@ -1,0 +1,49 @@
+Linux Administration: Servers, Bash and Troubleshooting — Lesson 3: Functions and Arguments
+Resource: Function and argument practice
+Purpose: Copyable final script and invocations for checking its command-line contract.
+
+Save as service-note.sh:
+#!/usr/bin/env bash
+
+usage() {
+  printf 'Usage: %s {check|restart} SERVICE\n' "${0##*/}" >&2
+  printf 'Prints a plan; does not change a service.\n' >&2
+}
+
+emit_plan() {
+  if (( $# != 2 )); then
+    printf 'Internal error: emit_plan expects ACTION and SERVICE.\n' >&2
+    return 2
+  fi
+  local action=$1
+  local service=$2
+  printf 'Plan: %s %s\n' "$action" "$service"
+}
+
+main() {
+  if (( $# != 2 )); then
+    usage
+    return 2
+  fi
+  local action=$1
+  local service=$2
+  case $action in
+    check) emit_plan "Check" "$service" ;;
+    restart) emit_plan "Restart" "$service" ;;
+    *) usage; return 2 ;;
+  esac
+}
+
+main "$@"
+
+Run these checks separately:
+bash -n service-note.sh
+bash service-note.sh check nginx; printf 'status=%s\n' "$?"
+bash service-note.sh restart nginx; printf 'status=%s\n' "$?"
+bash service-note.sh; printf 'status=%s\n' "$?"
+bash service-note.sh check nginx extra; printf 'status=%s\n' "$?"
+bash service-note.sh reload nginx; printf 'status=%s\n' "$?"
+
+Reference notes: A function runs when called, and its call supplies its positional parameters. ([gnu.org](https://www.gnu.org/s/bash/manual/html_node/Shell-Functions.html?utm_source=openai)) The function’s argument count is available through $#; its positional parameters are restored to the caller after it finishes. ([gnu.org](https://www.gnu.org/s/bash/manual/html_node/Shell-Functions.html?utm_source=openai)) The local builtin limits a variable’s scope to the function and functions it calls. ([gnu.org](https://www.gnu.org/s/bash/manual/html_node/Bash-Builtins.html?utm_source=openai)) An explicit numeric return sets a function’s return status. ([gnu.org](https://www.gnu.org/s/bash/manual/html_node/Shell-Functions.html?utm_source=openai)) Bash printf formats arguments for output. ([gnu.org](https://www.gnu.org/s/bash/manual/html_node/Bash-Builtins.html?utm_source=openai))
+
+Verified course plan date: 2026-10-25

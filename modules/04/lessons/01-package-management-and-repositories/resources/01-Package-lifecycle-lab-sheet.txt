@@ -1,0 +1,40 @@
+Linux Administration: Servers, Bash and Troubleshooting — Lesson 1: Package Management and Repositories
+Resource: Package lifecycle lab sheet
+Purpose: Record the commands, observed installed version, repository listing, and final package state without inventing results.
+
+Practice package: tree
+Platform used in the lesson: Ubuntu 24.04 with apt
+
+1. Read configured sources: cat /etc/apt/sources.list.d/ubuntu.sources
+2. Refresh repository indexes: sudo apt update
+   Proceed only if the refresh completes without a repository error.
+3. Inspect availability: apt-cache policy tree
+   Installed before action: __________
+   Candidate before action: __________
+   If Candidate is (none), stop; do not attempt this install from the configured sources.
+4. Review and, if appropriate, confirm: sudo apt install tree
+   Packages proposed for installation: __________
+5. Query the installed version: dpkg-query -W -f='${Package} ${Version}\n' tree
+   Installed version observed: __________
+6. Inspect source listings: apt-cache policy tree
+   Repository address(es) shown beneath the installed version: __________
+   Release/component for each: __________
+   If more than one repository lists the same version, record each. A repository listing alone does not identify which mirror delivered a particular download.
+7. Refresh and check for a newer candidate: sudo apt update; apt-cache policy tree
+   Installed: __________  Candidate: __________
+8. Review the proposed single-package action: sudo apt install --only-upgrade tree
+   Confirm only an acceptable transaction. If there is no newer candidate, record 'no upgrade available', not 'upgraded'.
+9. Recheck: dpkg-query -W -f='${Package} ${Version}\n' tree; apt-cache policy tree
+   Final installed version: __________
+   Repository address(es) and release/component listed for that version: __________
+10. Create the record: nano ~/package-manifest.txt
+    Package: tree
+    Installed version: [copy the final observed version]
+    Repository source listed for installed version: [copy matching address and release/component; include every match]
+    Status: installed
+11. Review and, if appropriate, confirm: sudo apt remove tree
+12. Verify: apt-cache policy tree
+    Installed after removal: __________
+13. Update ~/package-manifest.txt to 'Status: removed'. Keep its version and source as the last observed installed-package record, not as a claim that the package remains installed.
+
+Verified course plan date: 2026-10-25

@@ -1,0 +1,7 @@
+Linux Administration: Servers, Bash and Troubleshooting — Lesson 4: Input Validation and Temporary Files
+Resource: Command reference
+Purpose: Concise reference for the file tests, temporary-file creation, and exit cleanup used here.
+
+In Bash, -f tests for a regular file, -r for readability, and -s for a size greater than zero. ([gnu.org](https://www.gnu.org/software/bash/manual/html_node/Bash-Conditional-Expressions.html?utm_source=openai)) GNU Coreutils mktemp creates a temporary file and prints its name; using its created file avoids constructing a predictable name yourself. ([gnu.org](https://www.gnu.org/software/coreutils/manual/html_node/mktemp-invocation.html?utm_source=openai)) A Bash EXIT trap runs its action when the shell exits. ([gnu.org](https://www.gnu.org/s/bash/manual/html_node/Bourne-Shell-Builtins.html?utm_source=openai))
+
+Verified course plan date: 2026-10-25

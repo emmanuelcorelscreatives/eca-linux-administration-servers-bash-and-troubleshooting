@@ -1,0 +1,38 @@
+Linux Administration: Servers, Bash and Troubleshooting — Lesson 3: Automate Updates Carefully
+Resource: Maintenance-window plan
+Purpose: Reusable operator plan for separating security fixes, application changes, and reboot approval.
+
+Server and service: ____________________
+Time zone: ____________________
+Approved window and date: ____________________
+Primary operator / backup operator: ____________________
+Console access confirmed by: ____________________
+
+Automatic security-update policy: Record enabled interval, allowed origins, service-restart behavior, and automatic-reboot decision. State whether unattended activity outside this window is acceptable: ____________________
+Urgent security fix: Approval contact and earliest safe response route: ____________________
+
+Preflight time: ______
+Confirm a recoverable snapshot or backup: ______
+Protect data written after the restore point: ______
+Record baseline service state and known-page response: ______
+
+Security-update segment: ______ to ______
+Approved packages or security scope: ____________________
+Candidate versions and proposed effects reviewed by: ____________________
+
+Application-change segment: ______ to ______
+Separate approval, tested release, and skip condition: ____________________
+
+Reboot decision segment: ______ to ______
+Pre-change reboot-marker state: ______
+Post-update marker and affected services reviewed: ______
+Decision maker and console operator: ____________________
+If reboot is not needed, use this time for: ____________________
+
+Verification and recovery segment: ______ to ______
+Compare service state and known-page response with baseline: ____________________
+If verification fails, stop further changes and record the observed failure.
+Approved restore method and post-snapshot data protection: ____________________
+Escalation contact and latest decision time: ____________________
+
+Verified course plan date: 2026-10-25

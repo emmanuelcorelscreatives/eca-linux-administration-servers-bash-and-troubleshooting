@@ -1,0 +1,24 @@
+Linux Administration: Servers, Bash and Troubleshooting — Lesson 6: Milestone 6: Build a Health Check
+Resource: Health-check test matrix and operator note
+Purpose: Provide expected fixture outcomes and a concise guide to running and interpreting the live check.
+
+Expected fixture matrix; these are not live-server measurements:
+
+ok: WEB OK, DISK OK, SERVICE OK, LOG OK; exit 0.
+disk_high: DISK WARN at 91%; other checks OK; exit 1.
+recent_error: LOG WARN; other checks OK; exit 1.
+web_down: WEB FAIL; other checks OK; exit 2.
+service_down: SERVICE FAIL; other checks OK; exit 2.
+disk_unknown: DISK UNKNOWN; other checks OK; exit 3.
+journal_unknown: LOG UNKNOWN; other checks OK; exit 3.
+multi: WEB FAIL, DISK WARN, SERVICE OK, LOG WARN; exit 2.
+unknown_multi: WEB FAIL, DISK UNKNOWN, SERVICE OK, LOG OK; exit 3.
+
+Operator use:
+1. Confirm url, unit, disk_path, and limit in health-check.sh. Use an account permitted to read the relevant service journal.
+2. Check syntax: bash -n "$HOME/health-lab/health-check.sh". Run the live check without the fixture PATH: bash "$HOME/health-lab/health-check.sh"; printf 'exit=%s\n' "$?".
+3. Read every WEB, DISK, SERVICE, and LOG line. Exit 0 means all four passed; 1 identifies a warning; 2 identifies a failed web or service check; 3 means at least one check could not be completed. The exit code is the highest severity reported, not a count of problems.
+4. For LOG WARN, inspect timestamped entries: journalctl -u nginx.service --since '-10 minutes' -p err --no-pager. For UNKNOWN, restore the ability to check that condition before calling the server healthy.
+5. Keep the fixture results separate from live results. The script detects conditions but does not repair them.
+
+Verified course plan date: 2026-10-25

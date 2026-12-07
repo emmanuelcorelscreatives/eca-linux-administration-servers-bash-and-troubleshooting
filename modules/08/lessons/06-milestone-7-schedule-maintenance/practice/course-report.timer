@@ -1,0 +1,10 @@
+[Unit]
+Description=Schedule course disk-space report
+
+[Timer]
+OnCalendar=*-*-* 03:10:00
+AccuracySec=1min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

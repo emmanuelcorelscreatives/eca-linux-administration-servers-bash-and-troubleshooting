@@ -1,0 +1,50 @@
+Linux Administration: Servers, Bash and Troubleshooting — Lesson 3: SSH Keys and Profiles
+Resource: Non-root SSH key and client-profile practice sheet
+Purpose: A follow-along command sequence and verification record for the training server.
+
+Prerequisites: an existing non-root server account named ops; its approved initial login or console route; and the server address from your asset record. Run client commands on your own Linux client, not on the server. Keep the original access route working during the test.
+
+CLIENT — record the real destination for this terminal session:
+read -r -p "Server address: " SERVER_IP
+
+CLIENT — prepare the key directory and check for an existing key:
+mkdir -p -m 700 "$HOME/.ssh"
+chmod 700 "$HOME/.ssh"
+ls -l "$HOME/.ssh/id_ed25519_labops"
+If that private key already exists, do not overwrite it. Investigate or choose a different key filename and update every matching command and profile line.
+
+CLIENT — create and protect a new key pair; enter a passphrase interactively:
+ssh-keygen -t ed25519 -a 100 -f "$HOME/.ssh/id_ed25519_labops" -C "lab-web ops"
+chmod 600 "$HOME/.ssh/id_ed25519_labops"
+ls -l "$HOME/.ssh/id_ed25519_labops" "$HOME/.ssh/id_ed25519_labops.pub"
+
+TRUST CHECK — before accepting a first connection, compare its server host-key fingerprint against one obtained through your trusted console or asset record. Where authorized, a server-console command for the Ed25519 host-key fingerprint is:
+ssh-keygen -l -f /etc/ssh/ssh_host_ed25519_key.pub
+
+CLIENT — install only the public key through the established ops access route:
+ssh-copy-id -i "$HOME/.ssh/id_ed25519_labops.pub" "ops@$SERVER_IP"
+
+CLIENT — edit ~/.ssh/config without removing existing entries:
+nano "$HOME/.ssh/config"
+Add a separate block below. Replace <actual-server-address> with the address from your asset record before saving; do not leave the angle-bracket placeholder in the file.
+Host lab-web
+    HostName <actual-server-address>
+    User ops
+    IdentityFile ~/.ssh/id_ed25519_labops
+    IdentitiesOnly yes
+    IdentityAgent none
+    PasswordAuthentication no
+    KbdInteractiveAuthentication no
+
+CLIENT — protect and inspect the profile:
+chmod 600 "$HOME/.ssh/config"
+ssh -G lab-web | grep -E '^(hostname|user|identityfile|identitiesonly|identityagent|passwordauthentication|kbdinteractiveauthentication) '
+Check for the correct destination and account, the intended identityfile, and any unexpected additional identityfile entries.
+
+CLIENT — test and inspect the authentication method and remote account:
+ssh -v lab-web 'id -un'
+Evidence to record: destination address; evaluated user and identityfile; whether verbose SSH output identifies the intended offered key and publickey authentication; the actual remote-account result; whether the original access route remains usable. Do not record passphrases or private-key contents.
+
+If authentication fails, recheck the evaluated client profile and compare the public key with ops’s authorized_keys through the trusted route. Check ownership and permissions there; never make the destination broadly writable to bypass a rejection.
+
+Verified course plan date: 2026-10-25

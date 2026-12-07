@@ -1,0 +1,31 @@
+Linux Administration: Servers, Bash and Troubleshooting — Lesson 6: Milestone 1: Build a Service Inventory
+Resource: Worked-example command sequence
+Purpose: Reproducible commands for the nginx-based example; replace candidate paths with paths observed on the training server.
+
+mkdir -p "$HOME/service-inventory"
+systemctl show -p FragmentPath --value nginx.service
+systemctl show -p FragmentPath --value ssh.service
+ls -ld /etc/nginx/sites-available/default /etc/nginx/sites-enabled/default /etc/ssh/sshd_config /var/log/nginx /var/backups /var/www/html
+ls -l /etc/nginx/sites-enabled/default
+readlink -f /etc/nginx/sites-enabled/default
+grep -nE '^[[:space:]]*(root|access_log|error_log)[[:space:]]' /etc/nginx/sites-available/default /etc/nginx/nginx.conf
+# Run the following stat command only with paths confirmed to exist; adjust the list first.
+stat -c '%n | %U:%G | %F' /etc/nginx/sites-available/default /etc/nginx/sites-enabled/default /etc/ssh/sshd_config /var/log/nginx /var/backups /var/www/html | tee "$HOME/service-inventory/path-facts.txt"
+ls -la /var/backups
+cp "$HOME/service-inventory/path-facts.txt" "$HOME/service-inventory/inventory.txt"
+nano "$HOME/service-inventory/inventory.txt"
+cat "$HOME/service-inventory/inventory.txt"
+# Use a verified, appropriate non-secret training configuration as the source.
+cp /etc/nginx/sites-available/default "$HOME/service-inventory/site.before"
+cp "$HOME/service-inventory/site.before" "$HOME/service-inventory/site.working"
+cmp -s "$HOME/service-inventory/site.before" "$HOME/service-inventory/site.working" && printf 'Copies match before change\n'
+printf '\n# Inventory exercise: disposable copy only\n' >> "$HOME/service-inventory/site.working"
+diff -u "$HOME/service-inventory/site.before" "$HOME/service-inventory/site.working" | tee "$HOME/service-inventory/change.diff"
+cp "$HOME/service-inventory/site.before" "$HOME/service-inventory/site.working"
+cmp -s "$HOME/service-inventory/site.before" "$HOME/service-inventory/site.working" && printf 'Restored copy matches baseline\n'
+diff -u "$HOME/service-inventory/site.before" "$HOME/service-inventory/site.working"
+ls -l "$HOME/service-inventory/inventory.txt" "$HOME/service-inventory/path-facts.txt" "$HOME/service-inventory/change.diff"
+
+Reference basis for the example: Ubuntu documents the default nginx site’s served directory and site configuration layout. ([ubuntu.com](https://ubuntu.com/server/docs/how-to/web-services/configure-nginx/?utm_source=openai)) Ubuntu identifies the SSH server configuration path. ([documentation.ubuntu.com](https://documentation.ubuntu.com/release-notes/24.04/?utm_source=openai)) The systemd manual describes unit-file inspection. ([freedesktop.org](https://www.freedesktop.org/software/systemd/man/261/systemctl.html?utm_source=openai)) GNU documents `stat` formatting, copying files, and unified diffs. ([gnu.org](https://www.gnu.org/software/coreutils/manual/html_node/stat-invocation.html?utm_source=openai))
+
+Verified course plan date: 2026-10-25

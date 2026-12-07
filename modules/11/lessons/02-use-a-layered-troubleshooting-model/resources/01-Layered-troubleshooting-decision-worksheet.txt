@@ -1,0 +1,23 @@
+Linux Administration: Servers, Bash and Troubleshooting — Lesson 2: Use a Layered Troubleshooting Model
+Resource: Layered troubleshooting decision worksheet
+Purpose: Choose one discriminating test at a time and record the earliest observed failure.
+
+Incident symptom and affected client: ______
+Original URL and first-seen time: ______
+Known server address, site port, web unit, process, site file, service account, and any upstream (from the asset record): ______
+
+For each applicable row, write the observed result before choosing the next test.
+1. Client — Question: Does the reported hostname resolve on the affected client? Test: getent ahostsv4 HOSTNAME; request the original URL with curl. Observation: ______
+2. Network — Question: Does the client have a route, and can it connect to the known server address? Tests: ip route get SERVER_IP; timed curl from client; compare with curl on the server to its loopback address. A route alone does not establish reachability. Observation: ______
+3. Service — Question: Is the expected address and port listening? Test: sudo ss -lntp '( sport = :80 )' for an HTTP site on port 80. Observation: ______
+4. Process — Question: Is the inventoried web unit active, and is its expected process present? Tests: systemctl show -p ActiveState -p SubState UNIT; ps -C PROCESS -o pid,comm,args. Observation: ______
+5. Filesystem — Question: Does the expected file exist, and can the service account read it? Tests: stat -- SITE_FILE; sudo -u SERVICE_ACCOUNT test -r -- SITE_FILE; echo $?. Observation: ______
+6. Configuration — Question: Does the configured web server pass a syntax check? Use sudo nginx -t for nginx or sudo apachectl configtest for Apache HTTP Server. A pass does not establish that the site points to the right content or upstream. Observation: ______
+7. Dependency — Question: Which declared units and actual application upstream does this site require? Test declared relationships with systemctl show -p Requires -p Wants -p After UNIT; test an inventoried HTTP upstream directly if present. Observation: ______
+
+Earliest boundary shown failing: ______
+Evidence from the preceding test that supports this boundary: ______
+What this evidence does not yet establish: ______
+One narrower next test, if results conflict: ______
+
+Verified course plan date: 2026-10-25

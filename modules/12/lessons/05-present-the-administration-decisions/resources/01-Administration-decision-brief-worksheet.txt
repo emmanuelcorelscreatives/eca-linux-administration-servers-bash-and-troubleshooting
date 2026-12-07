@@ -1,0 +1,23 @@
+Linux Administration: Servers, Bash and Troubleshooting — Lesson 5: Present the Administration Decisions
+Resource: Administration decision-brief worksheet
+Purpose: A concise speaking brief to fill with the project's actual choices, evidence, costs, and remaining risks.
+
+Purpose: [Who needs access? What must the site do? What must be recoverable?]
+
+For EACH of access, logging, backup scope, scheduling, and hardening:
+Decision: [The choice actually implemented]
+Risk reduced: [A specific failure or exposure]
+Cost or tradeoff: [Storage, effort, usability, recovery burden, or other cost]
+Proof: [Exact project evidence item and the test it supports]
+Remaining limit: [What that evidence does not establish]
+
+Access — Include an approved route, a refused route, privilege limits, and a recovery route.
+Logging — Identify which records establish request and service timelines; record retention and its cost.
+Backup scope — List included data, excluded data, how exclusions are recreated, and what the restore test compared.
+Recovery — RPO goal: [ ]. Latest usable recovery point measured: [ ]. RTO goal: [ ]. Controlled recovery time measured: [ ]. If a goal was missed: [priority change].
+Scheduling — Name the scheduler, missed-run behavior, bounded runtime, overlap prevention, and evidence of job outcome.
+Hardening — Tie each tested control to an exposure; include ongoing certificate and configuration work.
+
+Closing answer: The most important remaining risk is [ ], and the next operational action is [ ].
+
+Verified course plan date: 2026-10-25

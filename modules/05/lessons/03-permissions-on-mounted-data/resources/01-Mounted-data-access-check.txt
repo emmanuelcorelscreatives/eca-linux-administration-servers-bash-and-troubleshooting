@@ -1,0 +1,16 @@
+Linux Administration: Servers, Bash and Troubleshooting — Lesson 3: Permissions on Mounted Data
+Resource: Mounted-data access check
+Purpose: Record the evidence needed to approve a mounted path for a service.
+
+Path and required operation: ______
+Service process account and groups, checked from the running process and id: ______
+Unrelated account for denial test: ______
+Exact supplying mount, type and effective options, checked with findmnt --target PATH --output TARGET,SOURCE,FSTYPE,OPTIONS: ______
+Owner, group and mode of the mounted directory and required files, checked with stat: ______
+Parent-directory route, checked with namei -l PATH: ______
+Required operation run as the service account; observed output and exit status: ______
+Operation that must be denied to the service account; observed exit status: ______
+Read attempt run as an unrelated account; observed error and exit status: ______
+Any mismatch, smallest corrective change, and result of repeating both positive and negative tests: ______
+
+Verified course plan date: 2026-10-25

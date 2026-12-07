@@ -1,0 +1,39 @@
+Linux Administration: Servers, Bash and Troubleshooting — Lesson 3: Ownership and Shared Directories
+Resource: Shared workspace practice commands
+Purpose: Provide a repeatable command sequence for the lesson’s isolated workspace.
+
+Prerequisites: emmanuel_corels and site_editor exist, both belong to site_team, and you have authorized sudo access. Use an unused /srv/site-work path.
+
+getent group site_team
+id -nG emmanuel_corels
+id -nG site_editor
+ls -ld /srv
+test ! -e /srv/site-work && printf 'Path is free\n'
+
+Continue only if the path is free:
+sudo mkdir /srv/site-work
+sudo chown emmanuel_corels:site_team /srv/site-work
+sudo chmod 2770 /srv/site-work
+ls -ld /srv/site-work
+
+Test creation as each account:
+sudo -u emmanuel_corels -- sh -c 'printf "Draft one\n" > /srv/site-work/plan.txt'
+sudo -u site_editor -- sh -c 'printf "Review notes\n" > /srv/site-work/review.txt'
+ls -l /srv/site-work/plan.txt /srv/site-work/review.txt
+
+Test explicit group write access to an existing file:
+sudo -u emmanuel_corels -- chmod g+rw /srv/site-work/plan.txt
+sudo -u site_editor -- sh -c 'printf "Reviewed by site_editor\n" >> /srv/site-work/plan.txt'
+sudo -u emmanuel_corels -- cat /srv/site-work/plan.txt
+
+Test inheritance in a subdirectory:
+sudo -u site_editor -- mkdir /srv/site-work/drafts
+ls -ld /srv/site-work/drafts
+sudo -u site_editor -- chmod g+rwx /srv/site-work/drafts
+sudo -u emmanuel_corels -- sh -c 'printf "Inside draft\n" > /srv/site-work/drafts/note.txt'
+ls -ld /srv/site-work/drafts
+ls -l /srv/site-work/drafts/note.txt
+
+Check that the workspace and drafts directory have site_team as their group and an s in the group-execute position. Check that files created by the two accounts retain their individual user owners and inherit site_team as their group.
+
+Verified course plan date: 2026-10-25

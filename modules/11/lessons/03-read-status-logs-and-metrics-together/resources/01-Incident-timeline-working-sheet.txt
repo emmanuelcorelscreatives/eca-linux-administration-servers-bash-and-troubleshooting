@@ -1,0 +1,27 @@
+Linux Administration: Servers, Bash and Troubleshooting — Lesson 3: Read Status, Logs and Metrics Together
+Resource: Incident timeline working sheet
+Purpose: Record one time-aligned account using observations captured from the training server.
+
+Incident and affected request: ____________________
+Reported first-seen time, time zone, and reporter: ____________________
+Server clock reference and offset: ____________________
+Unit name: ____________________
+Exact application test address and path: ____________________
+
+Server time or measurement window | Source | Direct observation | Inference and limit
+____________________ | user report | ____________________ | report; not yet a server measurement
+____________________ | systemd status or property | ____________________ | ____________________
+____________________ | unit journal | ____________________ | ____________________
+____________________ | system journal | ____________________ | ____________________
+____________________ | CPU and process sample | ____________________ | current sample only
+____________________ | memory and storage sample | ____________________ | current sample only
+____________________ | application request | ____________________ | applies to tested address and path
+
+Earliest supported event: ____________________
+First observed user-facing failure: ____________________
+Later observed recovery, if any: ____________________
+Unresolved gap or competing explanation: ____________________
+
+Use the real unit name and documented test endpoint for your server. Starting commands: date --iso-8601=seconds; systemctl status nginx.service --no-pager; systemctl show nginx.service -p ActiveState -p SubState -p Result -p ActiveEnterTimestamp -p InactiveEnterTimestamp --no-pager; sudo journalctl -b -u nginx.service --since '-30 min' -o short-iso-precise --no-pager; sudo journalctl -b --since '-30 min' -o short-iso-precise --no-pager; vmstat -y 1 3; ps -eo pid,stat,%cpu,%mem,comm --sort=-%cpu | head -n 12; free -h; df -h / /var/log; df -i / /var/log. Widen the journal window when the reported incident began earlier. Put a server timestamp before and after each resource sample and application test.
+
+Verified course plan date: 2026-10-25

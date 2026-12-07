@@ -1,0 +1,36 @@
+Linux Administration: Servers, Bash and Troubleshooting — Lesson 5: Web Logs and Request Evidence
+Resource: Lesson 53 Command Sheet
+Purpose: Provides the complete Nginx log-correlation demonstration commands in execution order.
+
+# Replace training.example.test if your configured site name differs.
+
+# 1. Discover active log paths and formats.
+sudo nginx -T 2>&1 | grep -nE 'log_format|access_log|error_log'
+
+# 2. Follow new entries in the configured logs.
+sudo tail -n 0 -F /var/log/nginx/access.log /var/log/nginx/error.log
+
+# 3. In a second terminal, generate a marked successful request.
+site=training.example.test
+marker="L53-OK-$(date -u +%Y%m%dT%H%M%SZ)"
+curl --resolve "$site:443:127.0.0.1" -A "lesson53-$marker" -sS -o /dev/null -w 'status=%{http_code}\n' "https://$site/?trace=$marker"
+printf 'marker=%s\n' "$marker"
+sudo grep -F "$marker" /var/log/nginx/access.log
+
+# 4. Generate a marked request for a missing resource.
+marker="L53-MISS-$(date -u +%Y%m%dT%H%M%SZ)"
+curl --resolve "$site:443:127.0.0.1" -A "lesson53-$marker" -sS -o /dev/null -w 'status=%{http_code}\n' "https://$site/$marker.html?trace=$marker"
+printf 'marker=%s\n' "$marker"
+sudo grep -F "$marker" /var/log/nginx/access.log /var/log/nginx/error.log
+
+# 5. Preserve the matching evidence.
+mkdir -p "$HOME/lab53"
+sudo grep -F "$marker" /var/log/nginx/access.log /var/log/nginx/error.log | tee "$HOME/lab53/request-evidence.txt"
+
+# 6. Review the practice excerpts.
+cat "$HOME/lab53/web-log-practice.log"
+grep -E '" (400|404) ' "$HOME/lab53/web-log-practice.log"
+awk '$9 ~ /^(400|404)$/ {print $1, $7, $9}' "$HOME/lab53/web-log-practice.log"
+grep -E '/\.env|/wp-login\.php|%2[fF]|%ZZ' "$HOME/lab53/web-log-practice.log"
+
+Verified course plan date: 2026-10-25

@@ -1,0 +1,36 @@
+Linux Administration: Servers, Bash and Troubleshooting — Lesson 6: Milestone 8: Harden the Training Web Server
+Resource: Training-site NGINX configuration
+Purpose: Complete example site file for the Ubuntu NGINX lab; retain the existing known page at /srv/training-site/index.html.
+
+# /etc/nginx/sites-available/training-site
+server {
+    listen 80;
+    server_name training.test;
+    return 301 https://$host$request_uri;
+}
+
+server {
+    listen 443 ssl;
+    server_name training.test;
+    root /srv/training-site;
+    index index.html;
+
+    ssl_certificate /etc/nginx/training-site.crt;
+    ssl_certificate_key /etc/nginx/training-site.key;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    server_tokens off;
+
+    access_log /var/log/nginx/training-site.access.log;
+    error_log /var/log/nginx/training-site.error.log warn;
+
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header X-Frame-Options "DENY" always;
+    add_header Referrer-Policy "no-referrer" always;
+
+    location / {
+        try_files $uri $uri/ =404;
+    }
+}
+
+
+Verified course plan date: 2026-10-25

@@ -1,0 +1,46 @@
+Linux Administration: Servers, Bash and Troubleshooting — Lesson 4: Restore and Validate
+Resource: Recovery and acceptance record
+Purpose: Record the documented repair, evidence for every project acceptance check, recovery time, and guide corrections.
+
+INCIDENT AND GUIDE
+Incident identifier: ______
+First-seen time, with timezone: ______
+Recovery start time, with timezone: ______
+Approved access route and account: ______
+Recovery guide location and revision: ______
+Acceptance contract location and revision: ______
+Original symptom and preserved evidence location: ______
+
+DIAGNOSIS AND REPAIR
+First failing layer and supporting observation: ______
+Relevant unit status and journal times: ______
+Configuration test and observed result: ______
+Guide branch followed: ______
+Exact repair action, time, and observed result: ______
+If data or configuration was restored: backup identifier, integrity check, restored paths, ownership and permission comparison, and post-restore test: ______
+Rollback instruction available if repair fails: ______
+
+ACCEPTANCE RECORD
+For each line, enter the contract's exact pass condition, test location and command, test time, observed result, evidence location, and PASS or FAIL. Do not mark a line PASS from another line's result.
+1. Approved console or non-root SSH access: ______
+2. Web unit running and required boot behavior: ______
+3. Correct page and content from local and approved remote clients: ______
+4. Configuration, certificate, and required web hardening: ______
+5. Intended service file access and denied unauthorized access: ______
+6. Manual monitoring result, scheduled execution evidence, and notification path: ______
+7. Matching request log, relevant error log, and unit journal evidence: ______
+8. Firewall: permitted web and administration attempts; prohibited attempt from its specified source: ______
+9. Backup scope, checksum, freshness, protection, and applicable clean-location restore evidence: ______
+10. Any additional project-specific contract checks: ______
+
+CLOSEOUT
+Final passing time, with timezone: ______
+First-seen to final passing time: ______
+Recovery start to final passing time: ______
+Recovery-time target and comparison: ______
+Failed checks and retest evidence, if any: ______
+Recovery-guide correction, or 'none': ______
+Location of before-and-after evidence and completed contract: ______
+Close the incident only when every required check has a recorded passing result.
+
+Verified course plan date: 2026-10-25

@@ -1,0 +1,7 @@
+[Unit]
+Description=Course health check
+
+[Service]
+Type=oneshot
+TimeoutStartSec=70s
+ExecStart=/usr/local/libexec/course-scheduled-run health /usr/local/libexec/course-health-check.sh

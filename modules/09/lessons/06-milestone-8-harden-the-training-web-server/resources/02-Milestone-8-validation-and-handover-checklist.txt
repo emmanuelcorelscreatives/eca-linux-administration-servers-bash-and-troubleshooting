@@ -1,0 +1,35 @@
+Linux Administration: Servers, Bash and Troubleshooting — Lesson 6: Milestone 8: Harden the Training Web Server
+Resource: Milestone 8 validation and handover checklist
+Purpose: Record observed results and attach genuine output rather than treating proposed results as evidence.
+
+Server and rollback
+[ ] Console access confirmed before firewall changes.
+[ ] Previous site configuration saved as /etc/nginx/sites-available/training-site.pre-m8.
+[ ] Intended site enabled; conflicting default enabled link removed if present.
+[ ] sudo nginx -t passed before sudo systemctl reload nginx.
+[ ] NGINX active; intended web listeners identified.
+
+Certificate and site
+[ ] Certificate matches training.test; lab private key is restricted to root.
+[ ] Local curl request using --resolve and --cacert returns the known page.
+[ ] Independent client reaches the intended web port and known page.
+[ ] Response contains X-Content-Type-Options, X-Frame-Options, and Referrer-Policy.
+[ ] NGINX version is not exposed in the normal Server response header.
+[ ] Missing page produces an HTTP failure and a nonzero curl --fail result.
+
+Administration boundary
+[ ] Approved administration client address recorded in the change log.
+[ ] Firewall permits intended web ports and SSH only from approved source; no broader allow remains.
+[ ] New SSH connection succeeds from approved client using the established non-root account.
+[ ] SSH attempt from a separate unapproved client is blocked.
+[ ] Console recovery route remains available.
+
+Evidence and monitoring
+[ ] Matching missing-m8-check entry located in the site access log.
+[ ] Site error log and NGINX journal inspected; record actual findings, including if no relevant entry exists.
+[ ] Existing web-availability check targets the verified encrypted endpoint and its actual run result is recorded.
+[ ] Save the active site file, firewall status, configuration-test output, curl headers and body, client test results, and relevant logs with the administration notebook.
+
+For each check: record the time, machine where the test ran, command or action, observed result, and any unresolved issue.
+
+Verified course plan date: 2026-10-25

@@ -1,0 +1,82 @@
+Linux Administration: Servers, Bash and Troubleshooting — Lesson 6: Milestone 2: Harden Local Access
+Resource: Milestone lab commands
+Purpose: Provide a repeatable command transcript for an unused-name, disposable Ubuntu lab.
+
+Check that account and directory names are unused before creating the example. Review every removal command against the lab you actually built. Run privileged steps from the existing administrator account.
+
+getent passwd sharedops opsalice opsbob
+getent group opsmaint
+ls -ld /srv/shared-maint /srv/ops-maint
+command -v systemctl
+
+# Create the disposable unsafe example.
+sudo useradd -m -s /bin/bash sharedops
+sudo install -d -m 0777 /srv/shared-maint
+printf 'Maintenance log\n' | sudo tee /srv/shared-maint/notes.txt >/dev/null
+sudo -u nobody sh -c 'printf "unwanted\n" > /srv/shared-maint/unwanted.txt'
+ls -ld /srv/shared-maint
+
+# Create distinct accounts and their group; enter unique passwords interactively.
+sudo groupadd opsmaint
+sudo useradd -m -s /bin/bash opsalice
+sudo useradd -m -s /bin/bash opsbob
+sudo usermod -aG opsmaint opsalice
+sudo usermod -aG opsmaint opsbob
+sudo passwd opsalice
+sudo passwd opsbob
+id opsalice
+id opsbob
+
+# Build the restricted workspace and review the source note before copying.
+sudo install -d -o root -g opsmaint -m 2770 /srv/ops-maint
+sudo cat /srv/shared-maint/notes.txt
+sudo install -o root -g opsmaint -m 0660 /srv/shared-maint/notes.txt /srv/ops-maint/notes.txt
+stat -c '%A %a %U:%G %n' /srv/ops-maint /srv/ops-maint/notes.txt
+
+# Test group inheritance and collaboration.
+sudo -u opsalice sh -c 'umask 007; printf "%s\n" "checked" > /srv/ops-maint/check.txt'
+stat -c '%A %a %U:%G %n' /srv/ops-maint/check.txt
+sudo -u opsbob cat /srv/ops-maint/check.txt
+sudo -u opsbob sh -c 'printf "%s\n" "reviewed" >> /srv/ops-maint/check.txt'
+
+# Test an unrelated account. Any UNEXPECTED ALLOW is a failed check.
+for mode in r w x; do if sudo -u nobody test "-$mode" /srv/ops-maint; then printf 'UNEXPECTED ALLOW %s\n' "$mode"; else printf 'DENIED %s\n' "$mode"; fi; done
+if sudo -u nobody cat /srv/ops-maint/notes.txt >/dev/null 2>&1; then echo 'UNEXPECTED ALLOW note read'; else echo 'DENIED note read'; fi
+
+# Edit with visudo. Put this exact single line in the file:
+# %opsmaint ALL=(root) NOPASSWD: /usr/bin/systemctl restart nginx
+sudo visudo -f /etc/sudoers.d/opsmaint-nginx
+sudo chmod 0440 /etc/sudoers.d/opsmaint-nginx
+sudo visudo -cf /etc/sudoers.d/opsmaint-nginx
+sudo visudo -c
+
+# Inspect effective grants. Resolve any unrelated broad privileges before proceeding.
+sudo -l -U opsalice
+sudo -l -U opsbob
+
+# Validate and test the permitted task on the lab service.
+sudo nginx -t
+systemctl is-active nginx
+sudo -u opsalice sudo -n /usr/bin/systemctl restart nginx
+systemctl is-active nginx
+sudo -u opsbob sudo -n /usr/bin/systemctl restart nginx
+systemctl is-active nginx
+
+# Safe negative privileged-command tests.
+if sudo -u opsalice sudo -n /usr/bin/id; then echo 'UNEXPECTED ALLOW opsalice'; else echo 'DENIED opsalice'; fi
+if sudo -u opsbob sudo -n /usr/bin/id; then echo 'UNEXPECTED ALLOW opsbob'; else echo 'DENIED opsbob'; fi
+
+# Only after verification: close and inspect the disposable old arrangement.
+sudo chmod 0700 /srv/shared-maint
+ps -u sharedops -o pid=,args=
+sudo ls -la /home/sharedops
+sudo ls -la /srv/shared-maint
+# If inspection confirms these are the only files and the account has no needed work:
+sudo rm -f /srv/shared-maint/notes.txt /srv/shared-maint/unwanted.txt
+sudo rmdir /srv/shared-maint
+sudo userdel -r sharedops
+getent passwd sharedops
+test ! -e /srv/shared-maint && echo 'old directory absent'
+stat -c '%A %a %U:%G %n' /srv/ops-maint /srv/ops-maint/notes.txt /srv/ops-maint/check.txt
+
+Verified course plan date: 2026-10-25

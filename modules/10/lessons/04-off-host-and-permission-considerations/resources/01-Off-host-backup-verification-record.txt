@@ -1,0 +1,22 @@
+Linux Administration: Servers, Bash and Troubleshooting — Lesson 4: Off-Host and Permission Considerations
+Resource: Off-host backup verification record
+Purpose: Record the copy location, content check, permissions and access-test evidence without storing archive contents or secrets.
+
+Source host and archive path: ____________________
+Destination host and storage location: ____________________
+How destination storage is independent of the live service disk: ____________________
+Archive member listing reviewed against approved backup scope: yes / no
+Potential secret-bearing member names reviewed and resolved: ____________________
+Source archive owner and mode: ____________________
+Destination directory owner and modes: ____________________
+Destination archive owner and mode: ____________________
+Source checksum: ____________________
+Destination checksum: ____________________
+Checksums match: yes / no
+Unprivileged account used for denied-read test: ____________________
+Denied-read error and exit status: ____________________
+Authorized-read check succeeded: yes / no
+Accounts with permission to change or delete the destination copy: ____________________
+Location of the approved deletion-protection and credential-access procedure: ____________________
+
+Verified course plan date: 2026-10-25

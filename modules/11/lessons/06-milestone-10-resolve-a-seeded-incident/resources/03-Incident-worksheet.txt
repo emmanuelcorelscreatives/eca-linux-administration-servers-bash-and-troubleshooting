@@ -1,0 +1,44 @@
+Linux Administration: Servers, Bash and Troubleshooting — Lesson 6: Milestone 10: Resolve a Seeded Incident
+Resource: Incident worksheet
+Purpose: Separate reported symptoms, observed evidence, root cause, correction, and recovery proof.
+
+Incident directory:
+Reported address and client path:
+Affected users or checks:
+Reported symptom 1:
+Reported symptom 2:
+First-seen time, or unknown:
+First observed test time and time zone:
+Recent change context, or unknown:
+
+Before-change observations, with evidence filenames:
+- Original HTTP response and health-check exit status:
+- Listener and service state:
+- Worker account and configuration root:
+- Matching access- and error-log entries and their times:
+- Storage bytes and inodes:
+- Path components, owner, and mode:
+- Worker-account read-test exit status:
+
+First failing layer:
+Root-cause statement, distinct from either symptom:
+Evidence supporting the root cause:
+Alternative cause considered and evidence against it:
+
+Documented intended state:
+Exact file or setting changed:
+Before value:
+After value:
+Change time and time zone:
+Rollback action:
+
+After-change observations, with evidence filenames:
+- Same URL and expected page content:
+- HTTP response and health-check exit status:
+- Worker-account read-test result:
+- Same reported client path, if remote:
+- Service state and matching new access-log entry:
+Outstanding uncertainty or follow-up:
+
+
+Verified course plan date: 2026-10-25

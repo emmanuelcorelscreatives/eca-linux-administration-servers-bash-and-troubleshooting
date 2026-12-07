@@ -1,0 +1,28 @@
+Linux Administration: Servers, Bash and Troubleshooting — Lesson 2: Capacity and Inode Pressure
+Resource: Capacity investigation worksheet
+Purpose: Record comparable byte and inode measurements and distinguish a large directory from a growing one.
+
+Target path: __________  Filesystem and mount point reported by df: __________
+First measurement time: __________  Second measurement time: __________
+
+At each measurement, run against the same filesystem:
+  df -h /
+  df -i /
+  sudo du -x -B1 --max-depth=1 / | sort -n
+  sudo du --inodes -x --max-depth=1 / | sort -n
+Replace / consistently if investigating another mount.
+
+Bytes available, first / second: __________ / __________
+Inodes free, first / second: __________ / __________
+Directory path | First byte total | Second byte total | First inode count | Second inode count
+_______________|__________________|___________________|___________________|___________________
+_______________|__________________|___________________|___________________|___________________
+
+Directory with the largest observed byte increase: __________
+Directory with the largest observed inode-count increase: __________
+Did either scan report an access error? __________
+Conclusion supported by the readings: __________
+
+If the filesystem-wide byte use and reachable directory totals differ substantially, confirm the mount point and a complete scan before considering other causes.
+
+Verified course plan date: 2026-10-25

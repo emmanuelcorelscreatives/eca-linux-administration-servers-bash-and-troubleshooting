@@ -1,0 +1,15 @@
+Linux Administration: Servers, Bash and Troubleshooting — Lesson 2: Test Connectivity by Layer
+Resource: Layered connectivity test card
+Purpose: A compact record for running the lesson’s tests and writing conclusions no broader than the results.
+
+Record before testing: source machine ______; server address from network map ______; documented web URL ______; time ______.
+
+[ ] Name: Run `getent ahostsv4 example.com` as a resolver control. If the server has a registered name, test that name separately. Record the returned address or lookup failure. Conclusion: this client did or did not resolve that specific name; lookup does not test reachability. ([man7.org](https://man7.org/linux/man-pages/man1/getent.1.html?utm_source=openai))
+[ ] Echo response: From the client, run `ping -4 -c 3 -W 2 "$SERVER_IP"`. Record replies and loss. Conclusion: echo replies arrived, or none arrived; this does not test the web service. ([manpages.debian.org](https://manpages.debian.org/trixie/iputils-ping/ping.8.en.html?utm_source=openai))
+[ ] Route clues: From the client, run `tracepath -n -m 12 "$SERVER_IP"`; if unavailable, use installed `traceroute -n -m 12 "$SERVER_IP"`. Record responding hops and gaps. Missing hop replies alone do not locate a fault. ([manpages.debian.org](https://manpages.debian.org/unstable/iputils-tracepath/tracepath.8.en.html?utm_source=openai))
+[ ] Local listener: On the server, run `ss -ltn`. Record the expected port and its local address, or the absence of a listener. This observes local listening TCP sockets, not client access. ([man7.org](https://www.man7.org/linux/man-pages/man8/ss.8.html?utm_source=openai))
+[ ] Web response: Run `curl --noproxy '*' -v --max-time 8 -o /dev/null` with the documented URL, first locally on the server and then from the client using the server address. Record each connection result and HTTP status. An HTTP error status still means an HTTP response was received; check the actual status and expected page. ([curl.se](https://curl.se/docs/manpage.html?category=23&utm_source=openai))
+
+Finding: From ______ to ______ at ______, command ______ produced ______. This supports ______. It does not yet establish ______.
+
+Verified course plan date: 2026-10-25

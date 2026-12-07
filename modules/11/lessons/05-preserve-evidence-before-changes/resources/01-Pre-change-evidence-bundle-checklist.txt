@@ -1,0 +1,16 @@
+Linux Administration: Servers, Bash and Troubleshooting — Lesson 5: Preserve Evidence Before Changes
+Resource: Pre-change evidence bundle checklist
+Purpose: Use during an incident to confirm that the original state has been saved before a restart or edit.
+
+□ Choose a protected destination with enough free space.
+□ Record the capture time in UTC and keep the incident report’s first-seen time separate.
+□ Save service status, its exit code, and structured service properties.
+□ Save unit-specific journal entries for the relevant boot and time range; widen the range if needed.
+□ Save nearby system warnings separately.
+□ Save the unit and drop-ins, the web server’s configuration dump and its exit code, and a protected copy of configuration files.
+□ Save system identity, uptime, filesystem space and listening sockets.
+□ Record affected users, reported symptom, last known good time and known recent changes; mark unknown facts as unknown.
+□ Inspect collected files for missing output or errors. Restrict access to sensitive contents.
+□ Package the complete folder and check the archive against its recorded checksum before changing the service.
+
+Verified course plan date: 2026-10-25

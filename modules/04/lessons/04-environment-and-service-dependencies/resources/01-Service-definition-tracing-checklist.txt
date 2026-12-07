@@ -1,0 +1,17 @@
+Linux Administration: Servers, Bash and Troubleshooting — Lesson 4: Environment and Service Dependencies
+Resource: Service definition tracing checklist
+Purpose: A read-only sequence for tracing another systemd service.
+
+Replace nginx.service with the unit you are investigating. Run these commands on the server:
+1. systemctl show nginx.service -p FragmentPath -p DropInPaths -p NeedDaemonReload
+2. systemctl cat nginx.service
+3. systemctl show --all nginx.service -p ExecStart -p ExecStartPre -p Type -p User -p WorkingDirectory
+4. systemctl show --all nginx.service -p Environment -p EnvironmentFiles -p PassEnvironment -p UnsetEnvironment
+5. systemctl show --all nginx.service -p Wants -p Requires -p After -p Before
+6. systemctl list-dependencies --no-pager nginx.service
+7. systemctl list-dependencies --no-pager --after nginx.service
+8. systemctl list-dependencies --no-pager --reverse nginx.service
+9. systemctl status nginx.service --no-pager
+Record the main unit path; any actual drop-in paths and their relevant settings; the loaded ExecStart and any ExecStartPre; environment sources that affect arguments; and the pull-in and ordering relationships. Record observed values, not assumed defaults. Do not copy environment secrets into shared notes. If NeedDaemonReload reports yes, distinguish the files currently on disk from the manager’s loaded definition.
+
+Verified course plan date: 2026-10-25

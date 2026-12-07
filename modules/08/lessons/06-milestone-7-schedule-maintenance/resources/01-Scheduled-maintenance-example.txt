@@ -1,0 +1,98 @@
+Linux Administration: Servers, Bash and Troubleshooting — Lesson 6: Milestone 7: Schedule Maintenance
+Resource: Scheduled maintenance example
+Purpose: Install the existing health check, create the shared bounded and locked runner, and define both systemd services and timers.
+
+Run from the directory containing your previously tested health-check.sh. If its filename differs, change the source argument of the second install command.
+
+sudo install -d -m 0755 /usr/local/libexec
+sudo install -m 0755 ./health-check.sh /usr/local/libexec/course-health-check.sh
+ls -l /usr/local/libexec/course-health-check.sh
+
+sudo tee /usr/local/libexec/course-scheduled-run >/dev/null <<'EOF'
+#!/usr/bin/env bash
+set -u
+
+if [ "$#" -lt 2 ]; then
+    printf 'usage: %s health|report command [arguments...]\n' "$0" >&2
+    exit 2
+fi
+
+job=$1
+shift
+case "$job" in
+    health|report) ;;
+    *) printf 'unknown job: %s\n' "$job" >&2; exit 2 ;;
+esac
+
+exec 9>"/run/lock/course-${job}.lock"
+if ! flock -n 9; then
+    printf 'time=%s job=%s result=skipped reason=lock-held\n' "$(date --iso-8601=seconds)" "$job"
+    exit 0
+fi
+
+printf 'time=%s job=%s result=started\n' "$(date --iso-8601=seconds)" "$job"
+if /usr/bin/timeout -k 5s 60s "$@"; then
+    printf 'time=%s job=%s result=success\n' "$(date --iso-8601=seconds)" "$job"
+else
+    rc=$?
+    printf 'time=%s job=%s result=failed exit=%s\n' "$(date --iso-8601=seconds)" "$job" "$rc" >&2
+    exit "$rc"
+fi
+EOF
+sudo chmod 0755 /usr/local/libexec/course-scheduled-run
+sudo chown root:root /usr/local/libexec/course-scheduled-run
+
+sudo tee /etc/systemd/system/course-health.service >/dev/null <<'EOF'
+[Unit]
+Description=Course health check
+
+[Service]
+Type=oneshot
+TimeoutStartSec=70s
+ExecStart=/usr/local/libexec/course-scheduled-run health /usr/local/libexec/course-health-check.sh
+EOF
+
+sudo tee /etc/systemd/system/course-report.service >/dev/null <<'EOF'
+[Unit]
+Description=Course disk-space report
+
+[Service]
+Type=oneshot
+TimeoutStartSec=70s
+ExecStart=/usr/local/libexec/course-scheduled-run report /usr/bin/df -h /
+EOF
+
+sudo tee /etc/systemd/system/course-health.timer >/dev/null <<'EOF'
+[Unit]
+Description=Schedule course health check
+
+[Timer]
+OnCalendar=*-*-* *:00,15,30,45:00
+AccuracySec=1min
+Persistent=true
+
+[Install]
+WantedBy=timers.target
+EOF
+
+sudo tee /etc/systemd/system/course-report.timer >/dev/null <<'EOF'
+[Unit]
+Description=Schedule course disk-space report
+
+[Timer]
+OnCalendar=*-*-* 03:10:00
+AccuracySec=1min
+Persistent=true
+
+[Install]
+WantedBy=timers.target
+EOF
+
+systemd-analyze calendar '*-*-* *:00,15,30,45:00'
+systemd-analyze calendar '*-*-* 03:10:00'
+sudo systemd-analyze verify /etc/systemd/system/course-health.service /etc/systemd/system/course-health.timer /etc/systemd/system/course-report.service /etc/systemd/system/course-report.timer
+sudo systemctl daemon-reload
+sudo systemctl enable --now course-health.timer course-report.timer
+systemctl list-timers --all course-health.timer course-report.timer
+
+Verified course plan date: 2026-10-25

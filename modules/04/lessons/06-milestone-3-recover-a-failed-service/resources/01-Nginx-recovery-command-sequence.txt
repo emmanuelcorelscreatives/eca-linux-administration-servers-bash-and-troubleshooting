@@ -1,0 +1,54 @@
+Linux Administration: Servers, Bash and Troubleshooting — Lesson 6: Milestone 3: Recover a Failed Service
+Resource: Nginx recovery command sequence
+Purpose: Provide a runnable lab sequence with a clear stop condition before introducing the fault.
+
+Use only on the recoverable Ubuntu lab server. Do not type secrets into a recorded session.
+
+Before reboot:
+script -q "$HOME/nginx-recovery-before.typescript"
+sudo apt update
+sudo apt install nginx
+dpkg-query -W -f='${binary:Package} ${Version} ${Status}\n' nginx | tee "$HOME/nginx-package.txt"
+apt-cache policy nginx | tee -a "$HOME/nginx-package.txt"
+systemctl cat nginx | tee "$HOME/nginx-unit.txt"
+systemctl status nginx --no-pager -l
+systemctl is-enabled nginx
+sudo systemctl enable nginx
+sudo nginx -t
+curl -sS -o /dev/null -w '%{http_code}\n' http://127.0.0.1/
+cat /proc/sys/kernel/random/boot_id | tee "$HOME/nginx-boot-before.txt"
+
+STOP unless the configuration test passes, the default page returns HTTP 200, and this filename is unused:
+sudo test ! -e /etc/nginx/conf.d/zz-lab-failure.conf
+
+Introduce one fault and diagnose it:
+printf '%s\n' 'invalid_lab_directive on;' | sudo tee /etc/nginx/conf.d/zz-lab-failure.conf
+sudo systemctl restart nginx
+systemctl status nginx --no-pager -l
+sudo journalctl -u nginx -b -n 40 --no-pager
+sudo nginx -t
+sudo cat /etc/nginx/conf.d/zz-lab-failure.conf
+
+Remove only the added file, test, and restore service:
+sudo rm -- /etc/nginx/conf.d/zz-lab-failure.conf
+sudo nginx -t
+sudo systemctl start nginx
+systemctl status nginx --no-pager -l
+systemctl is-enabled nginx
+curl -sS -o /dev/null -w '%{http_code}\n' http://127.0.0.1/
+exit
+
+Reboot from the original shell, then return through the virtual-machine console:
+sudo systemctl reboot
+
+After reboot, do not manually start Nginx:
+script -q "$HOME/nginx-recovery-after.typescript"
+cat /proc/sys/kernel/random/boot_id | tee "$HOME/nginx-boot-after.txt"
+cat "$HOME/nginx-boot-before.txt"
+systemctl is-enabled nginx
+systemctl status nginx --no-pager -l
+sudo journalctl -u nginx -b -n 40 --no-pager
+curl -sS -o /dev/null -w '%{http_code}\n' http://127.0.0.1/
+exit
+
+Verified course plan date: 2026-10-25

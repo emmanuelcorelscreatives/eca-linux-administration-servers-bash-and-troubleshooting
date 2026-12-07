@@ -1,0 +1,31 @@
+Linux Administration: Servers, Bash and Troubleshooting — Lesson 6: Milestone 1: Build a Service Inventory
+Resource: Service inventory worksheet
+Purpose: A fill-in handover format for the observed path map and reversible-change evidence.
+
+Server and observation date: ____________________
+Web service and observed unit-file path: ____________________
+SSH service and observed unit-file path: ____________________
+
+For EACH observed path, complete one row. Use actual `stat` output for owner, group, and type. Do not fill an absent path with a conventional default.
+
+Path | Owner:group | Type | Purpose | Evidence command or configuration setting | Notes
+____________________ | ____________________ | __________ | Web-site configuration | ____________________ | ____________________
+____________________ | ____________________ | __________ | Enabled site entry | ____________________ | Resolves to: ____________________
+____________________ | ____________________ | __________ | SSH server configuration | ____________________ | ____________________
+____________________ | ____________________ | __________ | Web log directory or file | ____________________ | ____________________
+____________________ | ____________________ | __________ | Backup location or candidate | ____________________ | Confirmed destination or unestablished candidate: ____________________
+____________________ | ____________________ | __________ | Application content | ____________________ | Configured root: ____________________
+____________________ | ____________________ | __________ | Web unit file | ____________________ | ____________________
+____________________ | ____________________ | __________ | SSH unit file | ____________________ | ____________________
+
+Disposable-change record:
+Source configuration file: ____________________
+Baseline copy: ____________________
+Working copy: ____________________
+Exact change visible in saved diff: ____________________
+Saved comparison file: ____________________
+Before-change copies matched: yes / no
+After-restoration contents matched: yes / no
+Live configuration or service changed during exercise: no
+
+Verified course plan date: 2026-10-25

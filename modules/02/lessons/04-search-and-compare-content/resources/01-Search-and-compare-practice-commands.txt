@@ -1,0 +1,38 @@
+Linux Administration: Servers, Bash and Troubleshooting — Lesson 4: Search and Compare Content
+Resource: Search-and-compare practice commands
+Purpose: Recreate the sample files and repeat each search and comparison in a disposable workspace.
+
+Run in Bash:
+mkdir -p ~/search-compare-demo/config ~/search-compare-demo/logs
+cd ~/search-compare-demo
+cat > config/site.before.conf <<'EOF'
+listen=8080
+server_name=training.local
+root=/srv/site
+EOF
+cat > config/site.after.conf <<'EOF'
+server_name=training.local
+root=/srv/site
+listen=8081
+EOF
+cat > logs/access.sample.log <<'EOF'
+GET / 200
+GET /health 200
+GET / 200
+EOF
+find . -type f -name '*.conf' -print | LC_ALL=C sort
+grep -nH -F 'listen=' config/site.before.conf config/site.after.conf
+grep -n -F 'GET /health' logs/access.sample.log
+diff -u config/site.before.conf config/site.after.conf
+LC_ALL=C sort config/site.before.conf > config/site.before.sorted
+LC_ALL=C sort config/site.after.conf > config/site.after.sorted
+diff -u config/site.before.sorted config/site.after.sorted
+cp config/site.before.conf config/site.before.copy.conf
+sha256sum config/site.before.conf config/site.after.conf config/site.before.copy.conf
+sha256sum config/site.before.conf config/site.after.conf config/site.before.copy.conf > config.sha256
+sha256sum -c config.sha256
+diff -s config/site.before.conf config/site.before.copy.conf
+
+Command-reference notes: Quote the wildcard passed to find so find receives the pattern. ([gnu.org](https://www.gnu.org/software/findutils/manual/html_node/find_html/Base-Name-Patterns.html?utm_source=openai)) grep -F searches for fixed strings, while -n prints line numbers. ([gnu.org](https://www.gnu.org/software/grep/doc/html_node/grep-Programs.html?utm_source=openai)) sort orders text lines, and the locale affects their ordering. ([gnu.org](https://www.gnu.org/software/coreutils/manual/coreutils.html?utm_source=openai)) diff -u displays a unified comparison; diff -s reports identical files. ([gnu.org](https://www.gnu.org/software/diffutils/manual/diffutils.html?utm_source=openai)) sha256sum calculates digests and can check them against a saved list. ([gnu.org](https://www.gnu.org/s/coreutils/manual/html_node/sha2-utilities.html?utm_source=openai))
+
+Verified course plan date: 2026-10-25

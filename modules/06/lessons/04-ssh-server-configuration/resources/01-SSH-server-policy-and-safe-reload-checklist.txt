@@ -1,0 +1,42 @@
+Linux Administration: Servers, Bash and Troubleshooting — Lesson 4: SSH Server Configuration
+Resource: SSH server policy and safe reload checklist
+Purpose: Give students a reusable sequence for checking, applying, and testing the lesson’s server-side SSH policy.
+
+Ubuntu training-server example. Replace the permitted username and client profile with your approved account and existing profile before applying.
+
+Before editing
+[ ] Confirm a fresh key-based login already works.
+[ ] Keep an authenticated SSH session open and confirm virtual-machine console access.
+[ ] Identify every account that must retain SSH access.
+[ ] Inspect /etc/ssh/sshd_config, its Include directive, existing files in /etc/ssh/sshd_config.d, and any Match blocks. Record the previous working policy.
+
+Example policy file: /etc/ssh/sshd_config.d/00-admin-policy.conf
+PermitRootLogin no
+PubkeyAuthentication yes
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+AllowUsers emmanuelcorels
+LoginGraceTime 30
+ClientAliveInterval 300
+ClientAliveCountMax 2
+AllowTcpForwarding no
+AllowAgentForwarding no
+AllowStreamLocalForwarding no
+X11Forwarding no
+
+Before reload
+[ ] Run: sudo sshd -t
+[ ] Inspect effective values: sudo sshd -T | grep -E '^(permitrootlogin|pubkeyauthentication|passwordauthentication|kbdinteractiveauthentication|allowusers|logingracetime|clientaliveinterval|clientalivecountmax|allowtcpforwarding|allowagentforwarding|allowstreamlocalforwarding|x11forwarding) '
+[ ] If Match rules apply, check the intended connection with sudo sshd -T -C user=APPROVED_USER,addr=ACTUAL_CLIENT_ADDRESS,host=ACTUAL_CLIENT_HOST and inspect the same policy values. Replace the uppercase placeholders; addr is the client's source address as seen by the server.
+[ ] Resolve conflicting earlier settings and repeat validation until the effective values match the policy.
+
+Apply and test
+[ ] Run: sudo systemctl reload ssh.service
+[ ] Run: sudo systemctl is-active ssh.service
+[ ] From a separate client terminal, make a new, non-shared public-key connection using your existing SSH profile. Verify the approved account can enter a new session.
+[ ] Separately attempt password-only authentication without offering a public key. Confirm it does not provide a working login.
+[ ] Keep the original session or console available until the new key login succeeds. If it fails, restore the previous working policy, run sudo sshd -t, reload, and test again.
+
+Interpretation: LoginGraceTime limits time to authenticate. ClientAliveInterval and ClientAliveCountMax detect an unresponsive client; they do not guarantee logout of a responsive but idle shell.
+
+Verified course plan date: 2026-10-25

@@ -1,0 +1,33 @@
+Linux Administration: Servers, Bash and Troubleshooting — Lesson 6: Milestone 10: Resolve a Seeded Incident
+Resource: Seeded incident report and lab fixture
+Purpose: Provide a reproducible two-symptom practice incident on a disposable Ubuntu nginx default site.
+
+Practice report, to save as $HOME/incidents/seeded-report.txt:
+Known page: http://127.0.0.1/incident-check.html
+Reported symptom 1: The known page returns Forbidden.
+Reported symptom 2: The HTTP health check fails.
+First seen: Unknown; record the first observed time separately.
+Recent change: Unknown at intake.
+
+Fixture preparation on a disposable VM only, before starting the incident walkthrough. Confirm that nginx's default server serves /var/www/html on port 80, that the file does not already exist, and that you can restore the VM snapshot. Do not replace a real site file:
+mkdir -p "$HOME/incidents"
+# Run these together. A failed create exits the privileged shell before any metadata changes.
+sudo sh -eu -c '
+  set -C
+  file=$1
+  if [ -e "$file" ] || [ -L "$file" ]; then
+    printf "Stop: fixture already exists: %s\n" "$file" >&2
+    exit 1
+  fi
+  umask 022
+  printf "%s\n" "site healthy" > "$file"
+  chown root:root "$file"
+  chmod 0644 "$file"
+' sh /var/www/html/incident-check.html
+# If creation failed, STOP; do not run the subsequent incident-seeding command.
+# Record 644 as the intended public-page baseline, then seed the incident:
+sudo chmod 600 /var/www/html/incident-check.html
+
+The preparation and the incident walkthrough are separate actions. On a site with a different document root, service account, port, or virtual host, use the actual documented site values rather than treating these fixture paths as universal.
+
+Verified course plan date: 2026-10-25

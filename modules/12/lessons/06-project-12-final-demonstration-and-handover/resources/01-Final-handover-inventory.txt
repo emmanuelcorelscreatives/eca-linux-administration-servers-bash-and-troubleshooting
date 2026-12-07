@@ -1,0 +1,21 @@
+Linux Administration: Servers, Bash and Troubleshooting — Lesson 6: Project 12: Final Demonstration and Handover
+Resource: Final handover inventory
+Purpose: Check that the delivered bundle lets an authorized second operator find the system, verify it, and recover it.
+
+Complete each location and access instruction with the values from your finished server.
+
+[ ] Final virtual machine or configuration bundle: location ______; authorized recipients ______.
+[ ] Architecture note: server identity ______; approved SSH route ______; client-facing address ______; console route ______; site and storage paths ______.
+[ ] Build notes and hardening checklist: locations ______; verification evidence ______.
+[ ] Health-check Bash script: path ______; documented exit codes ______; captured monitoring output ______.
+[ ] Scheduler definition: timer or cron location ______; job definition ______; last and next run evidence ______.
+[ ] Backup artifact: location ______; recovery-point time ______; scope and exclusions ______; content manifest ______; checksum record ______; access restrictions ______.
+[ ] Service and request evidence: journal command ______; access log ______; error log ______; firewall evidence ______.
+[ ] Controlled-failure evidence: pre-change capture ______; recorded symptom ______; restore transcript ______; incident report ______.
+[ ] Recovery guide: ordered commands ______; expected observations ______; stop conditions ______; escalation contact ______.
+[ ] Second-operator record: operator ______; access and health checks ______; clean extraction and comparison ______; questions resolved and retested ______.
+[ ] Final state: site response ______; health-check exit status ______; backup freshness ______; recovery time versus target ______.
+
+Never include a private key or password in this bundle. Give authorized operators the approved access procedure instead.
+
+Verified course plan date: 2026-10-25

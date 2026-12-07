@@ -1,0 +1,14 @@
+Linux Administration: Servers, Bash and Troubleshooting — Lesson 5: Web Logs and Request Evidence
+Resource: Web Log Practice Excerpts
+Purpose: Supplies normal, malformed, suspicious, and correlated access-and-error examples for interpretation practice.
+
+# Practice excerpts; these lines are not live server output.
+203.0.113.10 - - [25/Oct/2026:14:02:11 +0000] "GET / HTTP/1.1" 200 615 "-" "curl/8.5.0"
+203.0.113.22 - - [25/Oct/2026:14:03:07 +0000] "GET /%ZZ HTTP/1.1" 400 157 "-" "-"
+198.51.100.44 - - [25/Oct/2026:14:04:12 +0000] "GET /.env HTTP/1.1" 404 153 "-" "Mozilla/5.0"
+2026/10/25 14:04:12 [error] 1428#1428: *73 open() "/var/www/training/.env" failed (2: No such file or directory), client: 198.51.100.44, server: training.example.test, request: "GET /.env HTTP/1.1", host: "training.example.test"
+198.51.100.44 - - [25/Oct/2026:14:04:13 +0000] "GET /wp-login.php HTTP/1.1" 404 153 "-" "Mozilla/5.0"
+198.51.100.44 - - [25/Oct/2026:14:04:14 +0000] "GET /..%2f..%2fetc/passwd HTTP/1.1" 400 157 "-" "Mozilla/5.0"
+203.0.113.10 - - [25/Oct/2026:14:05:01 +0000] "GET /assets/site.css HTTP/1.1" 200 1248 "https://training.example.test/" "Mozilla/5.0"
+
+Verified course plan date: 2026-10-25

@@ -1,0 +1,51 @@
+Linux Administration: Servers, Bash and Troubleshooting — Lesson 3: Systemd Units and Service State
+Resource: systemd-state-interpretation-checklist.txt
+Purpose: Helps distinguish runtime state, boot enablement, masking and application configuration validity.
+
+SYSTEMD SERVICE STATE CHECKLIST
+
+1. Identify the exact unit
+[ ] I used the complete unit name, such as nginx.service.
+[ ] I confirmed the unit with systemctl list-unit-files.
+
+2. Inspect runtime state
+[ ] I used systemctl is-active UNIT.
+[ ] I understand that active describes the current runtime state.
+[ ] I understand that inactive does not automatically mean disabled.
+[ ] I understand that failed is a runtime result, not a boot policy.
+
+3. Inspect enablement state
+[ ] I used systemctl is-enabled UNIT.
+[ ] I understand that enabled does not mean currently running.
+[ ] I understand that disabled does not stop an already-running service.
+[ ] I read states such as static, generated, alias and masked as distinct results.
+
+4. Control the current runtime
+[ ] I used systemctl start UNIT when I intended to activate the service now.
+[ ] I used systemctl stop UNIT when I intended to deactivate the service now.
+[ ] I verified the result instead of relying only on command silence.
+
+5. Control configured activation
+[ ] I used systemctl enable UNIT when I intended to configure activation without starting immediately.
+[ ] I used systemctl disable UNIT when I intended to remove enablement without stopping immediately.
+[ ] I used --now only when I intended to change both enablement and runtime state.
+
+6. Handle masks deliberately
+[ ] I understand that a disabled service can still be started manually.
+[ ] I understand that a masked service rejects activation requests.
+[ ] I used systemctl unmask UNIT before attempting to activate a masked unit.
+[ ] After unmasking, I separately checked whether the unit was enabled and active.
+
+7. Validate configuration separately
+[ ] I used the application's supported validator before activation or restart.
+[ ] For NGINX, I used sudo nginx -t.
+[ ] I did not treat active, enabled or loaded as proof that the application configuration is valid.
+
+8. Record final evidence
+[ ] systemctl is-active UNIT reports the intended runtime state.
+[ ] systemctl is-enabled UNIT reports the intended enablement state.
+[ ] systemctl status UNIT --no-pager --full shows the expected loaded and active states.
+[ ] The application-specific configuration test succeeds.
+
+
+Verified course plan date: 2026-10-25

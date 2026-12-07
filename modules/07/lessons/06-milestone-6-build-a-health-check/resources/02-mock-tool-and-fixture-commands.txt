@@ -1,0 +1,54 @@
+Linux Administration: Servers, Bash and Troubleshooting — Lesson 6: Milestone 6: Build a Health Check
+Resource: mock-tool and fixture commands
+Purpose: Exercise healthy, warning, failure, unknown, and combined outcomes without changing the real service, disk, or journal.
+
+Create a fresh $HOME/health-lab directory, save the health-check script there, and save the following file as $HOME/health-lab/fakebin/mock-tool. The fixture directory must be used only for these controlled tests.
+
+#!/usr/bin/env bash
+fixture=${HC_FIXTURE:-ok}
+case ${0##*/} in
+  curl)
+    [[ $fixture != web_down && $fixture != multi && $fixture != unknown_multi ]]
+    ;;
+  df)
+    if [[ $fixture == disk_unknown || $fixture == unknown_multi ]]; then
+      exit 1
+    fi
+    printf 'Use%%\n'
+    if [[ $fixture == disk_high || $fixture == multi ]]; then
+      printf '91%%\n'
+    else
+      printf '42%%\n'
+    fi
+    ;;
+  systemctl)
+    [[ $fixture != service_down ]]
+    ;;
+  journalctl)
+    if [[ $fixture == journal_unknown ]]; then
+      exit 1
+    fi
+    if [[ $fixture == recent_error || $fixture == multi ]]; then
+      printf 'upstream timed out\n'
+    fi
+    ;;
+  *) exit 1 ;;
+esac
+
+After saving that file, run:
+
+chmod 700 "$HOME/health-lab/fakebin/mock-tool"
+for tool in curl df systemctl journalctl; do
+  ln -s mock-tool "$HOME/health-lab/fakebin/$tool"
+done
+bash -n "$HOME/health-lab/health-check.sh"
+printf 'syntax exit=%s\n' "$?"
+for scenario in ok disk_high recent_error web_down service_down disk_unknown journal_unknown multi unknown_multi; do
+  printf '\nfixture=%s\n' "$scenario"
+  HC_FIXTURE="$scenario" PATH="$HOME/health-lab/fakebin:$PATH" bash "$HOME/health-lab/health-check.sh"
+  printf 'exit=%s\n' "$?"
+done
+
+The stand-ins are selected only for each command that prefixes PATH. Do not place fakebin in your permanent shell configuration. If the links already exist from an earlier run, reuse them rather than running the ln loop again.
+
+Verified course plan date: 2026-10-25

@@ -1,0 +1,29 @@
+Linux Administration: Servers, Bash and Troubleshooting — Lesson 5: Restore to a Clean Location
+Resource: Clean-location restore command sheet
+Purpose: Repeat the demonstrated inspection using a selected archive with the stated bundle layout.
+
+Example bundle: /srv/backups/site.tar.gz, /srv/backups/site.tar.gz.sha256, and /srv/backups/site.manifest. The checksum file must name site.tar.gz relative to its directory. The manifest must contain sha256sum-format entries relative to the extraction directory, such as entries beneath site/. Adapt these paths to your saved backup.
+
+sudo -i
+archive=/srv/backups/site.tar.gz
+checksum=${archive}.sha256
+manifest=${archive%.tar.gz}.manifest
+ls -l -- "$archive" "$checksum" "$manifest"
+(cd "$(dirname "$archive")" && sha256sum -c "$(basename "$checksum")")
+tar -tvzf "$archive" | less
+restore=$(mktemp -d /var/tmp/site-restore.XXXXXXXX) || exit 1
+printf '%s\n' "$restore"
+tar -xzf "$archive" -C "$restore" --same-owner --same-permissions
+printf 'extraction status: %s\n' "$?"
+tar -dzf "$archive" -C "$restore"
+printf 'archive comparison status: %s\n' "$?"
+(cd "$restore" && sha256sum -c "$manifest")
+find "$restore/site" -printf '%P | %y | %u:%g | %m | %TY-%Tm-%Td %TH:%TM\n' | sort
+stat -c '%n | %u:%g | %U:%G | %a | %s | %y' "$restore/site" "$restore/site/index.html"
+find "$restore/site" -type l -ls
+diff -qr /var/www/html "$restore/site"
+printf 'live comparison status: %s\n' "$?"
+
+Stop after any failed integrity or extraction check; the later lines are inspection steps, not permission to continue past a failure. GNU sha256sum checks recorded hashes, mktemp -d creates a restricted temporary directory, and GNU tar can compare archived entries with extracted files. ([gnu.org](https://www.gnu.org/s/coreutils/manual/html_node/sha2-utilities.html?utm_source=openai)) GNU stat reports ownership and mode fields; recursive diff reports content differences between directory trees. ([gnu.org](https://www.gnu.org/software/coreutils/manual/html_node/stat-invocation.html?utm_source=openai))
+
+Verified course plan date: 2026-10-25

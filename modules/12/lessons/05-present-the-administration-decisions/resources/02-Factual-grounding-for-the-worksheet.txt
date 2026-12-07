@@ -1,0 +1,7 @@
+Linux Administration: Servers, Bash and Troubleshooting — Lesson 5: Present the Administration Decisions
+Resource: Factual grounding for the worksheet
+Purpose: Reference notes for the technical distinctions used in the brief.
+
+RPO describes the acceptable age of a recovery point; RTO describes acceptable time to restore service. ([nvlpubs.nist.gov](https://nvlpubs.nist.gov/nistpubs/legacy/sp/nistspecialpublication800-34r1.pdf?utm_source=openai)) A backup strategy specifies scope, frequency, and monitoring against recovery objectives. ([docs.aws.amazon.com](https://docs.aws.amazon.com/prescriptive-guidance/latest/security-best-practices/strategy.html?utm_source=openai)) systemd calendar timers can be configured to trigger after a missed run while inactive; that behavior depends on the timer setting. ([freedesktop.org](https://www.freedesktop.org/software/systemd/man/260/systemd.timer.html?utm_source=openai)) The systemd journal may use persistent or volatile storage, which affects whether records survive a reboot. ([freedesktop.org](https://freedesktop.org/software/systemd/man/latest/systemd-journald.html?utm_source=openai)) nginx access logging records requests, and its configuration determines how those records are written. ([nginx.org](https://nginx.org/en/docs/http/ngx_http_log_module.html?utm_source=openai))
+
+Verified course plan date: 2026-10-25

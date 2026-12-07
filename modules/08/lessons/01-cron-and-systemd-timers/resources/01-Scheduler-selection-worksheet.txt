@@ -1,0 +1,17 @@
+Linux Administration: Servers, Bash and Troubleshooting — Lesson 1: Cron and Systemd Timers
+Resource: Scheduler selection worksheet
+Purpose: Apply the logging, dependency and missed-run questions to a maintenance scenario before choosing a scheduler.
+
+Task and frequency: ______
+Does the machine stay on at every scheduled time? ______
+If it is off, should one missed run be attempted after startup? ______
+What service, mount or other resource must be ready? ______
+How will the task verify that the resource actually works? ______
+Where will an operator find the run and its messages? ______
+How will an operator recognize failure? ______
+Choice: cron / systemd timer
+Reason: I chose ______ because the task needs ______, ______ and ______.
+
+Worked decision: A nightly backup check runs on a server that is sometimes off, uses remote storage and needs messages identifiable by service. Choose a systemd service and a persistent calendar timer. The service must still test remote access and report the check’s result; catch-up alone does not prove success.
+
+Verified course plan date: 2026-10-25

@@ -1,0 +1,12 @@
+Linux Administration: Servers, Bash and Troubleshooting — Lesson 5: Log Rotation and Retention
+Resource: Log rotation inspection checklist
+Purpose: A short, read-only sequence for checking a log’s policy against observed rotation evidence.
+
+1. Read /etc/logrotate.conf and the relevant file in /etc/logrotate.d/. Record the named log paths and any inherited or local directives.
+2. Record the trigger: daily, weekly, monthly, size, minsize, or maxsize. Check how often logrotate is actually invoked; a threshold is evaluated when it runs.
+3. Record rotate count, compress or nocompress, and any delaycompress directive. A rotation count describes retained generations, not a guaranteed number of days.
+4. Run sudo logrotate --debug /etc/logrotate.conf to inspect policy interpretation without rotating logs or updating state. Record any errors; do not force rotation to perform this check.
+5. Inspect the relevant entry in /var/lib/logrotate/status, if present, and list the actual current and rotated files. Compare their names, timestamps, and contents with the policy.
+6. For an investigation, identify the first failure and retain the relevant preceding and following log context with access restricted. Check available space before creating a same-filesystem evidence copy.
+
+Verified course plan date: 2026-10-25

@@ -1,0 +1,34 @@
+Linux Administration: Servers, Bash and Troubleshooting — Lesson 4: Security Headers and Safe Defaults
+Resource: nginx header-hardening lab commands
+Purpose: Repeat the edit and verify the responses against the active site.
+
+Use the hostname covered by your existing certificate in place of site.example.test. This example connects to nginx on 127.0.0.1:443; use the server address that actually accepts your HTTPS connections. Keep certificate verification enabled and use your trusted lab certificate-authority file if needed.
+
+SITE_HOST=site.example.test
+curl -sS -D - -o /dev/null --resolve "$SITE_HOST:443:127.0.0.1" "https://$SITE_HOST/"
+sudo nginx -T 2>&1 | grep -nE 'configuration file|server_name|add_header|server_tokens|autoindex'
+
+Set SITE_FILE to the active HTTPS site file identified above:
+SITE_FILE=/etc/nginx/sites-available/site.example.test
+sudo cp -a "$SITE_FILE" "$SITE_FILE.before-headers"
+EDITOR=nano sudoedit "$SITE_FILE"
+
+Place these lines inside the existing HTTPS server block, preserving its other settings:
+server_tokens off;
+autoindex off;
+add_header X-Content-Type-Options "nosniff" always;
+add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+add_header X-Frame-Options "SAMEORIGIN" always;
+
+After saving:
+sudo nginx -t
+sudo systemctl reload nginx
+curl -sS -D - -o /dev/null --resolve "$SITE_HOST:443:127.0.0.1" "https://$SITE_HOST/"
+curl -sS -D - -o /dev/null --resolve "$SITE_HOST:443:127.0.0.1" "https://$SITE_HOST/__baseline_missing__"
+
+Confirm the second request really returns 404; otherwise select a path known to do so. Check an existing stylesheet or script for a correct Content-Type. If a location defines its own add_header directives, inspect the effective configuration and ensure the required headers are applied to its responses. If verification fails, restore the saved file, test it, reload, and recheck:
+sudo cp -a "$SITE_FILE.before-headers" "$SITE_FILE"
+sudo nginx -t
+sudo systemctl reload nginx
+
+Verified course plan date: 2026-10-25

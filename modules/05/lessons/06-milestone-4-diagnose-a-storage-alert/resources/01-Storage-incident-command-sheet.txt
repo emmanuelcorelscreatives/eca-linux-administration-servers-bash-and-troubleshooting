@@ -1,0 +1,49 @@
+Linux Administration: Servers, Bash and Troubleshooting — Lesson 6: Milestone 4: Diagnose a Storage Alert
+Resource: Storage incident command sheet
+Purpose: Run the isolated incident and preserve its evidence in the demonstrated order.
+
+Run on a recoverable Linux training server with sudo. Check available memory and home-filesystem space before beginning. Stop if /mnt/storage-lab is already mounted.
+
+free -h
+df -h ~
+mkdir -m 700 -p ~/storage-incident
+date --iso-8601=seconds | tee ~/storage-incident/started-at.txt
+sudo mkdir -p /mnt/storage-lab
+mountpoint /mnt/storage-lab
+sudo mount -t tmpfs -o size=32m,nosuid,nodev tmpfs /mnt/storage-lab
+findmnt -T /mnt/storage-lab
+df -h /mnt/storage-lab
+sudo mkdir -p /mnt/storage-lab/logs
+sudo sh -c "yes 'GET /status 200 training' | head -c 31M > /mnt/storage-lab/logs/access.log"
+sudo head -n 2 /mnt/storage-lab/logs/access.log
+df -h /mnt/storage-lab
+used=$(df -P /mnt/storage-lab | awk 'NR==2 {gsub(/%/, "", $5); print $5}')
+printf 'Mount use: %s%%\n' "$used"
+# Run only if the measured use is at least 90 percent:
+logger -t storage-lab "capacity alert: /mnt/storage-lab ${used}% used"
+sudo dd if=/dev/zero of=/mnt/storage-lab/service-output.bin bs=1M count=4 status=none 2> ~/storage-incident/write-error.txt
+cat ~/storage-incident/write-error.txt
+# Run only if the write actually failed with a space error:
+logger -t storage-lab 'training write failed on /mnt/storage-lab'
+date --iso-8601=seconds | tee ~/storage-incident/captured-at.txt
+df -h /mnt/storage-lab | tee ~/storage-incident/before-df.txt
+df -i /mnt/storage-lab | tee ~/storage-incident/before-inodes.txt
+sudo du -h -d 2 /mnt/storage-lab | tee ~/storage-incident/before-du.txt
+sudo ls -lh /mnt/storage-lab/logs/access.log /mnt/storage-lab/service-output.bin | tee ~/storage-incident/before-files.txt
+sudo journalctl -b -t storage-lab --no-pager | tee ~/storage-incident/journal.txt
+df -h ~
+sudo cp /mnt/storage-lab/logs/access.log ~/storage-incident/access.log.preserved
+sudo cmp /mnt/storage-lab/logs/access.log ~/storage-incident/access.log.preserved
+# Stop if either preservation command fails. Only after a successful comparison:
+sudo rm -- /mnt/storage-lab/logs/access.log /mnt/storage-lab/service-output.bin
+sudo touch /mnt/storage-lab/logs/access.log
+sudo dd if=/dev/zero of=/mnt/storage-lab/service-output.bin bs=1M count=4 status=none
+# Only after the retest succeeds:
+sudo rm -- /mnt/storage-lab/service-output.bin
+df -h /mnt/storage-lab
+df -P /mnt/storage-lab
+nano ~/storage-incident/report.txt
+# After saving the report and confirming at least 20 percent free:
+sudo umount /mnt/storage-lab
+
+Verified course plan date: 2026-10-25

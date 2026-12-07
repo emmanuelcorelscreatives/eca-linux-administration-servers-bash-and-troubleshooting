@@ -1,0 +1,31 @@
+Linux Administration: Servers, Bash and Troubleshooting — Lesson 4: System Logs and Journalctl
+Resource: Journal evidence command sheet
+Purpose: Repeat the demonstrated four-filter query and keep a protected extract with its query details.
+
+Run in one shell on a systemd Linux server. Replace systemd-journald.service with the service you are investigating. Inspect available boots before choosing an earlier one.
+
+sudo journalctl --list-boots --no-pager
+sudo journalctl -b -u systemd-journald.service -n 20 --utc --output=short-iso-precise --no-pager
+
+START=$(date -u -d '24 hours ago' '+%Y-%m-%d %H:%M:%S UTC')
+END=$(date -u '+%Y-%m-%d %H:%M:%S UTC')
+printf 'Start: %s\nEnd: %s\n' "$START" "$END"
+
+sudo journalctl -b -u systemd-journald.service --since "$START" --until "$END" -p info --utc --output=short-iso-precise --no-pager
+
+umask 077
+mkdir -p "$HOME/journal-evidence"
+chmod 700 "$HOME/journal-evidence"
+STAMP=$(date -u '+%Y%m%dT%H%M%SZ')
+FILE="$HOME/journal-evidence/journald-$STAMP.txt"
+BOOT_ID=$(cat /proc/sys/kernel/random/boot_id)
+sudo journalctl -b -u systemd-journald.service --since "$START" --until "$END" -p info --utc --output=short-iso-precise --no-pager > "$FILE"
+printf 'Unit: %s\nBoot ID: %s\nSince: %s\nUntil: %s\nPriority ceiling: %s\n' 'systemd-journald.service' "$BOOT_ID" "$START" "$END" 'info' > "$FILE.query.txt"
+wc -l "$FILE"
+sed -n '1,5p' "$FILE"
+sha256sum "$FILE" > "$FILE.sha256"
+sha256sum -c "$FILE.sha256"
+
+For an actual incident, set START and END to its explicit UTC bounds before running the query. The option -b selects the current boot; -b -1 selects the preceding boot only when its journal is available. A single priority such as -p warning includes warning and more urgent messages. If the extract is empty, review the unit, boot, access, time bounds, and priority rather than interpreting emptiness as proof of health.
+
+Verified course plan date: 2026-10-25

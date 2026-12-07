@@ -1,0 +1,19 @@
+Linux Administration: Servers, Bash and Troubleshooting — Lesson 6: Project 12: Final Demonstration and Handover
+Resource: Example page-recovery runbook
+Purpose: Provide an ordered, adaptable command sequence for the isolated Ubuntu and nginx example shown in the lesson.
+
+EXAMPLE ONLY. Confirm these against your asset record before running: SSH alias training-site; web root /srv/www/site; site-backup.timer and site-backup.service; archive /var/backups/site/site-latest.tar.gz; checksum file /var/backups/site/site-latest.tar.gz.sha256; archive member site/index.html. This procedure assumes the checksum file names the archive relative to /var/backups/site, the archive is trusted, and this is an approved isolated training drill.
+
+1. From your workstation, connect with `ssh training-site`. On the server, run `whoami` and `hostname`. Stop if the account or machine differs from the asset record.
+2. Record baseline: `systemctl is-active nginx`; `systemctl is-enabled nginx`; `sudo nginx -t`; `/usr/local/sbin/site-health`; `printf 'health exit: %s\n' "$?"`; `curl --silent --show-error --output /dev/null --write-out '%{http_code}\n' http://127.0.0.1/index.html`. Test the approved client-facing address from the approved client as a separate check.
+3. Inspect evidence and schedule: `sudo journalctl -u nginx -b --no-pager`; `sudo ufw status verbose`; `systemctl list-timers site-backup.timer`; `systemctl status site-backup.service --no-pager`; `sudo journalctl -u site-backup.service -b --no-pager`.
+4. Verify the recovery point: `cd /var/backups/site`; `sudo sha256sum --check site-latest.tar.gz.sha256`; `sudo tar -tzf site-latest.tar.gz`. Check the content manifest, archive timestamp, and required members. Stop on any failed checksum, missing member, or unacceptable recovery-point age.
+5. Prepare a protected test extraction: `RESTORE=$(sudo mktemp -d /root/site-restore.XXXXXX)`; `sudo tar -xzf /var/backups/site/site-latest.tar.gz -C "$RESTORE" site/index.html`; `sudo cmp "$RESTORE/site/index.html" /srv/www/site/index.html`; `sudo stat -c '%U:%G %a %n' "$RESTORE/site/index.html" /srv/www/site/index.html`. Stop if the page does not match the intended release. Record the actual RESTORE path in the transcript.
+6. Create evidence storage: `EVIDENCE="$HOME/handover-$(date -u +%Y%m%dT%H%M%SZ)"`; `mkdir -m 700 "$EVIDENCE"`; `sudo systemctl status nginx --no-pager > "$EVIDENCE/pre-status.txt"`; `sudo journalctl -u nginx -b --since '1 hour ago' --no-pager > "$EVIDENCE/pre-journal.txt"`; `date -u --iso-8601=seconds`. Add the page response, backup check, and comparison observations to the protected transcript before the drill.
+7. Only in the approved isolated lab: `sudo mv /srv/www/site/index.html "$RESTORE/index.original"`; `curl --silent --show-error --output /dev/null --write-out '%{http_code}\n' http://127.0.0.1/index.html`. Record the actual response and request-log entries. Do not claim a demonstrated failure if the exact page still succeeds.
+8. Recover from the verified archive extraction: `sudo cp -a "$RESTORE/site/index.html" /srv/www/site/index.html`; `sudo cmp "$RESTORE/site/index.html" /srv/www/site/index.html`; `sudo stat -c '%U:%G %a %n' /srv/www/site/index.html`; `curl --silent --show-error --output /dev/null --write-out '%{http_code}\n' http://127.0.0.1/index.html`; `/usr/local/sbin/site-health`; `date -u --iso-8601=seconds`. Retest through the approved client-facing address and inspect the recovery-interval logs. If a check fails, stop and follow the documented escalation path rather than overwriting more files.
+9. Retain the protected evidence and moved original until review. Record the disposition and removal of the temporary extraction directory after review; do not treat it as a scheduled backup.
+
+The second operator should use a different clean extraction directory for their independent backup comparison.
+
+Verified course plan date: 2026-10-25

@@ -1,0 +1,20 @@
+Linux Administration: Servers, Bash and Troubleshooting — Lesson 6: Project 12: Final Demonstration and Handover
+Resource: Second-operator handover record
+Purpose: Capture independent verification and expose undocumented steps.
+
+Server and approved change window: ______
+Second operator and authorization reference: ______
+Recovery guide version and location: ______
+Start time, including time zone: ______
+
+Access: approved route used ______; account and server observed ______; unexpected prompt or privilege request ______.
+Health: service state ______; boot configuration ______; configuration check ______; health-script exit status ______; server-side page result ______; client-facing page result ______.
+Evidence: journal location and time range ______; access log ______; error log ______; firewall rule evidence ______; permitted and denied attempt records ______.
+Backup: scheduler last/next run ______; job journal result ______; archive and recovery-point time ______; checksum result ______; manifest and required members ______; clean extraction path ______; content and metadata comparison ______.
+Controlled recovery, if separately approved: pre-change evidence directory ______; change and start time ______; observed symptom ______; restore commands used from guide ______; post-restore checks ______; finish time ______; elapsed time ______; target ______.
+Undocumented information needed, including exact step: ______
+Guide correction and repeat-test result: ______
+Final server state and protected bundle location: ______
+Operator sign-off and date: ______
+
+Verified course plan date: 2026-10-25

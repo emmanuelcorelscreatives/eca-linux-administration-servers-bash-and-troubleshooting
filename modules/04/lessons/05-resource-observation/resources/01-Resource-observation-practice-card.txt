@@ -1,0 +1,28 @@
+Linux Administration: Servers, Bash and Troubleshooting — Lesson 5: Resource Observation
+Resource: Resource observation practice card
+Purpose: Repeat the CPU exercise and record evidence for a CPU or memory symptom without assuming particular readings.
+
+Run on a disposable Linux practice server, in one shell:
+
+Baseline: vmstat -y 1 4
+Start the exercise job: yes > /dev/null &
+Save its ID: burn_pid=$!
+Observe system activity: vmstat -y 1 5
+Inspect the known process: ps -p "$burn_pid" -o pid,ppid,stat,pcpu,pmem,rss,comm,args
+Rank processor use: ps -eo pid,ppid,stat,pcpu,pmem,rss,comm --sort=-pcpu | head -n 12
+Live processor view: top (press P to sort by %CPU; q to quit)
+Rank resident memory: ps -eo pid,ppid,stat,pcpu,pmem,rss,comm --sort=-rss | head -n 12
+Live memory view: top (press M to sort by %MEM; q to quit)
+Sample system memory and swapping: vmstat -y 1 5
+Stop and check the exercise job: kill "$burn_pid"; ps -p "$burn_pid" -o pid,stat,comm
+
+Record your own observation:
+Symptom and observation time: __________
+Relevant vmstat columns and pattern across samples: __________
+Candidate process PID and command: __________
+Matching ps or top readings: __________
+What the readings support—and what they do not establish: __________
+
+Reading notes: ps %CPU reflects the process lifetime; top %CPU reflects its screen-update interval. ps RSS is resident memory in kibibytes. A small vmstat free value alone does not establish memory pressure; inspect repeated si and so samples and the process evidence together.
+
+Verified course plan date: 2026-10-25

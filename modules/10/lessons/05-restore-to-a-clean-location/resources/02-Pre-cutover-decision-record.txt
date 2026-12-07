@@ -1,0 +1,18 @@
+Linux Administration: Servers, Bash and Troubleshooting — Lesson 5: Restore to a Clean Location
+Resource: Pre-cutover decision record
+Purpose: Record whether the staged restore is suitable for a later approved recovery.
+
+Selected archive and backup date: ____________________
+Temporary restore path: ____________________
+Archive checksum matches its saved value: yes / no
+Archive paths and link targets inspected: yes / no
+Extraction completed without error: yes / no
+Archive-to-restored-tree comparison clean: yes / no
+Every recorded manifest hash passed: yes / no
+Expected site version and required files identified: yes / no
+Owner, group, mode, file type, and relevant times meet the documented expectation: yes / no
+Differences from the live path explained: yes / no / not applicable
+Decision: keep staged for approved cutover / investigate; do not replace live files
+Reason and evidence location: ____________________
+
+Verified course plan date: 2026-10-25

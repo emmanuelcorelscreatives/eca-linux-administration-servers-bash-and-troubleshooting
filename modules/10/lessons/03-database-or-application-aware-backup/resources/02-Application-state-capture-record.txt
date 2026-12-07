@@ -1,0 +1,18 @@
+Linux Administration: Servers, Bash and Troubleshooting — Lesson 3: Database or Application-Aware Backup
+Resource: Application-state capture record
+Purpose: Document why a particular application backup was consistent and what it included.
+
+Application and state location:
+Other state required by the application, including uploads:
+Supported method and application documentation consulted:
+Every process permitted to write this state:
+Source and destination:
+Start time and finish time:
+Was normal service interrupted? If so, for how long?
+Command or application action performed:
+Completion or error observed:
+Checks run against the new copy and actual results:
+Consistency explanation: Either describe the database-supported snapshot, or identify how all writers remained stopped for the complete copy.
+Scope limitation: Identify application files or state not captured by this operation.
+
+Verified course plan date: 2026-10-25

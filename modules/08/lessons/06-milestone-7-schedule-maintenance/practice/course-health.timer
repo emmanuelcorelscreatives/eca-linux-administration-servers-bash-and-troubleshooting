@@ -1,0 +1,10 @@
+[Unit]
+Description=Schedule course health check
+
+[Timer]
+OnCalendar=*-*-* *:00,15,30,45:00
+AccuracySec=1min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

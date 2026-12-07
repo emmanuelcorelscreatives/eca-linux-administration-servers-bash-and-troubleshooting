@@ -1,0 +1,42 @@
+Linux Administration: Servers, Bash and Troubleshooting — Lesson 3: Meet the Training Server
+Resource: Training server first-inspection worksheet
+Purpose: Record the supplied machine’s identity, web service, network presence, storage, and starting access model without guessing missing values.
+
+Fill each field with the value you observe. If a command produces no relevant result, write “not observed” rather than a presumed default.
+
+Machine
+Hostname: __________
+Operating system and release: __________
+Kernel and architecture, if shown: __________
+Virtualization identifier, if detected: __________
+Lab console or machine identifier, if supplied: __________
+Commands: hostnamectl; cat /etc/os-release; systemd-detect-virt.
+
+Web service
+Installed web-service unit name: __________
+Observed Active line: __________
+Command: systemctl list-unit-files --type=service 'nginx.service' 'apache2.service' 'httpd.service'. For an installed unit, use systemctl status with that exact unit name and --no-pager.
+
+Network
+Interface name and address: __________
+Default-route interface and gateway, if shown: __________
+Relevant local listening address and port, if shown: __________
+Commands: ip -brief address; ip route show default; ss -ltn.
+
+Storage
+Disk names and sizes: __________
+Filesystems and mount points shown: __________
+Source and filesystem type for /: __________
+Commands: lsblk -o NAME,TYPE,SIZE,FSTYPE,MOUNTPOINTS; findmnt --target /.
+
+Starting access
+Current login name and groups: __________
+Observed session method or recorded remote origin: __________
+Sudo permissions or denial: __________
+SSH server unit and listener, if observed: __________
+General SSH authentication settings, if inspection is permitted: __________
+Commands: id; who -m; sudo -l; systemctl list-unit-files --type=service 'ssh.service' 'sshd.service'; ss -ltn; sudo sshd -T.
+
+Command documentation: ([man7.org](https://man7.org/linux/man-pages/man1/hostnamectl.1.html?utm_source=openai))
+
+Verified course plan date: 2026-10-25

@@ -1,0 +1,177 @@
+Linux Administration: Servers, Bash and Troubleshooting — Lesson 2: Implement the Hardened Web Server
+Resource: Final server build files and command sequence
+Purpose: Copyable reference implementation for the demonstrated Ubuntu 24.04 training server; substitute the approved network addresses and confirm the contracted backup mount before activation.
+
+Run from the VM console; keep an existing SSH session open. Set ADMIN_IP and SERVER_IP to the addresses in your implementation contract. Confirm the approved emmanuelcorels account and its authorized key already exist. Do not enable the firewall or disable password authentication until a second key-based connection has worked.
+
+id emmanuelcorels
+sudo groupadd --force webops
+sudo usermod -aG webops emmanuelcorels
+sudo install -d -m 2770 -o root -g webops /srv/webops
+# Log in again, then check: id emmanuelcorels
+findmnt /mnt/backup
+mountpoint -q /mnt/backup; echo $?
+# If the contracted mount is absent, correct its persistent mount configuration and mount it before scheduling backups.
+sudo apt update
+sudo apt install nginx openssh-server curl ufw
+apt policy nginx openssh-server curl ufw
+
+From the approved client, confirm a separate key-based connection: ssh emmanuelcorels@$SERVER_IP
+
+Create /etc/ssh/sshd_config.d/01-training.conf as root:
+PermitRootLogin no
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+AllowUsers emmanuelcorels
+
+sudo sshd -t
+sudo systemctl reload ssh
+sudo sshd -T | grep -Ei '^(permitrootlogin|passwordauthentication|kbdinteractiveauthentication|allowusers) '
+# Prove a new key-based login works before closing the original session.
+
+sudo ufw default deny incoming
+sudo ufw allow from "$ADMIN_IP" to any port 22 proto tcp
+sudo ufw allow 80/tcp
+# If the acceptance contract requires HTTPS, retain the already configured TLS site and authorize its contracted port instead.
+sudo ufw enable
+sudo ufw status numbered
+# From the approved client: ssh emmanuelcorels@$SERVER_IP
+# From the actual source named in the contract, perform its denied-access test.
+
+Create the known page as root and keep it root-owned:
+printf '%s\n' 'Training site ready' | sudo tee /var/www/html/index.html >/dev/null
+sudo chown root:root /var/www/html/index.html
+sudo chmod 0644 /var/www/html/index.html
+
+Create /etc/nginx/sites-available/training as root:
+server {
+    listen 80;
+    server_name _;
+    root /var/www/html;
+    index index.html;
+    server_tokens off;
+    access_log /var/log/nginx/training-access.log;
+    error_log /var/log/nginx/training-error.log;
+    add_header X-Content-Type-Options nosniff always;
+    add_header Referrer-Policy strict-origin-when-cross-origin always;
+    location / {
+        try_files $uri $uri/ =404;
+    }
+}
+
+# For a training VM where this is the intended sole HTTP site, disable the packaged default site first. Preserve any contracted TLS site.
+sudo rm /etc/nginx/sites-enabled/default
+sudo ln -s /etc/nginx/sites-available/training /etc/nginx/sites-enabled/training
+sudo nginx -t
+sudo systemctl enable --now nginx
+sudo systemctl reload nginx
+curl -i http://127.0.0.1/
+sudo tail /var/log/nginx/training-access.log
+# Repeat the HTTP or contracted HTTPS request from an approved client.
+
+Create training-health in your working directory:
+#!/bin/sh
+set -eu
+if ! systemctl is-active --quiet nginx; then
+    echo 'health: nginx inactive' >&2
+    exit 1
+fi
+if ! curl --fail --silent --show-error --max-time 5 http://127.0.0.1/ >/dev/null; then
+    echo 'health: local page failed' >&2
+    exit 1
+fi
+used=$(df -P /var/www/html | awk 'NR==2 {gsub(/%/, "", $5); print $5}')
+case "$used" in
+    ''|*[!0-9]*) echo 'health: disk reading invalid' >&2; exit 1 ;;
+esac
+if [ "$used" -ge 90 ]; then
+    echo 'health: site filesystem at or above 90 percent' >&2
+    exit 1
+fi
+echo 'health: OK'
+
+sudo install -m 0755 training-health /usr/local/sbin/training-health
+sudo /usr/local/sbin/training-health; echo $?
+
+Create /etc/systemd/system/training-health.service:
+[Unit]
+Description=Training site health check
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/training-health
+TimeoutStartSec=20s
+
+Create /etc/systemd/system/training-health.timer:
+[Unit]
+Description=Run training site health check
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=5min
+Unit=training-health.service
+
+[Install]
+WantedBy=timers.target
+
+Create training-backup in your working directory:
+#!/bin/sh
+set -eu
+umask 077
+if ! mountpoint -q /mnt/backup; then
+    echo 'backup: required mount absent' >&2
+    exit 1
+fi
+dir=/mnt/backup/training
+install -d -m 0700 "$dir"
+stamp=$(date -u +%Y%m%dT%H%M%SZ)
+archive="$dir/site-$stamp.tar.gz"
+if [ -e "$archive" ]; then
+    echo 'backup: archive name already exists' >&2
+    exit 1
+fi
+trap 'rm -f "$archive" "$archive.manifest" "$archive.sha256"' EXIT
+tar -C / -czf "$archive" etc/nginx var/www/html
+tar -tzf "$archive" > "$archive.manifest"
+(cd "$dir" && sha256sum "$(basename "$archive")" > "$(basename "$archive").sha256" && sha256sum -c "$(basename "$archive").sha256")
+trap - EXIT
+echo "backup: completed $archive"
+
+sudo install -m 0755 training-backup /usr/local/sbin/training-backup
+
+Create /etc/systemd/system/training-backup.service:
+[Unit]
+Description=Training site backup
+RequiresMountsFor=/mnt/backup
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/training-backup
+TimeoutStartSec=10min
+
+Create /etc/systemd/system/training-backup.timer:
+[Unit]
+Description=Run daily training site backup
+
+[Timer]
+OnCalendar=*-*-* 02:00:00
+Persistent=true
+Unit=training-backup.service
+
+[Install]
+WantedBy=timers.target
+
+sudo systemctl daemon-reload
+sudo systemctl enable --now training-health.timer training-backup.timer
+sudo systemctl start training-health.service
+sudo systemctl start training-backup.service
+systemctl list-timers training-health.timer training-backup.timer
+journalctl -u training-health.service -n 20 --no-pager
+journalctl -u training-backup.service -n 20 --no-pager
+sudo ls -l /mnt/backup/training
+# For the resulting archive, use its actual name:
+# cd /mnt/backup/training && sudo sha256sum -c site-ACTUAL_TIMESTAMP.tar.gz.sha256
+
+Record each observed result against its acceptance test. Adjust backup scope and consistency steps to the application specified in your contract; this static-site example does not export a database.
+
+Verified course plan date: 2026-10-25

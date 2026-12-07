@@ -1,0 +1,15 @@
+Linux Administration: Servers, Bash and Troubleshooting — Lesson 4: Build Lightweight Monitoring Checks
+Resource: Four-check operator worksheet
+Purpose: Record each monitoring target, observed result, failure rule, and operator response.
+
+Use the training server’s actual site address, filesystem path, HTTPS hostname, and completed-backup filename. Record the time of each run.
+
+Web availability — Target URL: ______  Expected HTTP status: 200, unless the site’s documented behavior differs. Command: curl -f -sS --max-time 5 -o /dev/null -w 'HTTP %{http_code}\n' "$SITE_URL". Record status and exit status: ______. Treat a request error or an unexpected HTTP status as failure. Operator action: inspect service state and request evidence; also test from a user-relevant network location.
+
+Storage capacity — Target directory and containing mount: ______. Commands: df -P "$DATA_PATH"; df -Pi "$DATA_PATH". Record Use%: ______  IUse%: ______. Example byte-use warning: at least 80%; urgent: at least 90%. Set an inode limit appropriate to the filesystem. Operator action: inspect growth on the affected mount.
+
+Certificate expiry — HTTPS hostname: ______. Command: openssl s_client -connect "$HOST:443" -servername "$HOST" </dev/null 2>/dev/null | openssl x509 -noout -enddate -checkend 1209600. Record expiry date and exit status: ______. Flag expiry within 14 days or an unreadable certificate; distinguish those cases using the command output. Operator action: inspect renewal and the certificate served at that hostname. Also make an HTTPS request with curl to test trust and hostname matching.
+
+Backup freshness — Expected completed artifact: ______  Backup interval: ______  Allowed completion delay: ______. Check a nonempty file first: test -s "$BACKUP_FILE". Read its target metadata: stat -L -c '%y %s %n' "$BACKUP_FILE". For a daily backup with two hours’ allowance, freshness requires an age from zero through 93,599 seconds; 93,600 seconds or more fails. Record age and exit status: ______. Operator action: inspect the scheduled job and completed artifact, then use the established backup verification procedure.
+
+Verified course plan date: 2026-10-25

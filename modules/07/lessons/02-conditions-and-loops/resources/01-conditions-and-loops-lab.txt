@@ -1,0 +1,94 @@
+Linux Administration: Servers, Bash and Troubleshooting — Lesson 2: Conditions and Loops
+Resource: conditions-and-loops-lab.txt
+Purpose: Provides the complete reproducible lab setup, Bash script, validation command, and input tests used in the lesson.
+
+CONDITIONS AND LOOPS LAB
+
+SETUP
+
+mkdir -p "$HOME/condition-loop-lab/config" "$HOME/condition-loop-lab/archive reports"
+printf 'enabled=yes\n' > "$HOME/condition-loop-lab/config/web.conf"
+printf '%s\n' "$HOME/condition-loop-lab/config/web.conf" "$HOME/condition-loop-lab/archive reports" "$HOME/condition-loop-lab/missing.conf" > "$HOME/condition-loop-lab/paths.txt"
+cd "$HOME/condition-loop-lab"
+
+SCRIPT: admin_inputs.sh
+
+#!/usr/bin/env bash
+
+lab="$HOME/condition-loop-lab"
+
+printf 'Choose check, scan, or quit: '
+read -r action
+
+if [[ -z "$action" ]]; then
+  action="quit"
+fi
+
+case "$action" in
+  check)
+    for item in "$lab/config/web.conf" "$lab/archive reports" "$lab/missing.conf"; do
+      if [[ -f "$item" ]]; then
+        printf 'file: %s\n' "$item"
+      elif [[ -d "$item" ]]; then
+        printf 'directory: %s\n' "$item"
+      else
+        printf 'missing: %s\n' "$item"
+      fi
+    done
+    ;;
+  scan)
+    line_number=0
+    while IFS= read -r path; do
+      ((line_number += 1))
+      if [[ -e "$path" && -r "$path" ]]; then
+        printf '%d readable: %s\n' "$line_number" "$path"
+      elif [[ -e "$path" ]]; then
+        printf '%d not readable: %s\n' "$line_number" "$path"
+      else
+        printf '%d missing: %s\n' "$line_number" "$path"
+      fi
+    done < "$lab/paths.txt"
+    ;;
+  quit|q)
+    printf 'No checks selected.\n'
+    ;;
+  *)
+    printf 'Unknown selection: %s\n' "$action"
+    ;;
+esac
+
+VALIDATE
+
+bash -n admin_inputs.sh && printf 'syntax OK\n'
+
+TEST MATRIX
+
+Input: check
+Expected behavior: The for loop classifies one regular file, one directory, and one missing path.
+
+Input: scan
+Expected behavior: The while loop reads all three lines from paths.txt. It reports the created file and directory as readable and the absent path as missing.
+
+Input: an empty line
+Expected behavior: The initial if structure converts the empty selection to quit and prints "No checks selected."
+
+Input: q
+Expected behavior: The quit|q case pattern prints "No checks selected."
+
+Input: restart
+Expected behavior: The fallback case pattern prints "Unknown selection: restart".
+
+READABILITY CHECKLIST
+
+1. Quote expanded variables that contain paths or supplied text.
+2. Use [[ ... ]] for readable Bash string and file tests.
+3. Use if, elif, and else when conditions must be evaluated in order.
+4. Use for for a known list of values.
+5. Use while when repetition depends on a command or changing condition.
+6. Use IFS= read -r when reading complete text lines.
+7. Put the case fallback pattern * last.
+8. Terminate each case clause with ;;.
+9. Validate syntax with bash -n before execution.
+10. Test normal, empty, and unexpected inputs.
+
+Verified course plan date: 2026-10-25

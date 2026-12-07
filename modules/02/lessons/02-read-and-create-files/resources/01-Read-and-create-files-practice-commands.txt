@@ -1,0 +1,35 @@
+Linux Administration: Servers, Bash and Troubleshooting — Lesson 2: Read and Create Files
+Resource: Read and create files practice commands
+Purpose: Repeat the file-reading and redirection exercise in a new, empty practice directory.
+
+Use a Bash terminal. Choose an unused directory name. If mkdir reports that the directory exists, stop and choose another name; do not run the setup redirection in an old directory.
+
+mkdir "$HOME/read-create-lab-08"
+cd "$HOME/read-create-lab-08"
+ls -la
+printf '%s\n' '09:00 GET / 200' '09:01 GET /health 200' '09:02 GET /assets 200' '09:03 GET /unknown 404' '09:04 GET / 200' '09:05 GET /health 200' > requests.log
+
+Read without changing requests.log:
+cat requests.log
+less requests.log
+# Press q to leave less.
+head -n 3 requests.log
+tail -n 2 requests.log
+head -n 5 requests.log | tail -n 2
+
+Check the destination name before writing:
+ls -la
+head -n 3 requests.log > first-three.txt
+cat first-three.txt
+printf '%s\n' 'Reviewed first three requests' >> notes.txt
+printf '%s\n' 'Original log unchanged' >> notes.txt
+cat notes.txt
+
+Only if you intend to replace the saved three-line selection:
+cat first-three.txt
+head -n 2 requests.log > first-three.txt
+cat first-three.txt
+
+Remember: > creates or replaces the destination; >> creates or appends. Repeating a command containing > may erase a previous result. Repeating a command containing >> may add duplicate lines.
+
+Verified course plan date: 2026-10-25

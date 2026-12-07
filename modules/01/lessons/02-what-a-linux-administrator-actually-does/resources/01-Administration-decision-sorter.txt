@@ -1,0 +1,15 @@
+Linux Administration: Servers, Bash and Troubleshooting — Lesson 2: What a Linux Administrator Actually Does
+Resource: Administration decision sorter
+Purpose: Practice identifying the first administrative decision and related responsibilities.
+
+For each request, write the first question you would ask, the primary area, any related areas, and the observation that would help you decide what to do. Areas: users, services, storage, security, automation, operational evidence.
+
+1. A colleague needs to publish site content but asks for full administrator access.
+2. A web-service process is reported as running, but someone cannot load the site.
+3. Free space is shrinking on a filesystem that holds service data and backups.
+4. A scheduled backup has no recorded completion.
+5. Someone asks you to make an outage less likely to recur.
+
+Check your reasoning: 1 begins with users and security; establish the work required before choosing access. 2 begins with services; distinguish process state from a tested request, and preserve evidence. 3 begins with storage; identify the pressured filesystem and growth before removing data. 4 spans automation and evidence; determine whether the job ran and whether a usable copy exists. 5 can span several areas; turn the request into specific checks, responsibilities, notifications, and proof of recovery.
+
+Verified course plan date: 2026-10-25

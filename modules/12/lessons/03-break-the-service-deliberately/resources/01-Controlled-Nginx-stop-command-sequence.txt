@@ -1,0 +1,43 @@
+Linux Administration: Servers, Bash and Troubleshooting — Lesson 3: Break the Service Deliberately
+Resource: Controlled Nginx stop: command sequence
+Purpose: Repeat the demonstrated lab exercise while keeping baseline and failure evidence separate.
+
+Use only on the disposable, approved Nginx lab. Confirm a snapshot reference and console access first. Set URL to the exact site address that passes your existing acceptance check; the example below uses loopback only when that address serves your site. Run the initial status and curl checks, and proceed only when both establish a working baseline.
+
+systemctl status nginx --no-pager -l
+URL='http://127.0.0.1/'
+curl --silent --show-error --output /dev/null --write-out 'http_code=%{http_code}\n' --max-time 5 "$URL"
+printf 'curl_exit=%s\n' "$?"
+
+umask 077
+CASE="$HOME/incident-nginx-$(date -u +%Y%m%dT%H%M%SZ)"
+mkdir -m 700 "$CASE"
+T0=$(date -u +'%Y-%m-%d %H:%M:%S UTC')
+printf '%s\n' "$T0" > "$CASE/00-start-utc.txt"
+systemctl status nginx --no-pager -l > "$CASE/01-before-status.txt" 2>&1
+systemctl is-enabled nginx > "$CASE/02-enabled.txt" 2>&1
+curl --silent --show-error --output /dev/null --write-out 'http_code=%{http_code}\n' --max-time 5 "$URL" > "$CASE/03-before-http.txt" 2> "$CASE/03-before-http-error.txt"
+printf 'curl_exit=%s\n' "$?" >> "$CASE/03-before-http.txt"
+systemctl cat nginx > "$CASE/04-unit.txt" 2>&1
+sudo nginx -T > "$CASE/05-nginx-config.txt" 2>&1
+printf 'nginx_config_exit=%s\n' "$?" > "$CASE/05-config-result.txt"
+
+Review the baseline files before continuing. If the site was not working, or the configuration capture failed, do not introduce the stop.
+
+T1=$(date -u +'%Y-%m-%d %H:%M:%S UTC')
+printf '%s\n' "$T1" > "$CASE/06-stop-utc.txt"
+sudo systemctl stop nginx
+printf 'stop_exit=%s\n' "$?" > "$CASE/07-stop-result.txt"
+systemctl status nginx --no-pager -l > "$CASE/08-after-status.txt" 2>&1
+printf 'status_exit=%s\n' "$?" >> "$CASE/08-after-status.txt"
+systemctl is-enabled nginx > "$CASE/09-enabled-after.txt" 2>&1
+curl --silent --show-error --output /dev/null --write-out 'http_code=%{http_code}\n' --max-time 5 "$URL" > "$CASE/10-after-http.txt" 2> "$CASE/10-after-http-error.txt"
+printf 'curl_exit=%s\n' "$?" >> "$CASE/10-after-http.txt"
+sudo journalctl -u nginx --since "$T0" --no-pager -o short-iso-precise > "$CASE/11-journal.txt" 2>&1
+nano "$CASE/12-case-notes.txt"
+date -u +'%Y-%m-%d %H:%M:%S UTC' > "$CASE/13-capture-utc.txt"
+ls -l "$CASE"
+
+In the case note, record the actual snapshot reference, tested address, expected impact, stop result, before-and-after request observations, and any unexpected result. Review sensitive configuration content before sharing the bundle. Leave the service state unchanged for the recovery exercise.
+
+Verified course plan date: 2026-10-25

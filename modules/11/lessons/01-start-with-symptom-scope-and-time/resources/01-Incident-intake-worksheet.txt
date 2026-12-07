@@ -1,0 +1,39 @@
+Linux Administration: Servers, Bash and Troubleshooting — Lesson 1: Start with Symptom, Scope and Time
+Resource: Incident intake worksheet
+Purpose: Turn an initial complaint into a reproducible, time-bounded symptom statement.
+
+Original complaint, in the reporter’s words:
+
+Reported by and contact:
+
+Reported affected people, accounts, or tasks:
+
+Exact action attempted, including address or path:
+
+Client and conditions needed to repeat it, including sign-in state if relevant:
+
+Exact reported error or response:
+
+My reproduction attempt, client, time, and observed result:
+
+Confirmed affected scope:
+
+Scope reported but not yet confirmed:
+
+Other clients or paths checked, with results:
+
+Last confirmed good observation, source, time, and time zone:
+
+First reported bad observation, source, time, and time zone:
+
+First bad observation I reproduced, time and time zone:
+
+Recent changes, who reported or made each one, and known times:
+
+Unknowns and the specific question to resolve each:
+
+Rewritten symptom: At [observed time and zone], [specified client or user] attempted [exact action and target] and observed [exact result]. [Comparison test] produced [result]. Confirmed impact is [scope]; [reported or untested scope] remains unconfirmed. The last confirmed good observation was [time and source]. Recent change context is [factual change or no change reported yet].
+
+Final check: Could another operator repeat the action? Are reported and confirmed impact separate? Are first-seen and last-good times distinguished? Does the statement avoid naming a cause as though it were proven?
+
+Verified course plan date: 2026-10-25

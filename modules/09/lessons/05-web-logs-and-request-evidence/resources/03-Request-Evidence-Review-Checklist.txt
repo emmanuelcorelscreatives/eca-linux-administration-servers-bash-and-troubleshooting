@@ -1,0 +1,18 @@
+Linux Administration: Servers, Bash and Troubleshooting — Lesson 5: Web Logs and Request Evidence
+Resource: Request Evidence Review Checklist
+Purpose: Guides a consistent interpretation of unfamiliar web-log entries without overstating the evidence.
+
+[ ] Confirm the active access-log and error-log locations from the server configuration.
+[ ] Record the log format and identify which fields are available.
+[ ] Find the request method, target, response status, client address, timestamp, host, and user agent where present.
+[ ] Search for an exact request identifier when the configured format provides one.
+[ ] Otherwise, correlate several shared fields rather than relying only on adjacent lines.
+[ ] Account for timezone and timestamp-format differences between logs.
+[ ] Decide whether the request is expected, malformed, or unusual for this specific site.
+[ ] Check whether unusual requests repeat by source, target, or time window.
+[ ] Treat client-supplied fields, including the user agent, as clues rather than verified identity.
+[ ] State only the conclusion supported by the response status and recorded diagnostics.
+[ ] Preserve the relevant lines without modifying the original logs.
+[ ] Record the command used to extract the evidence.
+
+Verified course plan date: 2026-10-25

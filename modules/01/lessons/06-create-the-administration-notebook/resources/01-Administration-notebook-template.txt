@@ -1,0 +1,78 @@
+Linux Administration: Servers, Bash and Troubleshooting — Lesson 6: Create the Administration Notebook
+Resource: Administration notebook template
+Purpose: A reusable asset record, baseline command log, escalation record, and five-check acceptance list.
+
+# Asset record
+Observation time and time-zone offset: [copy from date -Is]
+Server role: training virtual machine
+Reported hostname: [copy from hostnamectl]
+Approved non-root account: [record the account actually used]
+Approved login route: [console; add an approved remote route only if established]
+Preserved console route: [how to open the VM console]
+Network interface and address used for access: [copy from ip -br address and confirm its role]
+Other relevant interfaces or addresses: [observed values or not recorded]
+Web-service unit: [unit identified on this server]
+Local web endpoint tested: [address and port actually tested]
+Root filesystem, available space, and use percentage: [copy from df -h /]
+Other success-criteria storage path: [path and observed reading, or not recorded]
+Unanswered asset questions: [question; who can confirm it]
+
+# Command log
+For each entry, record:
+Time with time-zone offset:
+Command exactly as run:
+Purpose:
+Observed result or error:
+Type: observation—no server change / change
+If change: intended result; actual change; verification; reversal method.
+
+Baseline commands to enter with their actual times and results:
+whoami
+date -Is
+hostnamectl
+ip -br address
+systemctl is-active apache2.service  [replace unit if the server uses another one]
+curl -i http://127.0.0.1/  [replace endpoint if your documented local endpoint differs]
+df -h /
+
+# Escalation notes
+Real lab contact or course channel: [enter the supplied route; otherwise not recorded]
+When to stop: If approved access fails, use the preserved console route. Stop changes and escalate before risking data loss or the only working access path.
+Information to pass along: server identity; affected function; first-seen time and offset; last known good observation; commands run; observed results; recent changes; current access route.
+
+# Acceptance checks
+For each check, enter the observed value, time with offset, evidence location, and status: pass / fail / not tested. Copy targets from your existing operational-success criteria rather than inventing them.
+
+1. Access
+Test: Sign in using the approved non-root route and run whoami.
+Expected: [approved account and route from the access criterion]
+Evidence: [time, route, observed account]
+Status: not tested
+
+2. Web service and response
+Test: Check the recorded web-service unit; request the documented site from the location named in the criterion; compare its response with the expected page or response.
+Expected: [unit state, reachability, and recognizable response from the service criterion]
+Evidence: [time, commands or request location, actual state and response]
+Status: not tested
+
+3. Storage
+Test: Check the filesystem named in the storage criterion and compare reported use and available space with its written limits.
+Expected: [filesystem and limit from the storage criterion]
+Evidence: [time, command, actual reading]
+Status: not tested
+
+4. Backup and recovery
+Test: Check the required backup's age against the written limit. When a controlled restore test is performed, record whether it restored the required material and measure elapsed time against the written recovery target.
+Expected: [backup scope, maximum age, recoverability, and recovery-time target from the earlier criteria]
+Evidence: [backup identity and time; later restore-test record and elapsed time]
+Status: not tested
+
+5. Logs
+Test: Request the recorded service's entries for a specified time range and confirm that the evidence required by the logging criterion is available for review.
+Expected: [service, time range, and required evidence from the logging criterion]
+Evidence: [time, actual range queried, and where the entries were observed]
+Status: not tested
+
+Keep credentials, private keys, and other secrets out of this file.
+
+Verified course plan date: 2026-10-25

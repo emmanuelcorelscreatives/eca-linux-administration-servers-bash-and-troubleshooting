@@ -1,0 +1,25 @@
+Linux Administration: Servers, Bash and Troubleshooting — Lesson 4: Set Up a Safe Practice Environment
+Resource: Lab baseline and recovery checklist
+Purpose: Record the access and recovery checks before making training-server changes.
+
+Training VM name: __________
+Host location of change log: __________
+Assigned non-root guest login: __________
+Console login succeeds: [ ]
+Console account numeric ID is not zero: [ ]
+Console sudo -v succeeds: [ ]
+SSH destination and assigned port, if any: __________
+SSH login succeeds as the intended non-root account: [ ]
+SSH sudo -v succeeds: [ ]
+Guest shut down cleanly before snapshot: [ ]
+Snapshot name and date: __________
+Snapshot visible in manager: [ ]
+Harmless post-snapshot marker created and confirmed: [ ]
+Snapshot restored and marker confirmed absent: [ ]
+Console access checked after restore: [ ]
+SSH access checked after restore: [ ]
+Both dated change-log entries stored outside the guest: [ ]
+
+Do not record passwords or private keys. Restoring a snapshot discards subsequent changes on the guest's normal virtual disks.
+
+Verified course plan date: 2026-10-25

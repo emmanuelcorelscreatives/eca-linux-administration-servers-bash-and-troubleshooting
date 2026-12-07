@@ -1,0 +1,36 @@
+Linux Administration: Servers, Bash and Troubleshooting — Lesson 6: Milestone 5: Restrict Remote Administration
+Resource: Remote-access change worksheet
+Purpose: Record the before state, the independently observed connection tests, and a usable recovery route.
+
+BEFORE CHANGE
+Server address and listening SSH port: __________
+Approved source address: __________
+Unapproved test source address: __________
+Required non-SSH services and ports: __________
+Incoming firewall policy and broad SSH rules, including IPv6: __________
+Console access confirmed at: __________
+Saved SSH configuration locations: __________
+
+EFFECTIVE SSH REVIEW
+Configuration file changed: __________
+sshd -t result: __________
+Approved account: permitrootlogin ___; pubkeyauthentication ___; passwordauthentication ___; kbdinteractiveauthentication ___; allowusers ___
+Root connection context: permitrootlogin ___; allowusers ___
+Service or socket status after application: __________
+
+CONNECTION MATRIX
+For every row, record time, source address, account, method, expected outcome, observed outcome, and whether the attempt reached SSH.
+1. Approved source; non-root account; approved key: __________
+2. Approved source; non-root account; password only: __________
+3. Approved source; root account; new login attempt: __________
+4. Unapproved source; non-root account; new SSH attempt: __________
+5. Required web-service check repeated: __________
+
+CLOSEOUT
+Firewall active and restrictive incoming policy confirmed: ___
+No broad SSH allow remains on either relevant address family: ___
+Fresh approved connection completed after final firewall change: ___
+Console and saved configuration remain available for recovery: ___
+Operator, date, and change-log entry: __________
+
+Verified course plan date: 2026-10-25

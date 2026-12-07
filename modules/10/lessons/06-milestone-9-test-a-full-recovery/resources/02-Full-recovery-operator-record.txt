@@ -1,0 +1,23 @@
+Linux Administration: Servers, Bash and Troubleshooting — Lesson 6: Milestone 9: Test a Full Recovery
+Resource: Full-recovery operator record
+Purpose: Capture the restoration transcript, comparisons, exclusions, and measured interval in an order a second operator can follow.
+
+Training server and site document root: ____________________
+Service and local test address: ____________________
+Timer and service names: ____________________
+Selected resolved backup directory: ____________________
+Archive creation time and time zone: ____________________
+Included paths, from scope.txt: ____________________
+Excluded paths, from scope.txt: ____________________
+
+Before deletion: record the service state, successful curl response, file SHA-256 digest, and file mode/owner/group. Keep the selected archive's scope.txt, manifest.txt, SHA256SUMS, and the output of sha256sum -c SHA256SUMS. Confirm that html/recovery-check.txt is in the manifest and that the archive listing agrees with it.
+
+Failure boundary: start UTC __________; start epoch seconds __________. Remove only /var/www/html/recovery-check.txt. Record the absent-file check and the local request's observed response code __________. If the web request still returns the baseline page, stop the clock but mark the drill invalid; investigate the site root and request path before repeating.
+
+Clean restore directory: ____________________. Record extraction command and result. Compare the staged file's SHA-256 digest and mode/owner/group with the pre-deletion values. Comparison and cutover decision: ____________________.
+
+After copying only the checked file into the live path, record sha256sum -c against the saved original digest, live stat output, recovered curl response, comparison with baseline response, and nginx service state. End UTC __________; end epoch seconds __________. Recovery seconds = end epoch minus start epoch: __________.
+
+State the measurement boundary exactly: controlled deletion to verified local web response. Note that detection time is not included. Compare the selected backup's age and the measured recovery interval against the project's stated recovery-point and recovery-time targets separately. Record any deviation. Keep the archive and evidence; a second operator should be able to identify the selected backup, repeat the verification and clean extraction, and see why the final cutover was accepted.
+
+Verified course plan date: 2026-10-25

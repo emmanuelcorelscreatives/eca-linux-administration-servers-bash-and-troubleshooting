@@ -1,0 +1,38 @@
+Linux Administration: Servers, Bash and Troubleshooting — Lesson 6: Milestone 7: Schedule Maintenance
+Resource: Run and evidence commands
+Purpose: Check both service runs, preserve their journal evidence, and test failure and overlap without altering the scheduled jobs.
+
+Start and inspect each job independently; investigate an unexpected nonzero result rather than assuming success.
+
+sudo systemctl start course-report.service
+sudo systemctl start course-health.service
+sudo journalctl -u course-report.service -n 25 --no-pager
+sudo journalctl -u course-health.service -n 25 --no-pager
+systemctl show course-report.service -p Result -p ExecMainStatus
+systemctl show course-health.service -p Result -p ExecMainStatus
+sudo journalctl -u course-health.service -u course-report.service --since today -o short-iso --no-pager > maintenance-run-log.txt
+
+Failure probe, in Bash:
+
+sudo /usr/local/libexec/course-scheduled-run report /usr/bin/false > maintenance-failure-test.log 2>&1; printf 'failure_probe_exit=%s\n' "$?" | tee -a maintenance-failure-test.log
+cat maintenance-failure-test.log
+sudo systemctl start course-report.service
+sudo journalctl -u course-report.service -n 15 --no-pager
+
+Overlap probe: run the first command in terminal A. Only after it prints 'lock held', run the next two commands in terminal B. Allow terminal A to finish before repeating the final two commands in B.
+
+Terminal A:
+sudo flock /run/lock/course-report.lock sh -c 'printf "lock held\n"; sleep 30'
+
+Terminal B, while A holds the lock:
+sudo systemctl start course-report.service
+sudo journalctl -u course-report.service -n 15 --no-pager
+
+Terminal B, after A finishes:
+sudo systemctl start course-report.service
+sudo journalctl -u course-report.service -n 15 --no-pager
+
+Finish by checking the schedule and retaining the four unit files, the wrapper, maintenance-run-log.txt, maintenance-failure-test.log, and your observed overlap result:
+systemctl list-timers --all course-health.timer course-report.timer
+
+Verified course plan date: 2026-10-25

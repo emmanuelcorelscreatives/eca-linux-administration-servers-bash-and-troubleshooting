@@ -1,0 +1,25 @@
+Linux Administration: Servers, Bash and Troubleshooting — Lesson 5: Sudo and Privilege Boundaries
+Resource: Delegated-task verification record
+Purpose: Document both the allowed task and the denied boundaries.
+
+Server and date/time: ____________________
+Delegated account: ____________________
+Administrative task and approved time: ____________________
+Service unit: ____________________
+Verified systemctl path: ____________________
+Policy file: ____________________
+Exact policy line: ____________________
+Account groups and pre-existing grants reviewed: ____________________
+Policy-file owner, group, and mode: ____________________
+Complete-policy syntax-check result: ____________________
+Effective sudo -l listing reviewed for broad grants: ____________________
+Authorized restart command and actual result: ____________________
+Service state after restart: ____________________
+Stop-command authorization check and actual result: ____________________
+Unrelated-command authorization check and actual result: ____________________
+Service state after negative checks: ____________________
+Administrative console available for repair: ____________________
+
+Acceptance decision: Mark the delegation verified only when the authorized command works, the unrelated checks are denied, the service has the intended state, and no other rule supplies unrestricted access.
+
+Verified course plan date: 2026-10-25
