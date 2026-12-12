@@ -17,3 +17,7 @@ You can define a backup by the recovery result it must make possible.
 ## Next lesson
 
 Next, create an archive with exclusions, a manifest and a checksum that can be independently verified.
+
+## Complete source-context practice route
+
+[Web/TLS and backup/recovery exercises, solutions and evidence limits](../../../../practice/web-recovery-lessons/README.md). Original demonstrations and alternate profiles remain unchanged.

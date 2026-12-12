@@ -17,3 +17,7 @@ You can connect through a clearly defined SSH profile using a protected key and 
 ## Next lesson
 
 Next, configure the SSH server’s authentication, timeout, forwarding and access controls safely.
+
+## Follow-along practice and worked evidence
+
+[Setup, exercise, solution and rollback](../../../../practice/access-storage-network/NETWORK.md) supplements the saved demonstration. [Offline exercises and evidence limits](../../../../practice/access-storage-network/README.md).

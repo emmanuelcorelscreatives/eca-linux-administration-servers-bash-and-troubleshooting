@@ -17,3 +17,7 @@ You can handle certificates and private keys safely and explain what TLS does—
 ## Next lesson
 
 Next, apply practical response headers and disable unnecessary exposure.
+
+## Complete source-context practice route
+
+[Web/TLS and backup/recovery exercises, solutions and evidence limits](../../../../practice/web-recovery-lessons/README.md). Original demonstrations and alternate profiles remain unchanged.

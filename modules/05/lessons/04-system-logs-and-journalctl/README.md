@@ -17,3 +17,7 @@ You can isolate the journal evidence associated with a service, time window, sev
 ## Next lesson
 
 Next, learn how log rotation and retention control growth without concealing the first failure.
+
+## Follow-along practice and worked evidence
+
+[Setup, exercise, solution and rollback](../../../../practice/access-storage-network/STORAGE.md) supplements the saved demonstration. [Offline exercises and evidence limits](../../../../practice/access-storage-network/README.md).

@@ -17,3 +17,7 @@ You can reduce network exposure and verify the firewall from both allowed and de
 ## Next lesson
 
 Next, combine SSH and firewall controls to restrict remote administration without losing recovery access.
+
+## Follow-along practice and worked evidence
+
+[Setup, exercise, solution and rollback](../../../../practice/access-storage-network/NETWORK.md) supplements the saved demonstration. [Offline exercises and evidence limits](../../../../practice/access-storage-network/README.md).

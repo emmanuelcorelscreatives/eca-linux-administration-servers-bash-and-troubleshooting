@@ -17,3 +17,7 @@ You can create a collaborative directory that preserves the correct group owners
 ## Next lesson
 
 Next, examine default permissions, sticky directories and the risks of special execution bits.
+
+## Follow-along practice and worked evidence
+
+[Setup, exercise, solution and rollback](../../../../practice/access-storage-network/IDENTITIES.md) supplements the saved demonstration. [Offline exercises and evidence limits](../../../../practice/access-storage-network/README.md).

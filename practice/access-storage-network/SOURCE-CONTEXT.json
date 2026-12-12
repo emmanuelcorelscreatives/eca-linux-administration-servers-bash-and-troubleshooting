@@ -1,0 +1,167 @@
+{
+  "sourceSha256": "1fb5937800d4b2b86873749bd38bf075be4e076e3004f8af1c90c8b5b8386b4b",
+  "scope": "NEW supplemental learner route; original narration and resources retained",
+  "specificAlignment": {
+    "05.03": "Saved scenes2\u201313: original worker, mounted path, exact flags, marker, mode/owner, operation probes and cleanup; added no-collision/stop gates.",
+    "05.06": "Saved scenes1\u201313: same size/path/tag/31MiB/4MiB shape with new evidence directory and preservation gates.",
+    "06.05": "Saved scenes2\u201314: original rules/clients mapped to actual lab plus inactive/active/rollback gates.",
+    "06.06": "Saved scenes2\u201312: ordered policy/key-access before firewall; exact prior state and required observed five rows."
+  },
+  "lessons": [
+    {
+      "lesson": "03.03",
+      "source": "source.json#/coursePlan/modules/2/lessons/2",
+      "sceneCount": 11,
+      "lessonSha256": "cf5ce54370601ba529d10cd22a4f9534ac2a866460af5be9b840d0fcaa407c6d",
+      "resources": [
+        {
+          "path": "modules/03/lessons/03-ownership-and-shared-directories/resources/01-Shared-workspace-practice-commands.txt",
+          "sha256": "23789afd5d7a7266f175e3770477d418adf91afc3a00522f504c0619ee5e0851"
+        }
+      ],
+      "companion": "IDENTITIES.md"
+    },
+    {
+      "lesson": "03.06",
+      "source": "source.json#/coursePlan/modules/2/lessons/5",
+      "sceneCount": 13,
+      "lessonSha256": "a84ad275737a30d8e48a27a7b66087cba325c3ded5f739a437cc0f996a64601b",
+      "resources": [
+        {
+          "path": "modules/03/lessons/06-milestone-2-harden-local-access/resources/01-Local-access-verification-record.txt",
+          "sha256": "7730f83a6c5e23b791ee862a0d200ab05b9a2fe327b5b9b79483edda00c41fb9"
+        },
+        {
+          "path": "modules/03/lessons/06-milestone-2-harden-local-access/resources/02-Milestone-lab-commands.txt",
+          "sha256": "74b57a4459d761d577aff382f0db812a2a76d8ff96d98e3ea49be0b8e78992b3"
+        }
+      ],
+      "companion": "IDENTITIES.md"
+    },
+    {
+      "lesson": "05.02",
+      "source": "source.json#/coursePlan/modules/4/lessons/1",
+      "sceneCount": 8,
+      "lessonSha256": "4767b1f4186da87f7e7b87e9c305efc79833b138288230bc893af95b29ea9bed",
+      "resources": [
+        {
+          "path": "modules/05/lessons/02-capacity-and-inode-pressure/resources/01-Capacity-investigation-worksheet.txt",
+          "sha256": "c2a0b203da2341db08265c051ef58b20bace481d0362664802f62d183866540c"
+        }
+      ],
+      "companion": "STORAGE.md"
+    },
+    {
+      "lesson": "05.03",
+      "source": "source.json#/coursePlan/modules/4/lessons/2",
+      "sceneCount": 14,
+      "lessonSha256": "e99683be7fc898e3824879fdf95466beeb7082ea8bbc349af35effef2dc435fd",
+      "resources": [
+        {
+          "path": "modules/05/lessons/03-permissions-on-mounted-data/resources/01-Mounted-data-access-check.txt",
+          "sha256": "f5ea65332fa71ec3f8e4bf4dcb1fd54aa66fbf7807320f6da39c2c1a0889de2b"
+        }
+      ],
+      "companion": "STORAGE.md"
+    },
+    {
+      "lesson": "05.04",
+      "source": "source.json#/coursePlan/modules/4/lessons/3",
+      "sceneCount": 10,
+      "lessonSha256": "6c54644863aaaffc65d77b2c350716cb005689a095702f6708f6f6e9afa3c2ba",
+      "resources": [
+        {
+          "path": "modules/05/lessons/04-system-logs-and-journalctl/resources/01-Journal-evidence-command-sheet.txt",
+          "sha256": "f69b324e9140228d930e209c7683dee9d8eb27ef6dab22177500dbb2051fa931"
+        }
+      ],
+      "companion": "STORAGE.md"
+    },
+    {
+      "lesson": "05.06",
+      "source": "source.json#/coursePlan/modules/4/lessons/5",
+      "sceneCount": 13,
+      "lessonSha256": "2bb0290b0ddbcd078b5cbcfa1dd81539673c1d82a8eddc89dceb5b3738d7d603",
+      "resources": [
+        {
+          "path": "modules/05/lessons/06-milestone-4-diagnose-a-storage-alert/resources/01-Storage-incident-command-sheet.txt",
+          "sha256": "57187dfa7825be65a5d2f017f6fbe74c937f3be80c585cc92d3e8bb3e07e1350"
+        },
+        {
+          "path": "modules/05/lessons/06-milestone-4-diagnose-a-storage-alert/resources/02-Storage-incident-report.txt",
+          "sha256": "d90223b58370a5ac9fc6d2231430d83fe79a5f46d502ff64bea309ed6f12a84a"
+        }
+      ],
+      "companion": "STORAGE.md"
+    },
+    {
+      "lesson": "06.02",
+      "source": "source.json#/coursePlan/modules/5/lessons/1",
+      "sceneCount": 8,
+      "lessonSha256": "248787a18915991e314eb7ac264dc33d849980b7dfc7853652b1e7edcc39a2ac",
+      "resources": [
+        {
+          "path": "modules/06/lessons/02-test-connectivity-by-layer/resources/01-Layered-connectivity-test-card.txt",
+          "sha256": "c7d8984fed8e48654e4c297a5ff3de7148ee4d9bbdb7f96b47cdcf4f12f35780"
+        }
+      ],
+      "companion": "NETWORK.md"
+    },
+    {
+      "lesson": "06.03",
+      "source": "source.json#/coursePlan/modules/5/lessons/2",
+      "sceneCount": 11,
+      "lessonSha256": "1e2b0be6f1beab6508e8c2e6700af31530067f836ef702686a6d5e9fdb94dd40",
+      "resources": [
+        {
+          "path": "modules/06/lessons/03-ssh-keys-and-profiles/resources/01-Non-root-SSH-key-and-client-profile-practice-sheet.txt",
+          "sha256": "5aac0b28eaabda98819189f48408d55508cdee3657a96621e6b90c4660a11ab7"
+        }
+      ],
+      "companion": "NETWORK.md"
+    },
+    {
+      "lesson": "06.04",
+      "source": "source.json#/coursePlan/modules/5/lessons/3",
+      "sceneCount": 13,
+      "lessonSha256": "3283177c6606e92455bc3982edb14c48f9d4005382a32da1c5a99cfb261b987c",
+      "resources": [
+        {
+          "path": "modules/06/lessons/04-ssh-server-configuration/resources/01-SSH-server-policy-and-safe-reload-checklist.txt",
+          "sha256": "ff951201990b82fb1d46a7ca6ffe5065335128dca6d7d58670077cfe097c7cb2"
+        }
+      ],
+      "companion": "NETWORK.md"
+    },
+    {
+      "lesson": "06.05",
+      "source": "source.json#/coursePlan/modules/5/lessons/4",
+      "sceneCount": 14,
+      "lessonSha256": "1259de9755fe59126904680193a5577d85365981c774c0515cc34ca4ec016be1",
+      "resources": [
+        {
+          "path": "modules/06/lessons/05-host-firewall-basics/resources/01-Host-firewall-verification-worksheet.txt",
+          "sha256": "d533ce0d4ba601c7ca184c1c8e730894e9b2f6df3c704e084bc862c36bd72eab"
+        }
+      ],
+      "companion": "NETWORK.md"
+    },
+    {
+      "lesson": "06.06",
+      "source": "source.json#/coursePlan/modules/5/lessons/5",
+      "sceneCount": 13,
+      "lessonSha256": "23299c87a0be8c749ee70c2547cd5bde1296b9265b9514b71b330ce202277008",
+      "resources": [
+        {
+          "path": "modules/06/lessons/06-milestone-5-restrict-remote-administration/resources/01-Remote-access-change-worksheet.txt",
+          "sha256": "e5cdc516c4239e12b7a1b12e8533ebd27c6f1e2f361373b73edbc75c6e0a6c2f"
+        },
+        {
+          "path": "modules/06/lessons/06-milestone-5-restrict-remote-administration/resources/02-Command-and-recovery-card.txt",
+          "sha256": "614007516c430225f315ea68cdf639bab3d26dd210268bc653f3b2f2dff394ac"
+        }
+      ],
+      "companion": "NETWORK.md"
+    }
+  ]
+}

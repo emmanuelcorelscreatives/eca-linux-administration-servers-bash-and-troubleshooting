@@ -18,3 +18,7 @@ Remote administration is now restricted, independently testable and recoverable 
 ## Next lesson
 
 Next, begin composing reliable Bash commands with variables, quoting, pipelines and meaningful exit status.
+
+## Follow-along practice and worked evidence
+
+[Setup, exercise, solution and rollback](../../../../practice/access-storage-network/NETWORK.md) supplements the saved demonstration. [Offline exercises and evidence limits](../../../../practice/access-storage-network/README.md).

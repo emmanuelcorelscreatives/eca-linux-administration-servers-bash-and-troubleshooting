@@ -18,3 +18,7 @@ You have resolved a storage incident while separating its cause, symptoms and ev
 ## Next lesson
 
 Next, map the server’s interfaces, routes, resolver and listening sockets to understand its network role.
+
+## Follow-along practice and worked evidence
+
+[Setup, exercise, solution and rollback](../../../../practice/access-storage-network/STORAGE.md) supplements the saved demonstration. [Offline exercises and evidence limits](../../../../practice/access-storage-network/README.md).

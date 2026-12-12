@@ -17,3 +17,7 @@ You can make mounted data available to the intended service without unnecessaril
 ## Next lesson
 
 Next, filter the system journal by service, time, priority and boot while preserving useful excerpts.
+
+## Follow-along practice and worked evidence
+
+[Setup, exercise, solution and rollback](../../../../practice/access-storage-network/STORAGE.md) supplements the saved demonstration. [Offline exercises and evidence limits](../../../../practice/access-storage-network/README.md).

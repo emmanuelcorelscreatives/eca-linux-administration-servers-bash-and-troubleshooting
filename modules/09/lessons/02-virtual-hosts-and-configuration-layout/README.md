@@ -17,3 +17,7 @@ You can locate and manage each part of a web site without mixing content, config
 ## Next lesson
 
 Next, understand how certificates and private keys provide encryption and support identity.
+
+## Complete source-context practice route
+
+[Web/TLS and backup/recovery exercises, solutions and evidence limits](../../../../practice/web-recovery-lessons/README.md). Original demonstrations and alternate profiles remain unchanged.

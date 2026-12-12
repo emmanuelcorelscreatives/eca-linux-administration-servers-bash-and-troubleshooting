@@ -17,3 +17,7 @@ The training server now serves a known page from a documented listening address.
 ## Next lesson
 
 Next, separate site configuration, content, logs and enabled state using the platform’s conventions.
+
+## Complete source-context practice route
+
+[Web/TLS and backup/recovery exercises, solutions and evidence limits](../../../../practice/web-recovery-lessons/README.md). Original demonstrations and alternate profiles remain unchanged.

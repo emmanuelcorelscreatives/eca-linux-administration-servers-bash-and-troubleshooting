@@ -24,3 +24,7 @@ Next, turn a vague problem report into a reproducible symptom with clear scope, 
 ## Build and recovery profile
 
 [Use the matching capstone profile if moving to the final project](../../../../practice/capstone-profile/README.md). Do not mix web roots, service names or archive members.
+
+## Complete source-context practice route
+
+[Web/TLS and backup/recovery exercises, solutions and evidence limits](../../../../practice/web-recovery-lessons/README.md). Original demonstrations and alternate profiles remain unchanged.

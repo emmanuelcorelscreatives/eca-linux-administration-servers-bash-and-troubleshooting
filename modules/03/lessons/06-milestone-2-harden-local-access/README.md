@@ -18,3 +18,7 @@ Local access now follows least privilege, with evidence showing both permitted a
 ## Next lesson
 
 Next, learn how packages enter the system and how to record their source, version and lifecycle.
+
+## Follow-along practice and worked evidence
+
+[Setup, exercise, solution and rollback](../../../../practice/access-storage-network/IDENTITIES.md) supplements the saved demonstration. [Offline exercises and evidence limits](../../../../practice/access-storage-network/README.md).

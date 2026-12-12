@@ -20,3 +20,7 @@ You can inspect and validate recovered data before allowing it to replace live s
 ## Next lesson
 
 Next, simulate data loss and prove a complete recovery of content, configuration and permissions.
+
+## Complete source-context practice route
+
+[Web/TLS and backup/recovery exercises, solutions and evidence limits](../../../../practice/web-recovery-lessons/README.md). Original demonstrations and alternate profiles remain unchanged.

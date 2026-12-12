@@ -20,3 +20,7 @@ You can capture application state in a way that avoids an internally inconsisten
 Next, separate backup copies from the server and protect archives from unauthorized access.
 
 - [Runnable isolated SQLite snapshot exercise](practice/README.md) — actual independent connections, committed-state backup and integrity check.
+
+## Complete source-context practice route
+
+[Web/TLS and backup/recovery exercises, solutions and evidence limits](../../../../practice/web-recovery-lessons/README.md). Original demonstrations and alternate profiles remain unchanged.

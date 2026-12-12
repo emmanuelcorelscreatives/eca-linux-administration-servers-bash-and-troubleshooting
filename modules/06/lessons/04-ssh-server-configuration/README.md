@@ -17,3 +17,7 @@ You can tighten SSH server policy while validating changes and preserving a rout
 ## Next lesson
 
 Next, limit host exposure so only required network services remain reachable.
+
+## Follow-along practice and worked evidence
+
+[Setup, exercise, solution and rollback](../../../../practice/access-storage-network/NETWORK.md) supplements the saved demonstration. [Offline exercises and evidence limits](../../../../practice/access-storage-network/README.md).

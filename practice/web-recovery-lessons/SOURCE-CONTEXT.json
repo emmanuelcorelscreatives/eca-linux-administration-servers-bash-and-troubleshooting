@@ -1,0 +1,194 @@
+{
+  "scope": "NEW supplemental M09/M10 route; no original handout replacement",
+  "sourceSHA256": "1fb5937800d4b2b86873749bd38bf075be4e076e3004f8af1c90c8b5b8386b4b",
+  "exactExtraction": "localhost-https.conf is saved M09L03 scene6 block; WEB.md cites scenes3\u201312 and M09L06 scenes2\u20139; OFFHOST.md reproduces M10L04 scenes1\u201314 with additional stop/no-overwrite gates. bundle.py and https-observation.py are NEW, not extracted original execution.",
+  "lessons": [
+    {
+      "lesson": "09.01",
+      "sourceReference": "source.json#/coursePlan/modules/8/lessons/0",
+      "savedLessonSHA256": "865305c196999f0ce2c3da7d88699ecf1ffa7b3c080d8ee7173d003faac4012f",
+      "sceneCount": 11,
+      "savedResourcePins": [
+        {
+          "path": "modules/09/lessons/01-install-and-serve-a-minimal-site/resources/01-Minimal-nginx-site-lab-commands.txt",
+          "sha256": "a7afdf287c6b67898ea3a44943b3faf2a608078695e0173960522e0ebbf7ba7e"
+        }
+      ],
+      "companion": "WEB.md",
+      "boundary": "Source narration/resources unchanged; guest/runtime acceptance NOT RUN"
+    },
+    {
+      "lesson": "09.02",
+      "sourceReference": "source.json#/coursePlan/modules/8/lessons/1",
+      "savedLessonSHA256": "3d2815180078704403e31d5ebe7cfe8062b9af114a4350ac641295580b291302",
+      "sceneCount": 10,
+      "savedResourcePins": [
+        {
+          "path": "modules/09/lessons/02-virtual-hosts-and-configuration-layout/resources/01-Apache-virtual-host-layout-lab-commands.txt",
+          "sha256": "c2837be18080612c404cb45685e77410674c2dc716cfbe056f6d45f10587f15d"
+        }
+      ],
+      "companion": "WEB.md",
+      "boundary": "Source narration/resources unchanged; guest/runtime acceptance NOT RUN"
+    },
+    {
+      "lesson": "09.03",
+      "sourceReference": "source.json#/coursePlan/modules/8/lessons/2",
+      "savedLessonSHA256": "3e6e60645fd473adbad1f3916d891708340518c082e62fe731a930bc2d529a79",
+      "sceneCount": 12,
+      "savedResourcePins": [],
+      "companion": "WEB.md",
+      "boundary": "Source narration/resources unchanged; guest/runtime acceptance NOT RUN"
+    },
+    {
+      "lesson": "09.04",
+      "sourceReference": "source.json#/coursePlan/modules/8/lessons/3",
+      "savedLessonSHA256": "38b5aaeec1c42f2b9efaa61d21fa148009e76561da0d90bc48e28c6dc14cfcc4",
+      "sceneCount": 10,
+      "savedResourcePins": [
+        {
+          "path": "modules/09/lessons/04-security-headers-and-safe-defaults/resources/01-nginx-header-hardening-lab-commands.txt",
+          "sha256": "202860a860b0f3f101794779d0849de71b105d66bc3a126cabdc72ce921f0c33"
+        }
+      ],
+      "companion": "WEB.md",
+      "boundary": "Source narration/resources unchanged; guest/runtime acceptance NOT RUN"
+    },
+    {
+      "lesson": "09.05",
+      "sourceReference": "source.json#/coursePlan/modules/8/lessons/4",
+      "savedLessonSHA256": "89a692028376c84134da21cb80d751305364f29563e28b8b79e164283267beda",
+      "sceneCount": 11,
+      "savedResourcePins": [
+        {
+          "path": "modules/09/lessons/05-web-logs-and-request-evidence/resources/01-Lesson-53-Command-Sheet.txt",
+          "sha256": "bb201d2f2faabf3688368459041ffdea19665d9028a61262feb6a01d02bfa570"
+        },
+        {
+          "path": "modules/09/lessons/05-web-logs-and-request-evidence/resources/02-Web-Log-Practice-Excerpts.txt",
+          "sha256": "01344b531acc7fca6376ab5628fd098a592061310ebaff73c874ecf9bf439412"
+        },
+        {
+          "path": "modules/09/lessons/05-web-logs-and-request-evidence/resources/03-Request-Evidence-Review-Checklist.txt",
+          "sha256": "da3ca93ea1d3fada7f000d3d9fbcd6aac0a2626e38797414d750efa54565e827"
+        }
+      ],
+      "companion": "WEB.md",
+      "boundary": "Source narration/resources unchanged; guest/runtime acceptance NOT RUN"
+    },
+    {
+      "lesson": "09.06",
+      "sourceReference": "source.json#/coursePlan/modules/8/lessons/5",
+      "savedLessonSHA256": "d83d1c01e2988ae749099b74a8a005f8cf06e861e073ca58ec5c3e25d164bab7",
+      "sceneCount": 10,
+      "savedResourcePins": [
+        {
+          "path": "modules/09/lessons/06-milestone-8-harden-the-training-web-server/resources/01-Training-site-NGINX-configuration.txt",
+          "sha256": "7886da2b388d19bda7455893a6962a6065f2503cae4da352790c9db3cd001911"
+        },
+        {
+          "path": "modules/09/lessons/06-milestone-8-harden-the-training-web-server/resources/02-Milestone-8-validation-and-handover-checklist.txt",
+          "sha256": "d7dff1706b21b3b44ee8c4f0ab8a9934455c125b026c0cb463c40f0f79230aa2"
+        }
+      ],
+      "companion": "WEB.md",
+      "boundary": "Source narration/resources unchanged; guest/runtime acceptance NOT RUN"
+    },
+    {
+      "lesson": "10.01",
+      "sourceReference": "source.json#/coursePlan/modules/9/lessons/0",
+      "savedLessonSHA256": "7ec45e6444d437cebde2bc8c16b04dafd50d87f3c354fea146ed25f6cc4b765c",
+      "sceneCount": 10,
+      "savedResourcePins": [
+        {
+          "path": "modules/10/lessons/01-what-a-backup-must-prove/resources/01-Backup-contract-worksheet.txt",
+          "sha256": "e38494f23cc9da6b4394e34846fdc5fdaf8624837ebeb2febbacb101ed99200b"
+        }
+      ],
+      "companion": "BACKUP.md",
+      "boundary": "Source narration/resources unchanged; guest/runtime acceptance NOT RUN"
+    },
+    {
+      "lesson": "10.02",
+      "sourceReference": "source.json#/coursePlan/modules/9/lessons/1",
+      "savedLessonSHA256": "b33aff3fb903447fa5d4632bb8a292068d73e5c46f5d14d39244b26cbf071f1b",
+      "sceneCount": 9,
+      "savedResourcePins": [
+        {
+          "path": "modules/10/lessons/02-archive-and-verify-data/resources/01-Archive-practice-commands.txt",
+          "sha256": "2ed2d5f3d5b570bf8269c81f63f1e29e9cd5a5c49248985acb9092909ee56a02"
+        }
+      ],
+      "companion": "BACKUP.md",
+      "boundary": "Source narration/resources unchanged; guest/runtime acceptance NOT RUN"
+    },
+    {
+      "lesson": "10.03",
+      "sourceReference": "source.json#/coursePlan/modules/9/lessons/2",
+      "savedLessonSHA256": "d11be6515fdaefc4fe568238f1e69a313e0ac22babbfe4535b584d09d95f6d80",
+      "sceneCount": 12,
+      "savedResourcePins": [
+        {
+          "path": "modules/10/lessons/03-database-or-application-aware-backup/resources/01-Consistent-application-backup-lab.txt",
+          "sha256": "98d889b2b051732e8becb73ddbdb6d81b6ea171fe2791e341b500a4f13c6af4c"
+        },
+        {
+          "path": "modules/10/lessons/03-database-or-application-aware-backup/resources/02-Application-state-capture-record.txt",
+          "sha256": "f28fc3d1fb7a22552fd01ed5a19ad4f2256bc36ef8ddf66f917c247386db553b"
+        }
+      ],
+      "companion": "BACKUP.md",
+      "boundary": "Source narration/resources unchanged; guest/runtime acceptance NOT RUN"
+    },
+    {
+      "lesson": "10.04",
+      "sourceReference": "source.json#/coursePlan/modules/9/lessons/3",
+      "savedLessonSHA256": "c832d1257cad13af218fa6f34a92f57f4977da8341490d0daa3c9e2b923e9b32",
+      "sceneCount": 14,
+      "savedResourcePins": [
+        {
+          "path": "modules/10/lessons/04-off-host-and-permission-considerations/resources/01-Off-host-backup-verification-record.txt",
+          "sha256": "c7fb9f3f09210bba10a36aba6004e9e14e308334d5b558e84afb141751f18943"
+        }
+      ],
+      "companion": "BACKUP.md",
+      "boundary": "Source narration/resources unchanged; guest/runtime acceptance NOT RUN"
+    },
+    {
+      "lesson": "10.05",
+      "sourceReference": "source.json#/coursePlan/modules/9/lessons/4",
+      "savedLessonSHA256": "6cd84eb1a14e67c33ceb31f6ae5045e318134d93498dae8fc80a6e0c90fb438e",
+      "sceneCount": 11,
+      "savedResourcePins": [
+        {
+          "path": "modules/10/lessons/05-restore-to-a-clean-location/resources/01-Clean-location-restore-command-sheet.txt",
+          "sha256": "fd2e4d60d5b22084cd18fcdef3e7dccd479deb312064cfecb40231aa2d39c2a0"
+        },
+        {
+          "path": "modules/10/lessons/05-restore-to-a-clean-location/resources/02-Pre-cutover-decision-record.txt",
+          "sha256": "c5450913002aa6103db579c4358406e1253bb455da66d0d0437166f4d02d1725"
+        }
+      ],
+      "companion": "BACKUP.md",
+      "boundary": "Source narration/resources unchanged; guest/runtime acceptance NOT RUN"
+    },
+    {
+      "lesson": "10.06",
+      "sourceReference": "source.json#/coursePlan/modules/9/lessons/5",
+      "savedLessonSHA256": "700ba1b544c258fe45155527cc2f0e4ea4f4a38b62a00a8ea2ecd48b0a2a018b",
+      "sceneCount": 11,
+      "savedResourcePins": [
+        {
+          "path": "modules/10/lessons/06-milestone-9-test-a-full-recovery/resources/01-Scheduled-site-content-backup-example.txt",
+          "sha256": "404fdc780df4f2a92862c2d402ccca3a977471af91a35a16a5ecbf3f994afed0"
+        },
+        {
+          "path": "modules/10/lessons/06-milestone-9-test-a-full-recovery/resources/02-Full-recovery-operator-record.txt",
+          "sha256": "327fa2037cd00b22524a6933483fcc7711a2256e9a1914fc39d79569b99bc153"
+        }
+      ],
+      "companion": "BACKUP.md",
+      "boundary": "Source narration/resources unchanged; guest/runtime acceptance NOT RUN"
+    }
+  ]
+}

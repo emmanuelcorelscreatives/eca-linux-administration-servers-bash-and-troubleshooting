@@ -18,3 +18,7 @@ The web server now works for intended users, limits management exposure and prod
 ## Next lesson
 
 Next, define what the project backup must contain and what successful recovery must prove.
+
+## Complete source-context practice route
+
+[Web/TLS and backup/recovery exercises, solutions and evidence limits](../../../../practice/web-recovery-lessons/README.md). Original demonstrations and alternate profiles remain unchanged.

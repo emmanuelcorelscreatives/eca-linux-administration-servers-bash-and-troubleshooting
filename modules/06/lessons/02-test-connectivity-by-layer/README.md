@@ -17,3 +17,7 @@ You can test connectivity in layers without drawing conclusions that the evidenc
 ## Next lesson
 
 Next, create a key-based SSH identity and use an explicit client profile for predictable access.
+
+## Follow-along practice and worked evidence
+
+[Setup, exercise, solution and rollback](../../../../practice/access-storage-network/NETWORK.md) supplements the saved demonstration. [Offline exercises and evidence limits](../../../../practice/access-storage-network/README.md).

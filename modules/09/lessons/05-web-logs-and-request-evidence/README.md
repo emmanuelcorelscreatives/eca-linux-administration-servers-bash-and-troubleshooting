@@ -21,3 +21,7 @@ You can trace a request through web logs and recognize evidence that deserves cl
 ## Next lesson
 
 Next, combine configuration, access restrictions, headers, TLS, logs and monitoring into a hardened web service.
+
+## Complete source-context practice route
+
+[Web/TLS and backup/recovery exercises, solutions and evidence limits](../../../../practice/web-recovery-lessons/README.md). Original demonstrations and alternate profiles remain unchanged.

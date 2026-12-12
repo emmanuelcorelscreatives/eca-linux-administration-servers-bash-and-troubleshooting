@@ -17,3 +17,7 @@ You can tell whether a filesystem is short of bytes or inodes and narrow the sea
 ## Next lesson
 
 Next, align mount behavior, ownership and service permissions on a data path.
+
+## Follow-along practice and worked evidence
+
+[Setup, exercise, solution and rollback](../../../../practice/access-storage-network/STORAGE.md) supplements the saved demonstration. [Offline exercises and evidence limits](../../../../practice/access-storage-network/README.md).
