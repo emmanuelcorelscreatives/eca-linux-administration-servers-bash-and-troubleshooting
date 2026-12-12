@@ -17,3 +17,7 @@ You can connect a resource symptom to the processes and system observations most
 ## Next lesson
 
 Next, apply package, process, unit and log evidence to recover a deliberately failed web service.
+
+## Repeatable lab setup and negative gates
+
+[Fresh workspace, package preservation and bounded observation practice](../../../../practice/early-lab-guardrails/README.md) adds worked inputs/results and safe failure gates; saved demonstrations and original resources remain unchanged.

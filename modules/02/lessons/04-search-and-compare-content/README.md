@@ -17,3 +17,7 @@ You can find relevant content and prove whether files are identical or changed.
 ## Next lesson
 
 Next, examine links, ownership, timestamps and inode clues that affect how files behave.
+
+## Repeatable lab setup and negative gates
+
+[Fresh workspace, package preservation and bounded observation practice](../../../../practice/early-lab-guardrails/README.md) adds worked inputs/results and safe failure gates; saved demonstrations and original resources remain unchanged.

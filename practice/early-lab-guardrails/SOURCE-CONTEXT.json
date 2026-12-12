@@ -1,0 +1,39 @@
+{
+  "scope": "NEW guardrails only; originals preserved, no assumed package/runtime observations",
+  "sourceSha256": "1fb5937800d4b2b86873749bd38bf075be4e076e3004f8af1c90c8b5b8386b4b",
+  "lessons": [
+    {
+      "lesson": "02.04",
+      "source": "source.json#/coursePlan/modules/1/lessons/3",
+      "savedLessonSha256": "4ce522fc9ec25addccc70d0ec31ef50adab673e003d6b9f59693ad057aa4590b",
+      "resources": [
+        {
+          "path": "modules/02/lessons/04-search-and-compare-content/resources/01-Search-and-compare-practice-commands.txt",
+          "sha256": "979c75cea981b3aa552be96f72bc6de5b28e4c5005629820525c76b622cf9d07"
+        }
+      ]
+    },
+    {
+      "lesson": "04.01",
+      "source": "source.json#/coursePlan/modules/3/lessons/0",
+      "savedLessonSha256": "d79306022e6a87414fa42806dbc800f256c8b76b679a9a5d7cb030d6681987f3",
+      "resources": [
+        {
+          "path": "modules/04/lessons/01-package-management-and-repositories/resources/01-Package-lifecycle-lab-sheet.txt",
+          "sha256": "b5aa43ccfbfa1451163c75cac18693e36cc9a8c094885208115c2129b26b9913"
+        }
+      ]
+    },
+    {
+      "lesson": "04.05",
+      "source": "source.json#/coursePlan/modules/3/lessons/4",
+      "savedLessonSha256": "1068409806cdcf386fe4503cd0090d3b10d9c7c3eb6df8622949de549e0b8f21",
+      "resources": [
+        {
+          "path": "modules/04/lessons/05-resource-observation/resources/01-Resource-observation-practice-card.txt",
+          "sha256": "935e69b4323304f2a2e43b23668b941bf0d8f22c7037b5b47786b19b70c6c2ba"
+        }
+      ]
+    }
+  ]
+}

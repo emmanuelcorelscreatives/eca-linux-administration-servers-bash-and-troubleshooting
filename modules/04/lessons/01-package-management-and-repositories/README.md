@@ -17,3 +17,7 @@ You can manage a package through its lifecycle and record exactly where it came 
 ## Next lesson
 
 Next, inspect running processes and use signals to control them gracefully.
+
+## Repeatable lab setup and negative gates
+
+[Fresh workspace, package preservation and bounded observation practice](../../../../practice/early-lab-guardrails/README.md) adds worked inputs/results and safe failure gates; saved demonstrations and original resources remain unchanged.
