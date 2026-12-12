@@ -17,3 +17,7 @@ You can choose the next diagnostic test logically and focus attention on the fir
 ## Next lesson
 
 Next, correlate service status, journal evidence, resource observations and application behavior.
+
+### Saved demonstration erratum
+
+For the filesystem probe, use `sudo -u "$RUN_AS" test -r "$SITE_FILE"` with the verified service account and an absolute inventoried path. Do not pass `--` to unary `test`; `stat --` and `getent ahostsv4` remain valid. Preserve stderr so sudo failure is not mistaken for a readability result.

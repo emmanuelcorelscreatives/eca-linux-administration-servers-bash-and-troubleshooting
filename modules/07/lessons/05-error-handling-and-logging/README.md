@@ -17,3 +17,7 @@ You can make script failures visible, attributable and useful to the operator in
 ## Next lesson
 
 Next, combine these Bash practices into a health check for the web endpoint, disk, service and recent errors.
+
+## Practice
+
+- [Complete copy/error exercise and solution](practice/README.md)

@@ -17,3 +17,7 @@ You can audit scheduled work and recognize when a job failed to run or ran at th
 ## Next lesson
 
 Next, make maintenance safe to repeat and prove that a second run does not damage state.
+
+## Practice
+
+- [Observer and synthetic log interpretation exercise](practice/README.md)

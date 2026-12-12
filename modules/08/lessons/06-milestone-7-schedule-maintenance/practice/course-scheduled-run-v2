@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# NEW companion. Install only via the reviewed disposable-guest procedure.
+set -u
+if (( $# < 2 )); then printf 'usage: %s health|report command [arguments...]\n' "$0" >&2; exit 2; fi
+job=$1
+shift
+case "$job" in health|report) ;; *) printf 'unknown job: %s\n' "$job" >&2; exit 2;; esac
+lock_dir=/run/lock/course-maintenance
+lock="$lock_dir/course-$job.lock"
+error() { printf 'job=%s result=error reason=%s exit=%s\n' "$job" "$1" "$2" >&2; exit "$2"; }
+# No external/untrusted lock directory knob in installed code. Private owner directory.
+[[ -d $lock_dir && ! -L $lock_dir && -O $lock_dir ]] || error lock-directory 73
+[[ $(/usr/bin/stat -c %a -- "$lock_dir") == 700 ]] || error lock-directory-mode 73
+[[ ! -L $lock && ( ! -e $lock || ( -f $lock && -O $lock ) ) ]] || error lock-path 73
+umask 077
+if ! { exec 9>>"$lock"; }; then error lock-open 73; fi
+/usr/bin/flock -n -E 75 9
+rc=$?
+case "$rc" in
+  0) ;;
+  75) printf 'time=%s job=%s result=skipped reason=lock-held\n' "$(date --iso-8601=seconds)" "$job"; exit 0;;
+  *) error lock-tool "$rc";;
+esac
+printf 'time=%s job=%s result=started\n' "$(date --iso-8601=seconds)" "$job"
+if /usr/bin/timeout -k 5s 60s "$@"; then
+  printf 'time=%s job=%s result=success\n' "$(date --iso-8601=seconds)" "$job"
+else
+  rc=$?
+  printf 'time=%s job=%s result=failed exit=%s\n' "$(date --iso-8601=seconds)" "$job" "$rc" >&2
+  exit "$rc"
+fi
