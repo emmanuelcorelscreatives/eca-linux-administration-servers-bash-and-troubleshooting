@@ -1,0 +1,2 @@
+#!/bin/sh
+exec /usr/bin/python3 -B -I /usr/local/lib/training-route/entry.py backup

@@ -1,0 +1,8 @@
+[Unit]
+Description=Training build profile health (NEW capstone companion)
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/training-health
+TimeoutStartSec=20s
+UMask=0077

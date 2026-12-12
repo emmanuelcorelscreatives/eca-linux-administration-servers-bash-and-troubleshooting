@@ -1,0 +1,25 @@
+# NEW TLS companion. Replace training-build.test with validated site_host.
+# Keep this as the sole intended training site; confirm other listeners first.
+server {
+    listen 80;
+    server_name training-build.test;
+    server_tokens off;
+    return 301 https://training-build.test$request_uri;
+}
+server {
+    listen 443 ssl;
+    server_name training-build.test;
+    root /var/www/html;
+    index index.html;
+    ssl_certificate /etc/ssl/certs/training-route.crt;
+    ssl_certificate_key /etc/ssl/private/training-route.key;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    server_tokens off;
+    access_log /var/log/nginx/training-access.log;
+    error_log /var/log/nginx/training-error.log;
+    add_header X-Content-Type-Options nosniff always;
+    add_header Referrer-Policy strict-origin-when-cross-origin always;
+    location / {
+        try_files $uri $uri/ =404;
+    }
+}

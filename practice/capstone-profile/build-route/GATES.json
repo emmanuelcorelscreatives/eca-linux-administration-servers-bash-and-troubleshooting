@@ -1,0 +1,83 @@
+{
+  "source": "source.json#/coursePlan/modules/11/lessons/0/resources/0",
+  "actual": "NOT RUN",
+  "gates": {
+    "A1": {
+      "section": "A1",
+      "input": "approved alias/key/port, trusted fingerprint, console",
+      "expected": "fresh same-guest non-root key login",
+      "evidence": "a1.txt and evaluated-client.txt",
+      "failure": "preserve original route; console rollback of changed policy"
+    },
+    "A2": {
+      "section": "A2",
+      "input": "permitted source, frozen disabled password policy",
+      "expected": "non-key route refused and effective no-password; A1 repeated",
+      "evidence": "a2 files and sshd-approved-context",
+      "failure": "network/host-key failure is BLOCKED, not auth PASS"
+    },
+    "W1": {
+      "section": "W1 / TLS",
+      "input": "approved CA/SAN and exact page",
+      "expected": "200 exact bytes, headers, scoped trust; redirect and missing path",
+      "evidence": "status/body/headers/CA and key metadata",
+      "failure": "restore only saved training config/link; validate before reload"
+    },
+    "F1": {
+      "section": "F1",
+      "input": "usable RFC1918 sources, approved IPv4 subnet, recorded prior policy",
+      "expected": "approved web/admin works; denied transport blocked",
+      "evidence": "source/time/rules/positive and denied result",
+      "failure": "console exact newly-added rules rollback; no reset"
+    },
+    "M1": {
+      "section": "M1",
+      "input": "profile, verified backup and TLS, private spool",
+      "expected": "known FAIL retained with UNKNOWN, separate backup/RPO clocks, real schedule and observed recipient pickup",
+      "evidence": "manual JSON, timer journals, event acknowledgment",
+      "failure": "journal fallback, preserve events, restore newly enabled timer state"
+    },
+    "L1": {
+      "section": "L1",
+      "input": "safe unique marker and exact TLS/log paths",
+      "expected": "normal200/missing404 correlate by time/source/marker",
+      "evidence": "client requests and guest access/error/journal",
+      "failure": "preserve, investigate logs; no fake error or evidence rewrite"
+    },
+    "B1": {
+      "section": "B1",
+      "input": "quiescent bounded source, flat mount scope, exact UUID, independent page hash",
+      "expected": "completed selected bundle integrity/scope/metadata, protection, resolved freshness/RPO and schedule",
+      "evidence": "selection/verified.json, deny-read, schedule and retention ledger",
+      "failure": "retain failed lineage and prior successes; do not regenerate receipts"
+    },
+    "B2": {
+      "section": "B2",
+      "input": "exact verified archive and independent known hash/metadata",
+      "expected": "private clean bytes then isolated fixed0:0:644 page stage before loss",
+      "evidence": "b2-extract and actual metadata/bytes",
+      "failure": "live unchanged; stage retained; never arbitrary tar ownership"
+    },
+    "R1": {
+      "section": "R1",
+      "input": "healthy gates, approved stop, console",
+      "expected": "one nginx stop with original actual transport symptom",
+      "evidence": "stop case baseline/time/config/after/journal",
+      "failure": "preserve original; no random repair or backup overwrite"
+    },
+    "R2": {
+      "section": "R2",
+      "input": "documented stop and unchanged valid config",
+      "expected": "justified start, all affected gates repeated, actual RTO/RPO",
+      "evidence": "recovery fields plus new regression cases and final timing; read-only regression block and actual capture-start/RTO assertions",
+      "failure": "case unresolved; exact component rollback, separate approved page branch"
+    },
+    "H1": {
+      "section": "H1",
+      "input": "authorized independent operator and fresh cases, public CA and protected evidence access",
+      "expected": "independent access/health and clean page metadata checks, gaps fixed/retested",
+      "evidence": "independent identity/start/results/review and human signoff",
+      "failure": "BLOCKED until real retest; no automatic pass"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+[Unit]
+Description=Training build profile protected backup (NEW capstone companion)
+RequiresMountsFor=/mnt/backup
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/training-backup
+TimeoutStartSec=10min
+UMask=0077

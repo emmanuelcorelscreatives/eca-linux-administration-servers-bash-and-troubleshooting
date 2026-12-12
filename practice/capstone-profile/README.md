@@ -88,3 +88,14 @@ and keep both the console and original session available until you observe a
 fresh, non-shared approved login. Then verify only the denied case authorized in
 your acceptance contract. An authentication rejection does not by itself prove
 a firewall blocked the connection.
+
+## NEW complete build-route companion
+
+For a single explicitly chosen `/var/www/html` route, see the
+[ordered build, TLS, monitoring, backup and recovery supplement](build-route/RUNBOOK.md)
+and [expected results / NOT RUN evidence register](build-route/EVIDENCE.md).
+This is new material, not a relabeling of the original scripts or alternate
+runbook. Review its changed health interface, trusted-lab archive limits, key
+reprovision boundary and resolved RPO before deployment. Only offline fixture
+checks are recorded; real VM, network, timers and independent handover remain
+unverified.

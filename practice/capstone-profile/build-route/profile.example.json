@@ -1,0 +1,23 @@
+{
+  "profile_id": "m12-build-v1",
+  "ssh_user": "laboperator",
+  "ssh_alias": "training-build",
+  "ssh_port": 22,
+  "server_ip": "192.168.56.20",
+  "admin_source": "192.168.56.10",
+  "denied_source": "192.168.56.30",
+  "lab_network": "192.168.56.0/24",
+  "web_networks": ["192.168.56.10/32"],
+  "site_host": "training-build.test",
+  "local_ip": "127.0.0.1",
+  "mount_uuid": "00000000-0000-0000-0000-000000000001",
+  "inode_limit": 90,
+  "freshness_seconds": 93600,
+  "rpo_seconds": 93600,
+  "rto_seconds": 1800,
+  "retained_generations": 7,
+  "notification_operator": "laboperator",
+  "excluded_links": {
+    "etc/nginx/sites-enabled/training": "/etc/nginx/sites-available/training"
+  }
+}

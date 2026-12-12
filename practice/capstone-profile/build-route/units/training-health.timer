@@ -1,0 +1,10 @@
+[Unit]
+Description=Run training site health check
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=5min
+Unit=training-health.service
+
+[Install]
+WantedBy=timers.target
